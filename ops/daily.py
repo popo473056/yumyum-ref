@@ -24,6 +24,13 @@ def waiting_for_human(queue=ROOT / "ops" / "queue"):
     return count
 
 
+def has_request():
+    sys.path.insert(0, str(ROOT / "ops"))
+    from pipeline import next_request
+
+    return next_request() is not None
+
+
 def load_env(path=ROOT / ".env"):
     if not path.exists():
         return
@@ -49,14 +56,19 @@ def notify(message):
 
 
 def main():
+    monitor_only = "--monitor-only" in sys.argv
     load_env()
     run_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     steps, log = [], []
     waiting = waiting_for_human()
-    for name, command, timeout in STEPS:
+    for name, command, timeout in STEPS[:1] if monitor_only else STEPS:
         if name == "draft-next" and waiting >= MAX_WAITING:
             steps.append({"name": name, "status": "skipped", "seconds": 0})
             log.append(f"## {name} skipped: {waiting} drafts wait for human approval")
+            continue
+        if name == "draft-next" and not has_request():
+            steps.append({"name": name, "status": "skipped", "seconds": 0})
+            log.append(f"## {name} skipped: no new line in ops/requests.txt")
             continue
         step, output = run_step(name, command, timeout)
         steps.append(step)
@@ -66,18 +78,22 @@ def main():
     payload = {
         "runAt": run_at,
         "status": status,
-        "job": "daily",
+        "job": "monitor" if monitor_only else "daily",
+        "trigger": os.environ.get("YUM_TRIGGER", "manual"),
         "steps": steps,
         "detail": ("failed: " + ", ".join(failed)) if failed else f"ok, {waiting} drafts wait for human approval",
     }
-    try:
-        sys.path.insert(0, str(ROOT / "ops"))
-        from publish import put_heartbeat
+    if monitor_only:
+        payload["heartbeat"] = "not sent"
+    else:
+        try:
+            sys.path.insert(0, str(ROOT / "ops"))
+            from publish import put_heartbeat
 
-        put_heartbeat(payload)
-        payload["heartbeat"] = "uploaded"
-    except Exception as error:
-        payload["heartbeat"] = f"upload failed: {error}"
+            put_heartbeat(payload)
+            payload["heartbeat"] = "uploaded"
+        except Exception as error:
+            payload["heartbeat"] = f"upload failed: {error}"
     (RUNS / "daily").mkdir(parents=True, exist_ok=True)
     (RUNS / "daily" / f"{run_at.replace(':', '')}.md").write_text("\n".join(log))
     with (RUNS / "daily.jsonl").open("a") as handle:

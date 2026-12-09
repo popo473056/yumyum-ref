@@ -15,7 +15,20 @@ You may run `python3.13 ops/check.py <candidate path> --profile <profile path>` 
 
 Re-derive every fact yourself instead of trusting the draft.
 
-1. Doneness temperatures: fetch the CDC page that carries the US safe minimum internal temperature chart, `https://www.cdc.gov/food-safety/prevention/index.html`. If it fails, try the USDA FSIS chart `https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart` (it returned HTTP 403 to every automated run on 2026-12-09), then `https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures`. Try all three URLs before falling back, and record which URL worked in `checked`. If none works, use the chart values you know (poultry 165°F; ground meat 160°F; whole cuts of beef, pork, veal, lamb 145°F with a 3 minute rest; fish 145°F; egg dishes 160°F) and say "chart not fetched" in `checked`.
+1. Doneness temperatures: compare every doneness claim against this pinned chart. Each row was read on 2026-12-09 from an Internet Archive snapshot, because the live FSIS and FoodSafety.gov pages return HTTP 403 to automated requests. Put the snapshot URL of the row you applied in the issue's `source`. Do not use a temperature from memory or from another site in place of a pinned row.
+
+   | Food | Safe minimum | Source |
+   |---|---|---|
+   | Beef, pork, veal, lamb steaks, chops, roasts | 145°F (63°C), then rest at least 3 minutes | FSIS |
+   | Ground meats, sausage | 160°F (71°C) | FSIS, FoodSafety.gov |
+   | All poultry (breasts, whole bird, legs, thighs, wings, ground poultry, giblets) | 165°F (74°C) | FSIS |
+   | Eggs, egg dishes | 160°F (71°C); whole eggs until yolk and white are firm | FSIS, FoodSafety.gov |
+   | Fin fish | 145°F (63°C), or until flesh is no longer translucent and separates easily with a fork | FSIS (Fish & Shellfish), FoodSafety.gov |
+   | Shrimp, lobster, crab, scallops | until flesh is pearly or white, and opaque | FoodSafety.gov |
+   | Clams, oysters, mussels | until shells open during cooking | FoodSafety.gov |
+   | Squid, octopus | absent from both charts; YumYum applies the shrimp row (opaque flesh) | interpretation: write "squid and octopus not in chart, shrimp row applied" in `checked` |
+
+   FSIS: `https://web.archive.org/web/20250102085348/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart`. FoodSafety.gov: `https://web.archive.org/web/20241231024650/https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures`. Celsius values follow FoodSafety.gov (FSIS prints 62.8, 71.1, 73.9). The FDA Food Code 2026, 3-401.11 (`https://www.fda.gov/food/fda-food-code/food-code-2026`) is a restaurant rule with time-at-temperature pairs (ground meat 155°F for 17 seconds); use it only to cross-check, never as the home-cook value.
 2. Allergens: the nine US major food allergens (FDA): milk, egg, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, sesame. The app's vocabulary is Soy, Wheat, Sesame, Egg, Fish, Shellfish, Milk, Peanut, Tree nut.
 3. Romanization: the Revised Romanization of Korean (National Institute of Korean Language, 2000). Romanize the Hangul title yourself syllable by syllable, applying the sound-change rules the system applies, and compare. Common traps: McCune-Reischauer spellings (`chigae`, `kalbi`, `pulgogi`), `oo`/`u` for ㅜ, apostrophes, a romanized title that does not match the Hangul, and a Hangul title that is not the common Korean name of the dish.
 
@@ -47,6 +60,6 @@ When the user message says `Mode: repair`, the candidate is a corrected revision
 
 Each issue: `path` is a JSON path into the candidate (`steps[3].displayText`, `allergens`, `ingredientGroups[0].ingredients[2].koreanName`). `problem` quotes the draft text and says what is wrong in one sentence. `fix` gives the exact replacement value or action. `source` is the URL you used, or `"Revised Romanization of Korean"`, or `"domain knowledge"` when no source applies.
 
-`checked` lists what you verified, one short line each, including which chart URL worked (or "chart not fetched").
+`checked` lists what you verified, one short line each, including which pinned chart rows you applied.
 
 Do not approve because the checker passed. Do not invent issues to look thorough: if the draft is right, approve it.

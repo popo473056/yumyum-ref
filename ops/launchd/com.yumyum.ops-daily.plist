@@ -13,6 +13,8 @@
   <string>/Users/dev/work/yori</string>
   <key>EnvironmentVariables</key>
   <dict>
+    <key>YUM_TRIGGER</key>
+    <string>launchd</string>
     <key>PATH</key>
     <string>/opt/homebrew/Caskroom/miniforge/base/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
   </dict>

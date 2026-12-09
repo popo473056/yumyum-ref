@@ -1,0 +1,401 @@
+{
+  "id": "vegan-sundubu-jjigae",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "draft",
+  "title": "Vegan Sundubu-jjigae (Soft Tofu Stew)",
+  "koreanTitle": "비건 순두부찌개",
+  "romanizedTitle": "Bigeon Sundubu-jjigae",
+  "summary": "A spicy Korean soft tofu stew built on a kelp and shiitake broth with zucchini and mushrooms, fully plant-based.",
+  "categories": [
+    "stew"
+  ],
+  "servings": 2,
+  "prepMinutes": 20,
+  "cookMinutes": 25,
+  "totalMinutes": 45,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "broth",
+      "order": 1,
+      "title": "Kelp and shiitake broth",
+      "ingredients": [
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 2.5,
+            "unit": "cups",
+            "display": "2 1/2 cups (600 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water for the broth."
+        },
+        {
+          "id": "kelp",
+          "name": "Dried kelp (dasima)",
+          "amount": {
+            "value": 1,
+            "unit": "piece",
+            "display": "1 piece (4 inch / 10 cm)"
+          },
+          "prep": "Wipe with a damp cloth",
+          "optional": false,
+          "substituteNote": "Kombu, which is nearly the same; the broth tastes the same",
+          "koreanName": "다시마",
+          "description": "Dried sea kelp that gives the broth a clean, savory depth in place of anchovy stock."
+        },
+        {
+          "id": "dried-shiitake",
+          "name": "Dried shiitake mushrooms",
+          "amount": {
+            "value": 3,
+            "unit": "pieces",
+            "display": "3 pieces"
+          },
+          "prep": "Rinse quickly",
+          "optional": false,
+          "substituteNote": "Fresh shiitake, but the broth will be milder and less earthy",
+          "koreanName": "건표고버섯",
+          "description": "Dried mushrooms that add a deep, meaty flavor to the broth and a chewy bite to the stew."
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "order": 2,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "tofu",
+          "name": "Soft tofu (sundubu)",
+          "amount": {
+            "value": 12,
+            "unit": "oz",
+            "display": "12 oz (336 g)"
+          },
+          "prep": "Keep in the tube until needed",
+          "optional": false,
+          "substituteNote": "Silken tofu; it is a little smoother and less curdy",
+          "koreanName": "순두부",
+          "description": "Extra soft, uncurdled tofu sold in a tube. It breaks into silky curds in the hot stew."
+        },
+        {
+          "id": "zucchini",
+          "name": "Korean zucchini",
+          "amount": {
+            "value": 0.5,
+            "unit": "medium",
+            "display": "1/2 medium"
+          },
+          "prep": "Cut into half-moons",
+          "optional": false,
+          "substituteNote": "Regular zucchini, which holds a little more water",
+          "koreanName": "애호박",
+          "description": "A pale green squash that turns sweet and tender in the stew."
+        },
+        {
+          "id": "mushrooms",
+          "name": "White button mushrooms",
+          "amount": {
+            "value": 3,
+            "unit": "oz",
+            "display": "3 oz (84 g)"
+          },
+          "prep": "Slice thickly",
+          "optional": false,
+          "substituteNote": "Enoki or king trumpet mushrooms",
+          "koreanName": "양송이버섯",
+          "description": "Mild mushrooms that soak up the spicy broth."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallions",
+          "amount": {
+            "value": 2,
+            "unit": "stalks",
+            "display": "2 stalks"
+          },
+          "prep": "Slice thinly, keeping whites and greens apart",
+          "optional": false,
+          "substituteNote": "Korean large green onion (daepa), which is sweeter",
+          "koreanName": "대파",
+          "description": "Green onions. The whites flavor the oil and the greens finish the stew."
+        }
+      ]
+    },
+    {
+      "id": "seasoning",
+      "order": 3,
+      "title": "Seasoning",
+      "ingredients": [
+        {
+          "id": "oil",
+          "name": "Neutral cooking oil",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "식용유",
+          "description": "Plain vegetable oil used to bloom the chile flakes, replacing the pork fat or beef often used."
+        },
+        {
+          "id": "gochugaru",
+          "name": "Gochugaru (Korean chile flakes)",
+          "amount": {
+            "value": 1.5,
+            "unit": "tbsp",
+            "display": "1 1/2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "No true substitute. Never use gochujang (chile paste) instead. Cayenne works at about a third of the amount but tastes sharper and less fruity.",
+          "koreanName": "고춧가루",
+          "description": "Dried red pepper flakes with a fruity, medium heat. They give the stew its red color."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 2,
+            "unit": "tsp",
+            "display": "2 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "soup-soy",
+          "name": "Guk-ganjang (soup soy sauce)",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Regular soy sauce (jin-ganjang), using 2 tsp; it is darker and less salty, so the stew will look browner",
+          "koreanName": "국간장",
+          "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds, added at the end for aroma."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {
+            "value": 0.5,
+            "unit": "tsp",
+            "display": "1/2 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt to adjust the seasoning at the end."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "soak",
+      "order": 1,
+      "displayText": "Put the water, kelp and dried shiitake in a pot. Let them soak for 10 minutes.",
+      "speechText": "Put the water, kelp and dried shiitake in a pot. Let them soak for ten minutes.",
+      "ingredientIds": [
+        "water",
+        "kelp",
+        "dried-shiitake"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-1",
+      "durationSeconds": 600,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "simmer-broth",
+      "order": 2,
+      "displayText": "Bring the pot to a gentle simmer over medium heat and cook for 10 minutes.",
+      "speechText": "Bring the pot to a gentle simmer over medium heat, and cook for ten minutes.",
+      "ingredientIds": [
+        "water",
+        "kelp",
+        "dried-shiitake"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-2",
+      "durationSeconds": 600,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "strain",
+      "order": 3,
+      "displayText": "Lift out the kelp. Remove the shiitake, cut off the stems and slice the caps. Keep the broth in the pot.",
+      "speechText": "Lift out the kelp. Remove the shiitake, cut off the stems and slice the caps. Keep the broth in the pot.",
+      "ingredientIds": [
+        "kelp",
+        "dried-shiitake"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-3",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "bloom",
+      "order": 4,
+      "displayText": "In a second pot, heat the oil on low. Stir the scallion whites and gochugaru for 30 seconds, until fragrant.",
+      "speechText": "In a second pot, heat the oil on low. Stir the scallion whites and the gochugaru for thirty seconds, until fragrant.",
+      "ingredientIds": [
+        "oil",
+        "scallion",
+        "gochugaru"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-4",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Low heat",
+      "safetyNote": "Chile flakes burn fast. Pull the pot off the heat if they darken.",
+      "media": null
+    },
+    {
+      "id": "add-broth",
+      "order": 5,
+      "displayText": "Stir in the garlic and guk-ganjang, then pour in the broth. Bring to a boil.",
+      "speechText": "Stir in the garlic and the guk-ganjang, then pour in the broth. Bring it to a boil.",
+      "ingredientIds": [
+        "garlic",
+        "soup-soy",
+        "water"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Medium-high heat",
+      "safetyNote": "Pour the broth in slowly, since the hot oil can splatter.",
+      "media": null
+    },
+    {
+      "id": "vegetables",
+      "order": 6,
+      "displayText": "Add the zucchini, mushrooms and sliced shiitake. Boil for 5 minutes, until the zucchini is tender.",
+      "speechText": "Add the zucchini, mushrooms and sliced shiitake. Boil for five minutes, until the zucchini is tender.",
+      "ingredientIds": [
+        "zucchini",
+        "mushrooms",
+        "dried-shiitake"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-6",
+      "durationSeconds": 300,
+      "timerRecommended": true,
+      "temperature": "Medium-high heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "tofu",
+      "order": 7,
+      "displayText": "Squeeze the tofu in by large spoonfuls. Simmer for 3 minutes without stirring, so the curds stay whole.",
+      "speechText": "Squeeze the tofu in by large spoonfuls. Simmer for three minutes without stirring, so the curds stay whole.",
+      "ingredientIds": [
+        "tofu"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-7",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 8,
+      "displayText": "Turn off the heat. Stir in the salt, sesame oil and scallion greens. Taste and serve bubbling hot with rice.",
+      "speechText": "Turn off the heat. Stir in the salt, the sesame oil and the scallion greens. Taste, and serve bubbling hot with rice.",
+      "ingredientIds": [
+        "salt",
+        "sesame-oil",
+        "scallion"
+      ],
+      "audioId": "vegan-sundubu-jjigae-step-8",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook vegan sundubu-jjigae, a Korean soft tofu stew. Check your ingredients first.",
+    "speechText": "Let's cook vegan sundubu-jjigae, a Korean soft tofu stew. Check your ingredients first.",
+    "audioId": "vegan-sundubu-jjigae-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 12 oz soft tofu, water, kelp, dried shiitake, zucchini, mushrooms, scallions, oil, gochugaru, garlic, guk-ganjang, sesame oil and salt.",
+    "speechText": "You need twelve ounces of soft tofu, water, kelp, dried shiitake, zucchini, mushrooms, scallions, oil, gochugaru, garlic, guk-ganjang, sesame oil, and salt.",
+    "audioId": "vegan-sundubu-jjigae-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Soy",
+    "Wheat",
+    "Sesame"
+  ],
+  "safetyNotes": [
+    "Hot oil and bubbling stew can splatter. Add liquids slowly and keep your face back from the pot.",
+    "Soy sauce usually contains wheat, and some brands of soy sauce, gochugaru and kelp seasonings add animal-derived ingredients. Check each label."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/vegan-sundubu-jjigae",
+      "videoId": null,
+      "titleAtReview": "Vegan Sundubu-jjigae (Soft Tofu Stew)",
+      "creatorAtReview": "YumYum recipe agent",
+      "watchedAt": "2026-12-09",
+      "usage": "original",
+      "rightsStatus": "approved",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "Drafted by the YumYum recipe agent on 2026-12-09. Not cook-tested; quantities, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "popo473056",
+  "cookTestedAt": null,
+  "rightsStatus": "approved",
+  "createdAt": "2026-12-09T09:37:56Z",
+  "updatedAt": "2026-12-09T09:37:56Z",
+  "publishedAt": null,
+  "audioReviewedAt": null
+}

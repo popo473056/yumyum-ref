@@ -1,0 +1,11 @@
+{
+  "id": "vegan-sundubu-jjigae",
+  "mode": "add",
+  "revision": 1,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T09:50:43Z",
+  "checkSha256": "530860a856fa2b82ea8a5f789c44fa80f5e7e89b146d78bfa348cb415ac23517",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 3.7,
+  "note": "terminal opened by the agent at the operator request; decision typed by the operator"
+}

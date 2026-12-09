@@ -3,7 +3,7 @@
   "mode": "add",
   "profile": "ops/profiles/vegan.json",
   "model": "sonnet",
-  "status": "ready_for_human",
+  "status": "approved",
   "startedAt": "2026-12-09T09:37:56Z",
   "stages": [
     {
@@ -78,5 +78,12 @@
   "reason": "",
   "finishedAt": "2026-12-09T09:39:39Z",
   "totalSeconds": 104,
-  "totalCostUsd": 0.3354
+  "totalCostUsd": 0.3354,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T09:50:43Z",
+    "reviewSeconds": 3.7,
+    "note": "terminal opened by the agent at the operator request; decision typed by the operator"
+  }
 }

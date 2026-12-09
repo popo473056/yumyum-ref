@@ -1,0 +1,11 @@
+{
+  "id": "ojingeo-bokkeum",
+  "mode": "add",
+  "revision": 1,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T10:08:52Z",
+  "checkSha256": "e91445938356d904ff6ef2ef6891d74560857a42c24b66bc79109d6432df6269",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 7.2,
+  "note": "terminal opened by the agent at the operator request; decision typed by the operator"
+}

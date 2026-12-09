@@ -418,7 +418,7 @@ code.wrap{white-space:normal}
     <div class="after">
       <h3>바꾼 뒤<small>2026-12-09 실행</small></h3>
       <p class="hero num">2~4<small>분</small></p>
-      <p class="say">승인한 레시피가 휴대폰에서 켜지기까지</p>
+      <p class="say">게시한 레시피가 휴대폰에서 켜지기까지</p>
       <ol class="chips"><li>요리 이름 한 줄</li><li>초안과 검증</li><li>사람 승인</li><li>게시와 OTA</li></ol>
     </div>
   </div>
@@ -427,7 +427,7 @@ code.wrap{white-space:normal}
     <ul>
       <li><b>사용자</b> 2026-11-03 미국 App Store에 나온 영어 한식 요리 앱의 운영자. 레시피 55개, 조리 단계 290개</li>
       <li><b>바꾸기 전</b> 레시피는 에이전트가 쓰고 사람의 안전 검수 없이 나갔다. 오늘 검사기로 보니 11개 레시피에 오류 17건(익힘 온도 없음, 색으로만 익힘 판단, 알레르기 누락). 제출부터 출시까지 1.0은 12시간 16분, 1.0.1은 26시간 22분</li>
-      <li><b>바꾼 뒤</b> 3회 측정(앱을 다시 연 뒤 107초, 게시 뒤 약 4분과 약 3분), 앱 심사 없음(staging 개발자 빌드). 초안, 검사, 검증 30~175초, 실행당 0.13~0.62달러(기록 19회, API 정가 환산). 게시 24~49초</li>
+      <li><b>바꾼 뒤</b> 3회 측정(게시 뒤 약 4분과 약 3분, 재게시 뒤 앱을 다시 열고 107초), 앱 심사 없음(staging 개발자 빌드). 초안, 검사, 검증 30~175초, 실행당 0.13~0.62달러(기록 19회, API 정가 환산). 게시 24~49초</li>
       <li><b>승인</b> 운영자가 터미널에서 <code>approve</code>를 쳐야만 승인된다. 첫 12건은 대화창 승인을 에이전트가 기록해 고쳤고, 그 뒤 5건은 운영자가 직접 입력했다(11번 장). 하루에 출시본 11개를 고치고 새 요리 6개를 더했다(승인 17건)</li>
       <li><b>빈도</b> 레시피를 고칠 때마다 필요하다. 레시피 번들 변경 3회(10-27, 10-29, 11-02)와 앱 업데이트 1회(1.0.1, 11-14 제출). 예전 경로에서 잰 시간은 심사 대기뿐이다. 손 검수는 한 번도 하지 않아 그 시간은 잰 적이 없다</li>
       <li><b>파일</b> <code>pipeline.py audit</code>, <code>ops/queue/*/run.json</code>, <code>ops/releases.jsonl</code>, <code>ops/runs/incidents.md</code></li>
@@ -515,7 +515,7 @@ code.wrap{white-space:normal}
         </tbody>
       </table>
       <ul>
-        <li><b>5분 안에</b> 1번을 먼저 걸고, 도는 약 3분 동안 2~4번 장을 말한다. 2~3번 1분, 폰 1~2분</li>
+        <li><b>6분 안팎</b> 1번을 먼저 걸고, 도는 약 3분 동안 2~4번 장을 말한다. 2~3번 1분, 폰은 4번으로 앱을 연 뒤 약 2분(측정 107초)</li>
         <li><b>이미 있는 요리라면</b> <code>add</code>가 중복을 막는다. 그 요리의 비건판을 새 레시피로 쓴다: <code>add "Vegan 요리" --profile ops/profiles/vegan.json</code></li>
         <li><b>시연 전 점검</b> <code>python3.13 ops/preflight.py</code>: Claude 로그인, AWS 읽기, 채널 감시, 시연용 손상 사본 반려, 폰 릴리스 일치를 OK/FAIL로</li>
         <li><b>폰이 안 붙으면</b> 첫 장 화면과 <code>active.json</code>으로 대신한다</li>
@@ -537,7 +537,7 @@ code.wrap{white-space:normal}
     <div class="rise" style="--i:2">
       <h3>리허설: 평가 위원회 에이전트가 고른 요리</h3>
       <dl class="mini">
-        <div><dt class="num">170<small>초</small></dt><dd>고등어조림, 반려 4건 뒤 통과</dd></div>
+        <div><dt class="num">170<small>초</small></dt><dd>고등어조림, 지적 4건 고쳐 통과</dd></div>
         <div><dt class="num">97<small>초</small></dt><dd>오징어볶음, 첫 장 화면</dd></div>
         <div><dt class="num">104<small>초</small></dt><dd>비건 순두부찌개, 대체 경로</dd></div>
       </dl>
@@ -550,7 +550,7 @@ code.wrap{white-space:normal}
       <li><b>틀린 입력</b> <code>python3.13 ops/check.py samples/broken-dakgalbi.json</code>은 닭 온도 문장을 뺀 사본이다. <code>doneness.visual-only</code>로 종료 코드 1</li>
       <li><b>되돌리기</b> <code>python3.13 ops/publish.py --rollback</code>은 직전 릴리스로 2.53초에 되돌리고 감시가 확인한다</li>
       <li><b>승인 없이</b> 승인 파일이 없으면 게시기가 건너뛰고(<code>no approval file</code>), 파이프로 넣은 승인은 <code>approve.py</code>가 거부한다</li>
-      <li><b>고등어조림</b> 170초, 0.56달러. 검증 반려 4건 뒤 통과, 운영자 승인(검토 92.8초), 릴리스 <code>be390d</code>, 18:32 폰</li>
+      <li><b>고등어조림</b> 170초, 0.56달러. 검증 1회 반려(지적 4건) 뒤 2회차 통과, 운영자 승인(검토 92.8초), 릴리스 <code>be390d</code>, 18:32 폰</li>
       <li><b>오징어볶음</b> 97초, 0.31달러. 운영자 승인(검토 7.2초), 릴리스 <code>6a683c</code>, 19:12 폰(첫 장 화면)</li>
       <li><b>비건 순두부찌개</b> 104초, 0.34달러. 이미 있는 요리를 고른 경우의 대체 경로(검토 3.7초)</li>
       <li><b>기록</b> 발표에서는 교수님이 요리를 고른다. 기록은 <code>ops/queue/</code> 17건과 <code>ops/runs/archive/</code> 2건</li>
@@ -567,8 +567,8 @@ code.wrap{white-space:normal}
     <dl class="nums col rise" style="--i:1">
       <div><dt class="num">6<small>건</small></dt><dd>앱 첫 다운로드</dd></div>
       <div><dt class="num">0<small>건</small></dt><dd>앱 평점과 리뷰</dd></div>
-      <div><dt class="num">17<small>건</small></dt><dd>운영자 혼자 하루에 승인한 레시피</dd></div>
-      <div><dt class="num">2~4<small>분</small></dt><dd>승인한 레시피가 휴대폰에서 켜지기까지</dd></div>
+      <div><dt class="num">17<small>건</small></dt><dd>하루에 승인한 레시피(직접 입력 5건)</dd></div>
+      <div><dt class="num">2~4<small>분</small></dt><dd>게시한 레시피가 휴대폰에서 켜지기까지</dd></div>
     </dl>
   </div>
   <div class="proof rise" style="--i:2">
@@ -577,8 +577,8 @@ code.wrap{white-space:normal}
       <li><b>사용자</b> 운영 에이전트팀을 쓴 사람은 작성자 한 명이다. 에이전트가 고친 레시피는 운영자 휴대폰의 staging 채널까지만 갔다. 공개 채널은 조리 테스트 전이라 막혀 있고, App Store 빌드는 원격 주소가 꺼져 있어 앱 사용자는 아직 받지 않았다. 반응도 아직 없다</li>
       <li><b>6건</b> 앱 첫 다운로드(11-02~11-14 분석 보고서, 모두 한국, 작성자 기기 포함 여부 모름). 노출 297회. App Store Connect</li>
       <li><b>0건</b> 앱 평점과 리뷰. 사용 세션 보고서는 요청했지만 아직 데이터가 없다</li>
-      <li><b>17건</b> 운영자 혼자 하루에 승인한 레시피. 최종 실행 합계 31분, 정가 6.48달러(다시 돌린 것 제외)</li>
-      <li><b>2~4분</b> 3회 측정. 예전 경로는 앱 심사 12~26시간. staging 개발자 빌드 기준, 공개 사용자 0명, 사람 검토 시간 제외</li>
+      <li><b>17건</b> 하루에 승인한 레시피. 운영자가 터미널에서 직접 5건, 대화창 승인을 에이전트가 대신 기록 12건(장애 3). 최종 실행 합계 31분, 정가 6.48달러(다시 돌린 것 제외)</li>
+      <li><b>2~4분</b> 게시 뒤 약 3분과 4분, 앱을 다시 열면 107초. 예전 경로는 앱 심사 12~26시간. staging 개발자 빌드 기준, 공개 사용자 0명, 사람 검토 시간 제외</li>
     </ul>
   </div>
 </section>
@@ -590,7 +590,7 @@ code.wrap{white-space:normal}
   <dl class="nums herb rise" style="--i:1">
     <div><dt class="num">61<small>개</small></dt><dd>휴대폰이 실제로 받아 켠 레시피</dd></div>
     <div><dt class="num">0<small>/17</small></dt><dd>같은 검사기로 승인본을 다시 잰 오류</dd></div>
-    <div><dt class="num">1<small>건</small></dt><dd>앱과 같은 계약 코드가 거부한 릴리스</dd></div>
+    <div><dt class="num">1<small>건</small></dt><dd>앱이 켜지 않고 거부한 잘못된 릴리스</dd></div>
     <div><dt class="num">468<small>개</small></dt><dd>다른 컴퓨터의 감시가 확인한 음성</dd></div>
   </dl>
   <div class="proof rise" style="--i:2">
@@ -598,7 +598,7 @@ code.wrap{white-space:normal}
     <ul>
       <li><b>61개 활성화</b> 운영자 iPhone 15(개발자 빌드)의 앱 데이터 <code>active.json</code>이 <code>2026-12-09T100912Z-6a683c</code>(레시피 61개, 새 요리 6, 교체 11)를 가리킨다. 첫 장의 오징어볶음 화면이 이 릴리스다. <code>xcrun devicectl device copy from ... active.json</code>, 2026-12-09</li>
       <li><b>0/17 오류</b> 출시본 11개에서 오류 17건을 낸 검사기를 승인본 17개에 다시 돌리면 오류 0건이다. 비건 두 요리는 비건 프로필로 검사한다. <code>python3.13 ops/check.py ops/content/approved/&lt;id&gt;.json</code></li>
-      <li><b>1건 거부</b> 게시기는 앱의 Dart 계약 코드(<code>packages/content-contract/tool/validate_bundle.dart</code>)로 번들을 검증한 뒤 올린다. 앱도 해시와 계약을 다시 본다. 실제로 앱이 맞지 않는 릴리스 하나를 거부했다(11번 장 장애 2)</li>
+      <li><b>1건 거부</b> 게시기는 앱의 Dart 계약 코드(<code>packages/content-contract/tool/validate_bundle.dart</code>)로 번들을 검증한 뒤 올린다. 앱도 해시와 계약을 다시 본다. 게시기 검증을 통과한 잘못된 릴리스(최소 앱 버전 오기) 하나를 앱이 거부해 화면에 닿지 않았다(11번 장 장애 2)</li>
       <li><b>468개 확인</b> GitHub Actions가 staging 채널(공개 URL) 번들의 SHA-256과 음성 파일의 크기, 형식을 대조한다. 수동 실행 3회가 모두 통과했고 마지막 실행(<a href="https://github.com/popo473056/yumyum-ref/actions/runs/48278753194" target="_blank" rel="noopener">run 48278753194</a>)이 지금 릴리스(레시피 61개, 음성 468개)와 매일 작업의 heartbeat를 봤다</li>
       <li><b>온도 기준</b> FSIS와 FoodSafety.gov 표를 보관본에서 읽어 검증 지침에 8행으로 고정했다(<a href="https://web.archive.org/web/20250102085348/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" target="_blank" rel="noopener">FSIS 온도표 보관본</a>). 원 페이지는 자동 요청에 403이라 그 전 검증 라운드 5회는 기억한 값을 썼다</li>
     </ul>
@@ -624,7 +624,7 @@ code.wrap{white-space:normal}
         </tbody>
       </table>
       <ul class="one">
-        <li><b>대조 실험</b> (<code>ops/runs/ablation/</code>) 같은 모델에 규칙 없이 삼계탕을 쓰게 하자 30초, 0.07달러에 오류 4건(생닭 씻기, 음성 200자 초과, 없는 분류 2개). 파이프라인의 삼계탕(출시본 수정)은 검증 1회 반려 뒤 통과했다. 현업 조리사나 영양사가 검토한 기록은 없다</li>
+        <li><b>대조 실험</b> (<code>ops/runs/ablation/</code>) 같은 모델에 규칙 없이 삼계탕을 쓰게 하자 30초, 0.07달러에 오류 4건(생닭 씻기, 음성 200자 초과, 없는 분류 2개). 파이프라인의 삼계탕(출시본 수정)은 1차 실행이 지시문 모순으로 멈춰 다시 돌렸고, 검증 1회 반려 뒤 통과했다. 현업 조리사나 영양사가 검토한 기록은 없다</li>
       </ul>
     </div>
   </div>
@@ -656,7 +656,7 @@ code.wrap{white-space:normal}
       <li><b>사람 손</b> 운영자: 승인(대기 3건이면 작업이 멈춤), 공개 전 조리 테스트, 공개용 음성 재합성</li>
       <li><b>권한</b> AWS IAM(<code>yum-</code> 자원만), Claude Code 로그인, GitHub, Apple 개발자 계정. 앱에는 자격증명 없음</li>
       <li><b>공개 사용자까지</b> production 주소를 넣은 앱 업데이트 1회(심사 12~26시간), 조리 테스트, 공개용 음성. 그 뒤로는 심사 없이 갱신</li>
-      <li><b>데이터 조건</b> 레시피 자체 작성, 기준은 USDA FSIS 공개 자료, 출시본 음성 Qwen3-TTS 프리셋 Ryan: 모델 카드와 LICENSE가 Apache-2.0이고 프리셋 음색과 생성물에 붙은 조항은 없다(12-09 확인, 서면 허락은 없음). staging의 macOS 음성은 개인 용도만 허용돼 production에서 거부(<code>docs/14</code>)</li>
+      <li><b>데이터 조건</b> 레시피 자체 작성, 기준은 USDA FSIS 공개 자료, 출시본 음성 Qwen3-TTS 프리셋 Ryan(Apache-2.0, 음색과 생성물에 붙은 조항 없음, 12-09 확인, 서면 허락 없음). staging의 macOS 음성은 개인 용도만 허용돼 production에서 거부. staging 주소도 공개 읽기라 교체 대상(<code>docs/14</code>)</li>
     </ul>
   </div>
 </section>
@@ -673,7 +673,7 @@ code.wrap{white-space:normal}
     <h4>근거 <span>지속가능성</span></h4>
     <ul>
       <li><b>장애 1</b> 감시기가 S3 HEAD 400건 중 13건에서 503을 받아 실패로 보고. 재시도와 대기 추가(<code>edca234</code>), 같은 채널 재감시 통과</li>
-      <li><b>장애 2</b> 게시기가 최소 앱 버전을 1.0.1로 적었는데 빌드는 1.0.0. 게시기 수정(앱 저장소), 재게시, 폰이 107초 뒤 활성화</li>
+      <li><b>장애 2</b> 게시기가 최소 앱 버전을 1.0.1로 적었는데 개발자 빌드는 버전 옵션이 빠져 기본값 1.0.0을 보고. 게시기 수정(앱 저장소), 재게시, 폰이 107초 뒤 활성화</li>
       <li><b>장애 3</b> 17:14 승인 12건이 같은 초, 검토 0초. 운영자가 대화창에서 승인한 것을 에이전트가 <code>approve.py</code>에 넘겨 적었다. 터미널이 아닌 입력을 거부(<code>84f0a35</code>). 이후 5건은 운영자가 직접(검토 92.8, 5.3, 3.3, 3.7, 7.2초)</li>
       <li><b>매일 09:05 <code>launchd</code></b> 감시와 다음 요청 하나를 승인 직전까지. 12-09 17:30 한 번 앞당겨 실행(감시 2.8초, 김치전 초안 153초). 실패하면 macOS 알림</li>
       <li><b>3시간 <code>launchd</code> 감시</b> 0시부터 3시간마다 47분, 감시만. 예약 실행 2회 통과: 12-09 21:47(3.1초), 12-10 00:47(3.0초). <code>ops/runs/daily.jsonl</code>의 <code>trigger: launchd</code></li>
@@ -738,7 +738,7 @@ code.wrap{white-space:normal}
       <tr><td>12-09 16:18</td><td>첫 staging 릴리스(55개, 음성 400개, 8.29초), 롤백 시험</td><td>롤백 2.53초, 감시 통과, 익명 쓰기 403</td></tr>
       <tr><td>12-09 16:22 장애 1</td><td>감시기가 S3 HEAD 400건 중 13건에서 503을 받아 실패로 보고</td><td>재시도와 대기 추가(<code>edca234</code>), 같은 채널 재감시 통과</td></tr>
       <tr><td>12-09 16:18 ~ 16:53</td><td>파이프라인 16회: 출시본 수정 13회, 새 요리 3회. 실패 2회(삼계탕 1차는 지시문 모순, 제육덮밥 1차는 반려 2회), 다시 돌림 3회</td><td>기록이 남은 15회 정가 합계 5.85달러. 삼계탕 1차는 같은 폴더에 다시 돌려 기록이 없다</td></tr>
-      <tr><td>12-09 17:16 장애 2</td><td>앱이 릴리스를 켜지 않았다. 게시기가 최소 앱 버전을 1.0.1로 적었는데 빌드는 1.0.0이다</td><td>게시기 수정(앱 저장소), 재게시, 폰이 107초 뒤 활성화</td></tr>
+      <tr><td>12-09 17:16 장애 2</td><td>앱이 릴리스를 켜지 않았다. 게시기가 최소 앱 버전을 1.0.1로 적었는데 개발자 빌드는 버전 옵션이 빠져 기본값 1.0.0을 보고했다</td><td>게시기 수정(앱 저장소), 재게시, 폰이 107초 뒤 활성화</td></tr>
     </tbody>
   </table>
   <p class="anote rise" style="--i:2">이어지는 기록은 다음 장. 장애 기록 원문은 <code>ops/runs/incidents.md</code>.</p>
@@ -752,7 +752,7 @@ code.wrap{white-space:normal}
     <tbody>
       <tr><td>12-09 17:30</td><td>매일 작업(<code>launchd</code>, 09:05 예약)을 한 번 앞당겨 실행: 감시 2.8초, 다음 요청 김치전 초안 153초</td><td>상태 ok, heartbeat 업로드, 김치전 승인 대기. 실패하면 macOS 알림</td></tr>
       <tr><td>12-09 17:47 장애 3</td><td>17:14 승인 12건이 같은 초, 검토 0초로 기록됐다. 운영자가 대화창에서 승인한 것을 에이전트가 <code>approve.py</code>에 넘겨 적었다</td><td><code>approve.py</code>가 터미널이 아닌 입력을 거부(<code>84f0a35</code>). 이후 승인은 운영자가 직접</td></tr>
-      <tr><td>12-09 17:40 ~ 18:32</td><td>평가 위원회 에이전트가 고른 새 요리 고등어조림 170초, 0.56달러, 반려 4건 뒤 통과. 18:27 운영자가 터미널에서 직접 승인 3건(검토 92.8초, 5.3초, 3.3초), 릴리스 <code>be390d</code>(59개, 40초)</td><td>18:32 폰 활성화, 고등어조림 화면</td></tr>
+      <tr><td>12-09 17:40 ~ 18:32</td><td>평가 위원회 에이전트가 고른 새 요리 고등어조림 170초, 0.56달러, 검증 지적 4건 고쳐 2회차 통과. 18:27 운영자가 터미널에서 직접 승인 3건(검토 92.8초, 5.3초, 3.3초), 릴리스 <code>be390d</code>(59개, 40초)</td><td>18:32 폰 활성화, 고등어조림 화면</td></tr>
       <tr><td>12-09 18:26 ~ 19:12</td><td>평가 위원회 에이전트가 고른 오징어볶음 97초 0.31달러, 이미 있는 요리의 대체 경로로 비건 순두부찌개 104초 0.34달러. 운영자 승인 18:50(비건, 검토 3.7초)과 19:08(오징어볶음, 7.2초)</td><td>릴리스 <code>6a683c</code>(61개, 49초), 19:12 폰 활성화(첫 장 화면)</td></tr>
       <tr><td>12-09 16:21, 19:07, 19:12</td><td>GitHub Actions <code>content-monitor</code> 수동 실행 3회(55개, 59개, 61개와 음성 468개, heartbeat 1.7시간 전)</td><td>모두 통과. 3시간마다 예약도 걸려 있으나 아직 0회. 실패하면 GitHub가 메일로 알린다</td></tr>
       <tr><td>12-09 21:47, 12-10 00:47</td><td>3시간 감시(<code>launchd</code> <code>com.yumyum.ops-monitor</code>) 예약 실행 2회, 사람 손 없이</td><td>둘 다 통과(3.1초, 3.0초), 레시피 61개와 음성 468개</td></tr>
@@ -799,7 +799,7 @@ code.wrap{white-space:normal}
       <tr><td>확장성</td><td>프로필만 바꾼 비건 사례 실행, 스킬과 Quick Start, 처리 시간과 비용 상한 수치(12번 장)</td><td>다른 사람이 스킬을 쓴 기록</td></tr>
       <tr><td>도메인 지식</td><td>규칙 30개와 프로필의 위치, FSIS와 FoodSafety.gov 보관본에서 고정한 온도표, 지식 없이 틀린 대조 실험과 출시본 17건(9번 장)</td><td>현업 조리사 검토</td></tr>
       <tr><td>에이전트 활용</td><td>초안과 검증 두 역할이 도구로 실행, 사람 승인 지점, 검사기 통과 뒤 잡아서 고친 25건과 실패 뒤 재실행(3, 4, 6번 장)</td><td></td></tr>
-      <tr><td>유용성</td><td>staging 기준 앱 심사 12~26시간이 2~4분으로, 하루 17건 승인, 출시본 오류 17건이 난 11개 레시피 모두 수정, 앱 첫 다운로드 6건(2, 7, 16번 장)</td><td>운영 도구를 나 말고 쓴 사람, 반복 사용</td></tr>
+      <tr><td>유용성</td><td>staging 기준 앱 심사 12~26시간이 2~4분으로, 하루 17건 승인, 출시본 오류 17건이 난 11개 레시피 모두 수정, 앱 첫 다운로드 6건(에이전트팀 이전인 11월, 2, 7, 16번 장)</td><td>운영 도구를 나 말고 쓴 사람, 반복 사용</td></tr>
     </tbody>
   </table>
 </section>

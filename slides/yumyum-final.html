@@ -371,7 +371,7 @@ html,body{height:auto;overflow:visible;background:#fff}
   <table class="crit rise" style="--i:1">
     <thead><tr><th>지식</th><th>들어간 곳</th><th>이 지식이 없으면 틀리는 사례</th></tr></thead>
     <tbody>
-      <tr><td>가금 165°F(74°C), 다진 고기 160°F(71°C), 통살과 생선 145°F(63°C)와 3분 휴지. 색이나 육즙으로 판단하지 않는다(USDA FSIS)</td><td><code>ops/rules.py</code> <code>doneness.*</code> 6개, <code>ops/profiles/*.json</code>의 <code>doneness</code>, <code>ops/agents/verifier.md</code>(CDC 원문 대조)</td><td>출시본 불고기 "until browned", 삼계탕 "thigh juices run clear". 11개 레시피 17건</td></tr>
+      <tr><td>가금 165°F(74°C), 다진 고기 160°F(71°C), 통살과 생선 145°F(63°C)와 3분 휴지. 색이나 육즙으로 판단하지 않는다(USDA FSIS)</td><td><code>ops/rules.py</code> <code>doneness.*</code> 6개(새우, 오징어는 불투명해지는 외관 기준), <code>ops/profiles/*.json</code>의 <code>doneness</code>, <code>ops/agents/verifier.md</code>(CDC 원문 대조)</td><td>출시본 불고기 "until browned", 삼계탕 "thigh juices run clear". 11개 레시피 17건</td></tr>
       <tr><td>생닭과 생고기를 씻지 않는다. 데친 뒤 헹구는 것은 예외(USDA FSIS)</td><td><code>safety.wash-raw-meat</code></td><td>규칙 없이 같은 모델이 쓴 삼계탕: "Rinse the chickens inside and out under cold water"</td></tr>
       <tr><td>장류, 젓갈, 육수에 숨은 알레르기(FDA 주요 9종)</td><td><code>allergens.*</code> 3개</td><td>출시본 만둣국 "beef or anchovy broth"에 Fish 미표기</td></tr>
       <tr><td>한글 이름 크게, 국립국어원 로마자 표기 작게. 대파와 쪽파처럼 재료 한글명</td><td><code>names.*</code> 4개, 검증 지시문</td><td>닭갈비 초안이 US scallion을 대파로 적은 것을 검증 에이전트가 잡았다</td></tr>

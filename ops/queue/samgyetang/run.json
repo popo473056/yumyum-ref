@@ -1,0 +1,202 @@
+{
+  "id": "samgyetang",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:24:16Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:24:16Z",
+      "end": "2026-12-09T07:24:42Z",
+      "seconds": 26.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.1064021,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 5126,
+        "cache_creation_input_tokens": 12595,
+        "cache_read_input_tokens": 44593
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 - <<'E'\\nimport json\\nd=json.load(open('ops/queue/samgyetang/original.json'))\\nd['revision']=2\\nd['updatedAt']='2026-12-09T07:24:16Z'\\ns"
+      ],
+      "result": "The last check returned `ok: true` with no errors. I wrote the candidate to `ops/queue/samgyetang/candidate.json`.\n\n- **Fix:** Step 5 now says the thickest part of the thigh must read 165°F (74°C) on a food thermometer. I changed the matching `speechText` to match and gave that step the new audio id `samgyetang-r2-step-5`. I also set `revision` to 2 and `updatedAt` to the new timestamp.\n- **Warnings:** The two warnings (`audio.id` and `id.exists`) are the expected ones for a repair of a published recipe, so I left them.\n- **For the human editor:** The original `safetyNotes` line writes \"165 F (74 C)\" without the degree sign. I left it because it wasn't flagged.\n- **Stuffing:** The hens are stuffed with rice, so you may want a \"check the stuffing too\" cue."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:24:42Z",
+      "end": "2026-12-09T07:24:42Z",
+      "seconds": 0.1,
+      "ok": true,
+      "errors": 0,
+      "warnings": 2
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:24:42Z",
+      "end": "2026-12-09T07:25:06Z",
+      "seconds": 23.5,
+      "model": "sonnet",
+      "total_cost_usd": 0.0812032,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2580,
+        "cache_creation_input_tokens": 12517,
+        "cache_read_input_tokens": 39873
+      },
+      "num_turns": 9,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd /Users/dev/work/yori/ops/queue/samgyetang && diff <(python3.13 -c \\\"import json;print(json.dumps(json.load(open('original.json')),indent=1,ensur"
+      ],
+      "output": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "path": "steps[4].displayText",
+            "problem": "\"The thickest part of the thigh must read 165°F (74°C) on a food thermometer.\" The hens are stuffed with rice, garlic and jujube. USDA requires the stuffing to reach 165°F as well, and rice in the cavity heats slower than the thigh. The step checks only the thigh. It also says nothing about what to do if the reading is lower, and nothing about how to take a reading from a hen sitting in hot broth.",
+            "fix": "Replace with: \"Lower to low, cover and simmer 50 minutes. Lift one hen out with tongs onto a plate. Push a food thermometer into the thickest part of the thigh without touching bone, then into the center of the rice stuffing. Both must read at least 165°F (74°C). If either is lower, return the hen to the pot, cover and simmer 5 more minutes, then check again.\" Update speechText to match, with \"one hundred sixty-five degrees Fahrenheit (seventy-four Celsius)\" in words and no symbols.",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          },
+          {
+            "path": "steps[4].speechText",
+            "problem": "The speech matches the thigh-only check. It must change together with displayText once the stuffing is added. Its audioId is already r2, which is correct.",
+            "fix": "Rewrite it to say the same as the new displayText, with numbers and units in words.",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Chart: fsis.usda.gov and foodsafety.gov both returned 403. cdc.gov/food-safety/prevention/index.html worked and confirms poultry 165°F. Stuffing at 165°F is from the USDA chart as I know it, not from the CDC page.",
+          "Changed paths match the pipeline list: revision, steps[4].displayText, steps[4].speechText, steps[4].audioId, updatedAt. I could not run a diff because Bash was denied. I compared the candidate to the original by reading both, and found no other differences.",
+          "The finding doneness.visual-only is addressed: the juices-run-clear wording is gone and 165°F is given. It is incomplete because it leaves out the stuffing.",
+          "The thigh temperature is correct for poultry. No rest is needed for poultry.",
+          "Outside repair: steps[1].displayText says \"a ginseng root\" for each hen, but ginseng is optional and has no fallback wording.",
+          "Outside repair: safetyNotes[0] names only the thigh and does not mention the stuffing. Queue it for a separate repair.",
+          "Outside repair: safetyNotes has no hot-broth or splash warning for lifting the hens. Only a cool-down note is there.",
+          "Outside repair: allergens is [], which is right for these ingredients. The garlic, jujube, rice and hen quantities add up across steps 2 and 4: 8 garlic, 4 jujubes.",
+          "Titles checked: 삼계탕 gives Samgyetang under Revised Romanization. Korean names for the ingredients are correct.",
+          "Checker output: ok, with only the expected audio.id and id.exists warnings."
+        ]
+      },
+      "result": "its in words.\",\"source\":\"domain knowledge\"}],\"checked\":[\"Chart: fsis.usda.gov and foodsafety.gov both returned 403. cdc.gov/food-safety/prevention/index.html worked and confirms poultry 165°F. Stuffing at 165°F is from the USDA chart as I know it, not from the CDC page.\",\"Changed paths match the pipeline list: revision, steps[4].displayText, steps[4].speechText, steps[4].audioId, updatedAt. I could not run a diff because Bash was denied. I compared the candidate to the original by reading both, and found no other differences.\",\"The finding doneness.visual-only is addressed: the juices-run-clear wording is gone and 165°F is given. It is incomplete because it leaves out the stuffing.\",\"The thigh temperature is correct for poultry. No rest is needed for poultry.\",\"Outside repair: steps[1].displayText says \\\"a ginseng root\\\" for each hen, but ginseng is optional and has no fallback wording.\",\"Outside repair: safetyNotes[0] names only the thigh and does not mention the stuffing. Queue it for a separate repair.\",\"Outside repair: safetyNotes has no hot-broth or splash warning for lifting the hens. Only a cool-down note is there.\",\"Outside repair: allergens is [], which is right for these ingredients. The garlic, jujube, rice and hen quantities add up across steps 2 and 4: 8 garlic, 4 jujubes.\",\"Titles checked: 삼계탕 gives Samgyetang under Revised Romanization. Korean names for the ingredients are correct.\",\"Checker output: ok, with only the expected audio.id and id.exists warnings.\"]}"
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "start": "2026-12-09T07:25:06Z",
+      "end": "2026-12-09T07:26:15Z",
+      "seconds": 69.6,
+      "model": "sonnet",
+      "total_cost_usd": 0.2295086,
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 12774,
+        "cache_creation_input_tokens": 21758,
+        "cache_read_input_tokens": 143281
+      },
+      "num_turns": 9,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd /Users/dev/work/yori/ops/queue/samgyetang && python3.13 -I - <<'E'\\nimport json\\nd=json.load(open('original.json'))\\nd['revision']=2\\nd['updated",
+        "Bash {\"command\": \"python3.13 - <<'E'\\nE\\necho skip\"}"
+      ],
+      "result": "The last check returned `ok: true` with no errors. The only warnings are the `audio.id` and `id.exists` ones that repair mode expects.\n\n- **One step became four.** The new text doesn't fit in 200 characters, so I split step 5 into four steps:\n  - Step 5 is the simmer.\n  - Step 6 lifts a hen out with tongs.\n  - Step 7 takes the thermometer reading in the thigh and in the rice center, both at least 165°F (74°C).\n  - Step 8 returns the hen for 5 more minutes if either reading is lower.\n- **Serve step.** Serve is now step 9. I kept its old `audioId` (`samgyetang-step-6`) because its speech didn't change. That id no longer matches its position, which is why the checker warns on it.\n- **Other edits.** Steps 5–8 use `samgyetang-r2-step-N` audio ids. I dropped \"juices run clear\" from the simmer step, since color isn't a safety cue. I also changed the first `safetyNotes` line to cover the stuffing.\n- **For the human editor.** Step 8 has no timer, because the extra 5 minutes only apply when a reading is low. Say if you want one. The new audio for steps 5–8 needs recording."
+    },
+    {
+      "stage": "check",
+      "round": 2,
+      "start": "2026-12-09T07:26:15Z",
+      "end": "2026-12-09T07:26:15Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 6
+    },
+    {
+      "stage": "verify",
+      "round": 2,
+      "start": "2026-12-09T07:26:15Z",
+      "end": "2026-12-09T07:26:37Z",
+      "seconds": 21.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.0849795,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2145,
+        "cache_creation_input_tokens": 14143,
+        "cache_read_input_tokens": 54882
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [],
+        "checked": [
+          "Chart: USDA FSIS and foodsafety.gov returned 403; https://www.cdc.gov/food-safety/prevention/index.html worked and confirms 165°F for all poultry (stuffing is not named there, but casseroles and leftovers are 165°F, and I know USDA requires 165°F for stuffing)",
+          "Finding doneness.visual-only (steps[4]): the 'juices run clear' cue is gone from steps[4]. Steps 6 to 8 now cover lifting one hen out with tongs, probing the thigh away from bone and then the center of the rice, 165°F (74°C) for both, and a re-simmer for 5 minutes followed by another check if either reading is low.",
+          "Previous round, steps[4].displayText: fixed. The 165°F reading is no longer on the simmer step. It now sits on the step where the cook can measure it, and it covers both the thigh and the stuffing. The lower-reading action and the way to probe a hen from the pot are both given.",
+          "Previous round, steps[4].speechText: fixed. The speech for steps 6 to 8 matches the display text with numbers and units in words and no symbols.",
+          "safetyNotes[0] now says poultry and the rice stuffing must both reach 165°F, and it keeps the wash-hands and tools line. This is correct and consistent with steps 7 and 8.",
+          "Changed paths: only revision, steps, safetyNotes[0] and updatedAt differ from the original, as the pipeline reported. Ingredients, allergens, titles, servings and times are untouched. Steps 1 to 4 and the serve step keep their original text and audioIds. The new steps 5 to 8 use r2 ids, and the serve step keeps its original id because its speechText did not change. Audio ids are out of scope per the repair rules.",
+          "Step statements are true when the cook reads them. Step 5 only simmers and makes no doneness claim. Step 6 lifts the hen out. Step 7 measures. Step 8 returns the hen to the pot at low heat. Step 9 serves.",
+          "Romanization of 삼계탕: sam-gye-tang, so Samgyetang is correct. Korean names in the ingredient list are unchanged and correct.",
+          "Allergens: the list is empty and matches the original. No soy sauce, gochujang or other hidden allergen sources are present. Profile forbidden items: the checker passed and I found none.",
+          "Outside repair: steps[4], the 5-minute re-simmer in steps[7] has no timer. This is a minor point and fine as written. The 2 lb chicken substitute note says to cook 15 minutes longer, but the temperature check governs doneness, so it is not a problem."
+        ]
+      },
+      "result": " steps[4].speechText: fixed. The speech for steps 6 to 8 matches the display text with numbers and units in words and no symbols.\",\"safetyNotes[0] now says poultry and the rice stuffing must both reach 165°F, and it keeps the wash-hands and tools line. This is correct and consistent with steps 7 and 8.\",\"Changed paths: only revision, steps, safetyNotes[0] and updatedAt differ from the original, as the pipeline reported. Ingredients, allergens, titles, servings and times are untouched. Steps 1 to 4 and the serve step keep their original text and audioIds. The new steps 5 to 8 use r2 ids, and the serve step keeps its original id because its speechText did not change. Audio ids are out of scope per the repair rules.\",\"Step statements are true when the cook reads them. Step 5 only simmers and makes no doneness claim. Step 6 lifts the hen out. Step 7 measures. Step 8 returns the hen to the pot at low heat. Step 9 serves.\",\"Romanization of 삼계탕: sam-gye-tang, so Samgyetang is correct. Korean names in the ingredient list are unchanged and correct.\",\"Allergens: the list is empty and matches the original. No soy sauce, gochujang or other hidden allergen sources are present. Profile forbidden items: the checker passed and I found none.\",\"Outside repair: steps[4], the 5-minute re-simmer in steps[7] has no timer. This is a minor point and fine as written. The 2 lb chicken substitute note says to cook 15 minutes longer, but the temperature check governs doneness, so it is not a problem.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-only steps[4]",
+      "problem": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[4].displayText",
+      "problem": "\"The thickest part of the thigh must read 165°F (74°C) on a food thermometer.\" The hens are stuffed with rice, garlic and jujube. USDA requires the stuffing to reach 165°F as well, and rice in the cavity heats slower than the thigh. The step checks only the thigh. It also says nothing about what to do if the reading is lower, and nothing about how to take a reading from a hen sitting in hot broth.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[4].speechText",
+      "problem": "The speech matches the thigh-only check. It must change together with displayText once the stuffing is added. Its audioId is already r2, which is correct.",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "doneness.visual-only",
+      "path": "steps[4]",
+      "message": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)"
+    }
+  ],
+  "checkSha256": "5322fd5b6ff640c3c9eb1bd88faa4324d5edd0a789bc6a142433f9699db143df",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:26:37Z",
+  "totalSeconds": 142,
+  "totalCostUsd": 0.5021,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "rule": "schema",
+      "path": "",
+      "message": "$.steps[2].speechText: longer than 200"
+    }
+  ],
+  "warnings": []
+}

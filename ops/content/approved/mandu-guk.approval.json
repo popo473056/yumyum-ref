@@ -1,0 +1,11 @@
+{
+  "id": "mandu-guk",
+  "mode": "fix",
+  "revision": 2,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T08:14:34Z",
+  "checkSha256": "0a01f8828c818d2dfb8f3f693d778e01f9cd6b83676d1f49eebcdda25666252a",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 0.0,
+  "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+}

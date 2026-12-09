@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'gochujang-jjigae' already exists in the seed bundle"
+    }
+  ]
+}

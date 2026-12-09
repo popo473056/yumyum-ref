@@ -1,0 +1,216 @@
+{
+  "id": "kare-raiseu",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:41:53Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:41:53Z",
+      "end": "2026-12-09T07:42:20Z",
+      "seconds": 27.1,
+      "model": "sonnet",
+      "total_cost_usd": 0.10207000000000002,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 4900,
+        "cache_creation_input_tokens": 12095,
+        "cache_read_input_tokens": 44144
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 - <<'E'\\nimport json\\nd=json.load(open('ops/queue/kare-raiseu/original.json'))\\nd['revision']=2\\nd['updatedAt']='2026-12-09T07:41:53Z'\\n"
+      ],
+      "result": "The last check returned `ok: true` with no errors. Its only warning is the expected `id.exists`.\n\nI changed `safetyNotes[1]`. It no longer says \"no pink remains\". It now tells the cook to check the pork with a food thermometer in the thickest piece and reach 145°F (63°C). I also set `revision` to 2 and `updatedAt` to the new timestamp.\n\nThe editor should double-check two things:\n- **Doneness steps:** Step 2 still says \"until the pork is no longer pink\", and no step states 145°F (63°C). The checker did not flag either, and you asked for the smallest fix. You may want to move the temperature onto the simmer step and drop the \"no longer pink\" cue from the sear step.\n- **Rest time:** I did not add a 3-minute rest to the note. Your doneness rule asks for one on whole cuts, but these are simmered cubes."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:42:20Z",
+      "end": "2026-12-09T07:42:20Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 1
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:42:20Z",
+      "end": "2026-12-09T07:42:49Z",
+      "seconds": 29.2,
+      "model": "sonnet",
+      "total_cost_usd": 0.1056893,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 4233,
+        "cache_creation_input_tokens": 14706,
+        "cache_read_input_tokens": 42207
+      },
+      "num_turns": 9,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd /Users/dev/work/yori/ops/queue/kare-raiseu; cat candidate.json; cat check.json; diff <(python3.13 -m json.tool original.json) <(python3.13 -m js"
+      ],
+      "output": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "path": "safetyNotes[1]",
+            "problem": "\"Check the pork with a food thermometer in the thickest piece: it must reach 145°F (63°C).\" The note gives no 3 minute rest, which the chart requires for whole cuts of pork. It also doesn't say when to probe. Step 2 only browns the pork, and the pork finishes cooking in the simmer in steps 3-4.",
+            "fix": "Rewrite the line, for example: \"Wash your hands and the cutting board after handling raw pork. After the curry has simmered, check the largest piece of pork with a food thermometer. It must reach 145°F (63°C). Keep it at that temperature for 3 minutes before serving.\" Change only this line.",
+            "source": "domain knowledge (USDA FSIS chart values; chart not fetched, all attempted URLs returned 403)"
+          },
+          {
+            "path": "safetyNotes[1]",
+            "problem": "The only temperature is 145°F, but the ingredient list offers \"Chicken thigh or beef\" as substitutes. Chicken must reach 165°F (74°C), so a cook who swaps in chicken and follows this note will undercook it.",
+            "fix": "Add to the same line: \"If you use chicken, it must reach 165°F (74°C). Beef pieces need 145°F (63°C) with a 3 minute rest.\"",
+            "source": "domain knowledge (USDA FSIS chart values)"
+          },
+          {
+            "path": "safetyNotes[1]",
+            "problem": "The note says to probe \"the thickest piece\", but the pork is cut into 1/2 inch (1.5 cm) cubes. A probe thermometer can't read a cube that small accurately.",
+            "fix": "Tell the cook how to take the reading: \"Use a thin-tip probe, or lift out the largest cube and insert the probe sideways into its center. Don't let the tip touch the pot.\"",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Chart not fetched: the fsis.usda.gov URL and the foodsafety.gov URL both returned HTTP 403, and the cdc.gov URL was not tried. I used the known values: poultry 165°F, whole cuts of pork and beef 145°F with a 3 minute rest.",
+          "I could not run the Bash tool, so I did not re-run ops/check.py. I read the supplied check.json: ok true, and the only warning is id.exists, which is expected on a repair.",
+          "Compared original.json and candidate.json by reading them. The only differences I found are revision (1 to 2), updatedAt, and safetyNotes[1]. This matches the pipeline's changed-path list, so no unrelated edits.",
+          "The sources[0].reviewNote wording looks nearly the same in both files. It is not in the pipeline's changed paths, so I treated it as unchanged.",
+          "The repair removes the color/juices cue from safetyNotes[1]. The new text is wrong on the points listed in the issues.",
+          "Allergens: Wheat is listed. Curry powder and the Japanese roux substitute usually contain wheat flour, so that is correct. The roux can also contain milk or soy, depending on the brand. That is not part of this repair.",
+          "outside repair: steps[1].displayText and steps[1].speechText still say \"until the pork is no longer pink\". That is a color cue, and nothing is being measured at that step.",
+          "outside repair: no step has a safetyNote or tells the cook when to take the pork temperature.",
+          "outside repair: step 4 speechText adds \"The curry is ready when it coats a spoon\", which displayText doesn't have.",
+          "Names: koreanTitle 카레라이스 matches romanizedTitle Kare-raiseu under Revised Romanization. This is unchanged from the original and not touched by the repair."
+        ]
+      },
+      "result": "s: poultry 165°F, whole cuts of pork and beef 145°F with a 3 minute rest.\",\"I could not run the Bash tool, so I did not re-run ops/check.py. I read the supplied check.json: ok true, and the only warning is id.exists, which is expected on a repair.\",\"Compared original.json and candidate.json by reading them. The only differences I found are revision (1 to 2), updatedAt, and safetyNotes[1]. This matches the pipeline's changed-path list, so no unrelated edits.\",\"The sources[0].reviewNote wording looks nearly the same in both files. It is not in the pipeline's changed paths, so I treated it as unchanged.\",\"The repair removes the color/juices cue from safetyNotes[1]. The new text is wrong on the points listed in the issues.\",\"Allergens: Wheat is listed. Curry powder and the Japanese roux substitute usually contain wheat flour, so that is correct. The roux can also contain milk or soy, depending on the brand. That is not part of this repair.\",\"outside repair: steps[1].displayText and steps[1].speechText still say \\\"until the pork is no longer pink\\\". That is a color cue, and nothing is being measured at that step.\",\"outside repair: no step has a safetyNote or tells the cook when to take the pork temperature.\",\"outside repair: step 4 speechText adds \\\"The curry is ready when it coats a spoon\\\", which displayText doesn't have.\",\"Names: koreanTitle 카레라이스 matches romanizedTitle Kare-raiseu under Revised Romanization. This is unchanged from the original and not touched by the repair.\"]}"
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "start": "2026-12-09T07:42:49Z",
+      "end": "2026-12-09T07:43:36Z",
+      "seconds": 46.5,
+      "model": "sonnet",
+      "total_cost_usd": 0.1681384,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 9326,
+        "cache_creation_input_tokens": 16963,
+        "cache_read_input_tokens": 68001
+      },
+      "num_turns": 7,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd ops/queue/kare-raiseu && python3.13 -I - <<'E'\\nimport json\\nd=json.load(open('candidate.json'))\\nd['safetyNotes'][1:]=[\\n\\\"Wash your hands and "
+      ],
+      "result": "The last check returned `ok: true`. Its only warning is the expected `id.exists` one.\n\n- **Safety notes:** I fixed `safetyNotes[1]` and split it into three lines, because the combined text ran over the 200-character field limit. The lines cover:\n  - The pork probe timing: after the simmer, check the largest cube, 145°F (63°C), then rest 3 minutes.\n  - How to take the reading: a thin-tip probe, or lift out the largest cube and insert the probe sideways without touching the pot.\n  - Substitutes: chicken must reach 165°F (74°C), and beef pieces need 145°F (63°C) with a 3 minute rest.\n- **Other changes:** `revision` is now 2 and `updatedAt` is the new timestamp. No `displayText`, `speechText` or audio ids changed.\n- **For the editor:** Step 2 still says \"until the pork is no longer pink\". It's a sear cue and wasn't flagged, so I left it. It also doesn't state a safe temperature, as the rules require. You may want to reword it to \"browned\" later."
+    },
+    {
+      "stage": "check",
+      "round": 2,
+      "start": "2026-12-09T07:43:36Z",
+      "end": "2026-12-09T07:43:36Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 1
+    },
+    {
+      "stage": "verify",
+      "round": 2,
+      "start": "2026-12-09T07:43:36Z",
+      "end": "2026-12-09T07:43:55Z",
+      "seconds": 18.8,
+      "model": "sonnet",
+      "total_cost_usd": 0.07633899999999999,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1941,
+        "cache_creation_input_tokens": 13046,
+        "cache_read_input_tokens": 33772
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [],
+        "checked": [
+          "Chart: USDA and foodsafety.gov returned 403; CDC https://www.cdc.gov/food-safety/prevention/index.html worked (whole cuts of pork, beef and lamb 145°F with a 3 minute rest; poultry 165°F; color is not a reliable doneness cue).",
+          "Finding doneness.visual-note: safetyNotes[1] no longer relies on color. It gives 145°F (63°C), the 3 minute rest, and says to probe after the curry has simmered. The cooking finishes in steps 3-4, so this timing is correct.",
+          "Previous issue 1 (rest and timing) is fixed. The note says to check after simmering and rest 3 minutes. It is worded slightly differently from my suggestion, but it is correct.",
+          "Previous issue 2 (chicken/beef substitutes) is fixed. safetyNotes[3] gives chicken 165°F (74°C) and beef 145°F (63°C) with a 3 minute rest.",
+          "Previous issue 3 (probe on small cubes) is fixed. safetyNotes[2] says to use a thin-tip probe or lift out the largest cube, insert sideways into its center, and keep the tip off the pot.",
+          "Changed paths are only revision, safetyNotes and updatedAt. Both safetyNotes[2] and [3] are new lines, and both belong to the same fix. No step, ingredient or speech text changed, so no speechText/displayText mismatch.",
+          "Raw-pork handwashing and cutting-board warning kept in safetyNotes[1]. Hot-splatter warning kept in safetyNotes[0].",
+          "Allergens: Wheat still correct for the curry powder and roux substitute. The fix did not change allergens.",
+          "Re-run of the checker is not needed: check.json is ok with only the expected id.exists warning.",
+          "outside repair: steps[1].displayText \"until the pork is no longer pink\" is a color cue on a step where the pork is only browned. Queue a separate repair to say the pork is not cooked through yet and finishes in step 3.",
+          "outside repair: ingredientGroups[0].ingredients[7].substituteNote Japanese curry roux is brand-dependent and may add milk, soy or other allergens. It needs a label warning.",
+          "outside repair: steps[2] and steps[3] do not tell the cook to take the pork temperature reading. The probe instruction exists only in safetyNotes. Consider setting steps[3].safetyNote."
+        ]
+      },
+      "result": "m my suggestion, but it is correct.\",\"Previous issue 2 (chicken/beef substitutes) is fixed. safetyNotes[3] gives chicken 165°F (74°C) and beef 145°F (63°C) with a 3 minute rest.\",\"Previous issue 3 (probe on small cubes) is fixed. safetyNotes[2] says to use a thin-tip probe or lift out the largest cube, insert sideways into its center, and keep the tip off the pot.\",\"Changed paths are only revision, safetyNotes and updatedAt. Both safetyNotes[2] and [3] are new lines, and both belong to the same fix. No step, ingredient or speech text changed, so no speechText/displayText mismatch.\",\"Raw-pork handwashing and cutting-board warning kept in safetyNotes[1]. Hot-splatter warning kept in safetyNotes[0].\",\"Allergens: Wheat still correct for the curry powder and roux substitute. The fix did not change allergens.\",\"Re-run of the checker is not needed: check.json is ok with only the expected id.exists warning.\",\"outside repair: steps[1].displayText \\\"until the pork is no longer pink\\\" is a color cue on a step where the pork is only browned. Queue a separate repair to say the pork is not cooked through yet and finishes in step 3.\",\"outside repair: ingredientGroups[0].ingredients[7].substituteNote Japanese curry roux is brand-dependent and may add milk, soy or other allergens. It needs a label warning.\",\"outside repair: steps[2] and steps[3] do not tell the cook to take the pork temperature reading. The probe instruction exists only in safetyNotes. Consider setting steps[3].safetyNote.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-note safetyNotes[1]",
+      "problem": "safetyNotes give a color or juices cue instead of a temperature",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "safetyNotes[1]",
+      "problem": "\"Check the pork with a food thermometer in the thickest piece: it must reach 145°F (63°C).\" The note gives no 3 minute rest, which the chart requires for whole cuts of pork. It also doesn't say when to probe. Step 2 only browns the pork, and the pork finishes cooking in the simmer in steps 3-4.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "safetyNotes[1]",
+      "problem": "The only temperature is 145°F, but the ingredient list offers \"Chicken thigh or beef\" as substitutes. Chicken must reach 165°F (74°C), so a cook who swaps in chicken and follows this note will undercook it.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "safetyNotes[1]",
+      "problem": "The note says to probe \"the thickest piece\", but the pork is cut into 1/2 inch (1.5 cm) cubes. A probe thermometer can't read a cube that small accurately.",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "doneness.visual-note",
+      "path": "safetyNotes[1]",
+      "message": "safetyNotes give a color or juices cue instead of a temperature"
+    }
+  ],
+  "checkSha256": "c0e48801a52ffff992e055bd441796448e557f809f5bf9336d1078955ad3d008",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:43:55Z",
+  "totalSeconds": 122,
+  "totalCostUsd": 0.4522,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

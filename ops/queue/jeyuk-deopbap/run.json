@@ -1,0 +1,121 @@
+{
+  "id": "jeyuk-deopbap",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "ready_for_human",
+  "startedAt": "2026-12-09T07:50:50Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:50:50Z",
+      "end": "2026-12-09T07:51:47Z",
+      "seconds": 56.4,
+      "model": "sonnet",
+      "total_cost_usd": 0.20101099999999997,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 11241,
+        "cache_creation_input_tokens": 19857,
+        "cache_read_input_tokens": 88549
+      },
+      "num_turns": 10,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 -I - <<'E'\\nimport json\\nd=json.load(open('ops/queue/jeyuk-deopbap/original.json'))\\nd['revision']=2\\nd['updatedAt']='2026-12-09T07:50:5"
+      ],
+      "result": "The last check returned `ok: true`. Its only warnings were `audio.id` and `id.exists`, which are expected for a repair.\n\n- **Step 4 (`doneness.visual-only`):** I added a food-thermometer reading of 145°F (63°C) in the thickest piece, then a 3-minute rest. The `speechText` says the same in words, and its audio id is now `jeyuk-deopbap-r2-step-4`.\n- **`safetyNotes[1]` (`doneness.visual-note`):** The \"no pink remains\" line now gives 145°F (63°C) plus the rest, and keeps the raw-pork handwashing advice.\n- **Revision fields:** `revision` is 2 and `updatedAt` is 2026-12-09T07:50:50Z. Nothing else changed.\n- **For the editor:** The 6-minute stir-fry time is unchanged. Please check it still reaches 145°F for thicker slices. The 3-minute rest has no timer of its own, so it falls inside the 360-second step timer.\n- **Tooling:** My first attempt to write the file with a Python script was denied, so I wrote the JSON directly instead."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:51:47Z",
+      "end": "2026-12-09T07:51:47Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 2
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:51:47Z",
+      "end": "2026-12-09T07:52:11Z",
+      "seconds": 24.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.0799377,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2656,
+        "cache_creation_input_tokens": 11569,
+        "cache_read_input_tokens": 56936
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "path": "steps[3].displayText",
+            "problem": "\"Rest 3 minutes.\" does not say to take the pan off the heat. The pan is on high with a sugary sauce, so a cook who leaves it there could burn the sauce. A first-time cook may also be unsure whether to keep stirring.",
+            "fix": "Optional wording: \"...reads 145°F (63°C) on a food thermometer. Turn off the heat and rest 3 minutes.\" Make the same change in speechText. This is a minor wording note and does not block approval.",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Temperature source: the USDA and foodsafety.gov URLs returned 403. https://www.cdc.gov/food-safety/prevention/index.html worked. It gives 145°F plus a 3 minute rest for whole cuts of pork and 160°F for ground pork, and says color is not a reliable indicator.",
+          "Finding doneness.visual-only (steps[3]): fixed. The step now gives 145°F (63°C) with a probe location (thickest piece) and a 3 minute rest. The pork is sliced, not ground, so 145°F is correct. The listed substitutes, pork belly and pork loin, are also whole cuts at 145°F.",
+          "Finding doneness.visual-note (safetyNotes[1]): fixed. It now says 145°F (63°C) in the thickest piece, rest 3 minutes, and wash hands and board. No color or juices cue is left.",
+          "The temperature sits on the step where the pork finishes cooking. Step 3 only cooks the onion, and step 2 only marinates. Nothing implies the pork is safe before step 4.",
+          "speechText for step 4 matches displayText, with numbers and units written out in words.",
+          "Changed paths match the pipeline list exactly: revision (1 to 2), steps[3].displayText, speechText and audioId, safetyNotes[1], and updatedAt. I diffed the rest of the file against the original and found no other changes. Audio ids were not assessed, per repair rules.",
+          "Allergens Egg, Sesame, Soy and Wheat are still correct. Gochujang and soy sauce account for the wheat, and the sriracha and miso substitute adds nothing new. The profile was not re-read for this repair, since the diff touches only doneness text.",
+          "Title: 제육덮밥 romanizes to Jeyuk-deopbap under Revised Romanization, so it matches.",
+          "Timing: 25 + 12 = 37 minutes, unchanged. The 3 minute rest is not counted in cookMinutes, but the egg is fried during it.",
+          "outside repair: steps[1] Raw pork marinates 15 minutes with no note to refrigerate it. Queue a separate repair to add \"in the fridge\" and a safety note.",
+          "outside repair: steps[3] and steps[4] No hot-oil splatter warning on the high-heat stir-fry or the egg frying. Queue a separate repair.",
+          "outside repair: ingredientGroups[0].ingredients[0] prep says \"Cut into bite-size pieces\" for pork already described as thinly sliced. This makes the thermometer probe awkward. Queue a separate repair to say that several pieces can be stacked or the largest piece probed.",
+          "outside repair: safetyNotes[2] The runny-yolk note is fine, but the egg is optional and step 5 gives no doneness for it. Low priority."
+        ]
+      },
+      "result": "tches displayText, with numbers and units written out in words.\",\"Changed paths match the pipeline list exactly: revision (1 to 2), steps[3].displayText, speechText and audioId, safetyNotes[1], and updatedAt. I diffed the rest of the file against the original and found no other changes. Audio ids were not assessed, per repair rules.\",\"Allergens Egg, Sesame, Soy and Wheat are still correct. Gochujang and soy sauce account for the wheat, and the sriracha and miso substitute adds nothing new. The profile was not re-read for this repair, since the diff touches only doneness text.\",\"Title: 제육덮밥 romanizes to Jeyuk-deopbap under Revised Romanization, so it matches.\",\"Timing: 25 + 12 = 37 minutes, unchanged. The 3 minute rest is not counted in cookMinutes, but the egg is fried during it.\",\"outside repair: steps[1] Raw pork marinates 15 minutes with no note to refrigerate it. Queue a separate repair to add \\\"in the fridge\\\" and a safety note.\",\"outside repair: steps[3] and steps[4] No hot-oil splatter warning on the high-heat stir-fry or the egg frying. Queue a separate repair.\",\"outside repair: ingredientGroups[0].ingredients[0] prep says \\\"Cut into bite-size pieces\\\" for pork already described as thinly sliced. This makes the thermometer probe awkward. Queue a separate repair to say that several pieces can be stacked or the largest piece probed.\",\"outside repair: safetyNotes[2] The runny-yolk note is fine, but the egg is optional and step 5 gives no doneness for it. Low priority.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-only steps[3]",
+      "problem": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)",
+      "fixed": true
+    },
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-note safetyNotes[1]",
+      "problem": "safetyNotes give a color or juices cue instead of a temperature",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "doneness.visual-only",
+      "path": "steps[3]",
+      "message": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)"
+    },
+    {
+      "rule": "doneness.visual-note",
+      "path": "safetyNotes[1]",
+      "message": "safetyNotes give a color or juices cue instead of a temperature"
+    }
+  ],
+  "checkSha256": "eaf76b86908f7eb7d4d00f6269b27f5ac2969a12987ab0855bf761585d81d1d7",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:52:11Z",
+  "totalSeconds": 82,
+  "totalCostUsd": 0.2809
+}

@@ -1,0 +1,32 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "steps[4].speechText",
+      "problem": "\"Probe the thickest piece. If under one hundred forty-five degrees Fahrenheit, cook one more minute.\" The spoken version leaves out \"sideways\" and \"recheck\" from displayText, so a listener may cook one more minute and not check again.",
+      "fix": "Set speechText to: \"Flip, add garlic and kimchi, cook four more minutes. Slide the thermometer in sideways at the thickest piece. If it reads under one hundred forty-five degrees Fahrenheit, cook one more minute and check again. Move the pork to a plate and rest three minutes.\" This is a minor wording note. The repair is acceptable without it.",
+      "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    {
+      "path": "steps[4].displayText",
+      "problem": "\"Probe the thickest piece sideways.\" The line is terse and does not say where in the piece to put the tip. The fix I suggested last round was \"slide the thermometer tip sideways into the center of the thickest piece\". This is minor because the intent is clear.",
+      "fix": "Optionally change it to \"Slide a thermometer tip sideways into the center of the thickest piece.\"",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Chart: the USDA FSIS and foodsafety.gov URLs returned 403. https://www.cdc.gov/food-safety/prevention/index.html worked: whole cuts of pork 145°F, then rest 3 minutes.",
+    "The step 4 (index 3) finding is resolved: steps[3] only browns the raw pork and makes no safety claim. The checker no longer flags it.",
+    "The step 5 (index 4) finding is resolved: the step now gives 145°F (63°C) for pork belly, a sideways probe, a 1-minute recheck loop and a 3-minute rest on a plate. The 240-second timer covers the cook only.",
+    "The safetyNotes[1] finding is resolved: it now reads \"Cook pork to 145°F (63°C) in the thickest piece, then rest 3 minutes\" and has no color cue. It still includes the hand and tool washing line.",
+    "The step 6 (index 5) finding is resolved: the \"no pink\" check is gone. The step now says to blot the rested pork with a paper towel, then cut it with scissors. This matches my previous-round fix.",
+    "Changed paths match what the pipeline computed. Only revision, updatedAt, the steps[4] and steps[5] display, speech and audio id fields, and safetyNotes[1] differ. I restored nothing else because nothing else changed.",
+    "The speechText for steps[5] matches its displayText. For steps[4] I raised the minor mismatch above.",
+    "Allergens (Fish, Sesame, Shellfish, Soy, Wheat) are unchanged and correct: sesame oil, doenjang and gochujang, kimchi with fish sauce or shrimp, and wheat in gochujang. The kimchi label note is still present.",
+    "Times are unchanged: prep 15 + cook 12 = 27. The steps add up to 8 minutes of timers plus the rest, which is consistent.",
+    "The checker output is ok. Its only warnings are the expected audio.id and id.exists ones on a repair.",
+    "outside repair: ingredientGroups[0].ingredients[0].substituteNote \"Thick-cut bacon, unsmoked if you can find it\" is cured, and cooks differently from fresh pork belly. The step does not account for that, and it may be worth queuing a separate repair.",
+    "outside repair: steps[2].displayText re-slices the 4 garlic cloves that the ingredient prep line already slices. Step 1 also uses the minced clove. Queue a separate repair if the editor wants the wording tidied.",
+    "outside repair: steps[4] has a 3-minute rest with no timer. Queue it separately if the editor wants one."
+  ]
+}

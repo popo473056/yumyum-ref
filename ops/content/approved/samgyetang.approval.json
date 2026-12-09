@@ -1,0 +1,11 @@
+{
+  "id": "samgyetang",
+  "mode": "fix",
+  "revision": 2,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T08:14:34Z",
+  "checkSha256": "5322fd5b6ff640c3c9eb1bd88faa4324d5edd0a789bc6a142433f9699db143df",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 0.0,
+  "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+}

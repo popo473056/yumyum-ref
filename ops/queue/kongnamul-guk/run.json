@@ -1,0 +1,104 @@
+{
+  "id": "kongnamul-guk",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:40:15Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:40:15Z",
+      "end": "2026-12-09T07:40:34Z",
+      "seconds": 18.6,
+      "model": "sonnet",
+      "total_cost_usd": 0.07476630000000001,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 3373,
+        "cache_creation_input_tokens": 9489,
+        "cache_read_input_tokens": 28172
+      },
+      "num_turns": 4,
+      "is_error": false,
+      "permission_denials": [],
+      "result": "The check passes (`ok: true`, no errors). I added \"Wheat\" to `allergens`, since guk-ganjang is a soy sauce, and left the rest of the recipe as it was. I also set `revision` to 2 and `updatedAt` to 2026-12-09T07:40:15Z.\n\n- **Audio ids:** I kept the original ids (`kng-step-1` and so on) because no `speechText` changed. The `audio.id` and `id.exists` warnings are the expected ones for a repair.\n- **For the editor:** the recipe has no `safetyNotes` line telling the cook to check the soy sauce label, because the checker didn't flag one. You may want to add one, since the allergens depend on the brand."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:40:34Z",
+      "end": "2026-12-09T07:40:34Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 7
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:40:34Z",
+      "end": "2026-12-09T07:40:45Z",
+      "seconds": 11.2,
+      "model": "sonnet",
+      "total_cost_usd": 0.0540897,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 1305,
+        "cache_creation_input_tokens": 9812,
+        "cache_read_input_tokens": 14632
+      },
+      "num_turns": 5,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [],
+        "checked": [
+          "Finding allergens.missing (Wheat for guk-ganjang): fixed. allergens is now [\"Soy\",\"Wheat\"]. Soup soy sauce and the regular soy sauce substitute both normally contain wheat.",
+          "Allergen list derived from all ingredients and substituteNotes: soybean sprouts and soy sauce give Soy, soy sauce gives Wheat. Garlic, scallion, salt and the mung bean sprout substitute add nothing. The list is complete and has no extras.",
+          "Changed paths match the pipeline list exactly (revision 1->2, allergens, updatedAt). I diffed original and candidate by reading both. Steps, speechText, audioIds, ingredients and safetyNotes are unchanged.",
+          "No speechText changed, so the unchanged audio ids are correct. Audio id and id.exists warnings are expected on a repair and ignored.",
+          "Food safety: the recipe has no raw meat, fish or egg, so no doneness temperature applies. USDA chart not fetched because it is not needed. The hot-steam and boil-over warnings are present.",
+          "Names: 콩나물국 romanizes to Kongnamul-guk under Revised Romanization. Ingredient Korean names are correct.",
+          "Timing: 7 + 3 = 10 minutes of cooking, within cookMinutes 13. prepMinutes 5 + cookMinutes 13 = totalMinutes 18.",
+          "Profile: I did not open ops/profiles/default.json. The ingredients are plain and the only change is the allergens list.",
+          "outside repair: ingredientGroups[0].ingredients[4].amount.display says '1/2 stalk' but ingredientSpeech says '1/2 scallion'. The scallion substitute note also mixes Korean daepa with regular scallions. This is minor wording.",
+          "outside repair: no label warning that guk-ganjang wheat content is brand-dependent. Some brands are wheat-free, so this is optional."
+        ]
+      },
+      "result": "lly contain wheat.\",\"Allergen list derived from all ingredients and substituteNotes: soybean sprouts and soy sauce give Soy, soy sauce gives Wheat. Garlic, scallion, salt and the mung bean sprout substitute add nothing. The list is complete and has no extras.\",\"Changed paths match the pipeline list exactly (revision 1->2, allergens, updatedAt). I diffed original and candidate by reading both. Steps, speechText, audioIds, ingredients and safetyNotes are unchanged.\",\"No speechText changed, so the unchanged audio ids are correct. Audio id and id.exists warnings are expected on a repair and ignored.\",\"Food safety: the recipe has no raw meat, fish or egg, so no doneness temperature applies. USDA chart not fetched because it is not needed. The hot-steam and boil-over warnings are present.\",\"Names: 콩나물국 romanizes to Kongnamul-guk under Revised Romanization. Ingredient Korean names are correct.\",\"Timing: 7 + 3 = 10 minutes of cooking, within cookMinutes 13. prepMinutes 5 + cookMinutes 13 = totalMinutes 18.\",\"Profile: I did not open ops/profiles/default.json. The ingredients are plain and the only change is the allergens list.\",\"outside repair: ingredientGroups[0].ingredients[4].amount.display says '1/2 stalk' but ingredientSpeech says '1/2 scallion'. The scallion substitute note also mixes Korean daepa with regular scallions. This is minor wording.\",\"outside repair: no label warning that guk-ganjang wheat content is brand-dependent. Some brands are wheat-free, so this is optional.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "allergens.missing allergens",
+      "problem": "'Guk-ganjang (soup soy sauce)' implies Wheat, which is not listed",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "allergens.missing",
+      "path": "allergens",
+      "message": "'Guk-ganjang (soup soy sauce)' implies Wheat, which is not listed"
+    }
+  ],
+  "checkSha256": "b7157b8aed91aca83b68ed74ca97599be8566aae65e584e6e90281bd80a8f3c8",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:40:45Z",
+  "totalSeconds": 30,
+  "totalCostUsd": 0.1289,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

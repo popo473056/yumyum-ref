@@ -1,0 +1,349 @@
+{
+  "id": "jeyuk-deopbap",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Jeyuk Deopbap (Spicy Pork Rice Bowl)",
+  "koreanTitle": "제육덮밥",
+  "romanizedTitle": "Jeyuk-deopbap",
+  "summary": "Spicy-sweet stir-fried pork and onion served over rice with a fried egg.",
+  "categories": [
+    "rice"
+  ],
+  "servings": 2,
+  "prepMinutes": 25,
+  "cookMinutes": 12,
+  "totalMinutes": 37,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "pork",
+          "name": "Thinly sliced pork shoulder",
+          "amount": {
+            "value": 10,
+            "unit": "oz",
+            "display": "10 oz (300 g)"
+          },
+          "prep": "Cut into bite-size pieces",
+          "optional": false,
+          "substituteNote": "Pork belly or thin sliced pork loin",
+          "koreanName": "돼지고기",
+          "description": "Marbled pork cut into thin slices that cook fast; pork belly also works."
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "amount": {
+            "value": 1,
+            "unit": "onion",
+            "display": "1 onion"
+          },
+          "prep": "Slice thickly",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양파",
+          "description": "A common onion that turns sweet when cooked."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 2,
+            "unit": "stalks",
+            "display": "2 stalks"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": "4 regular scallions",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, mild and fresh."
+        },
+        {
+          "id": "rice",
+          "name": "Cooked short-grain rice",
+          "amount": {
+            "value": 2,
+            "unit": "bowls",
+            "display": "2 bowls (about 2 cups / 330 g)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any cooked white rice",
+          "koreanName": "밥",
+          "description": "Sticky, slightly sweet rice."
+        },
+        {
+          "id": "egg",
+          "name": "Eggs",
+          "amount": {
+            "value": 2,
+            "unit": "eggs",
+            "display": "2 eggs"
+          },
+          "prep": null,
+          "optional": true,
+          "substituteNote": null,
+          "koreanName": "달걀",
+          "description": "Fried sunny side up to top the bowl."
+        },
+        {
+          "id": "cooking-oil",
+          "name": "Cooking oil",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any neutral oil",
+          "koreanName": "식용유",
+          "description": "A neutral oil for the pan."
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "title": "Sauce",
+      "ingredients": [
+        {
+          "id": "gochujang",
+          "name": "Gochujang",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Sriracha mixed with a little miso, though the flavor is thinner",
+          "koreanName": "고추장",
+          "description": "A thick, sweet, spicy Korean red pepper paste."
+        },
+        {
+          "id": "gochugaru",
+          "name": "Gochugaru",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Other coarse red pepper flakes, using a little less",
+          "koreanName": "고춧가루",
+          "description": "Korean red pepper flakes, mildly hot with a smoky, fruity taste."
+        },
+        {
+          "id": "soy-sauce",
+          "name": "Soy sauce",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "간장",
+          "description": "Salty fermented soybean sauce."
+        },
+        {
+          "id": "sugar",
+          "name": "Sugar",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Honey",
+          "koreanName": "설탕",
+          "description": "Plain sugar that caramelizes into the glaze."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "sauce",
+      "order": 1,
+      "displayText": "Stir the gochujang, gochugaru, soy sauce, sugar, garlic, and sesame oil into a thick sauce.",
+      "speechText": "Stir the gochujang, gochugaru, soy sauce, sugar, garlic, and sesame oil into a thick sauce.",
+      "ingredientIds": [
+        "gochujang",
+        "gochugaru",
+        "soy-sauce",
+        "sugar",
+        "garlic",
+        "sesame-oil"
+      ],
+      "audioId": "jeyuk-deopbap-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "marinate",
+      "order": 2,
+      "displayText": "Mix the pork with the sauce and let it rest 15 minutes.",
+      "speechText": "Mix the pork with the sauce, and let it rest for fifteen minutes.",
+      "ingredientIds": [
+        "pork"
+      ],
+      "audioId": "jeyuk-deopbap-step-2",
+      "durationSeconds": 900,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "onion",
+      "order": 3,
+      "displayText": "Heat 1 tbsp oil in a wide pan over medium heat. Cook the onion for 2 minutes until it softens.",
+      "speechText": "Heat one tablespoon of oil in a wide pan over medium heat. Cook the onion for two minutes, until it softens.",
+      "ingredientIds": [
+        "cooking-oil",
+        "onion"
+      ],
+      "audioId": "jeyuk-deopbap-step-3",
+      "durationSeconds": 120,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "pork",
+      "order": 4,
+      "displayText": "Add the pork and sauce. Stir-fry 6 minutes on high until cooked through and the sauce clings.",
+      "speechText": "Add the pork and the sauce. Stir-fry for six minutes on high heat, until the pork is cooked through and the sauce clings.",
+      "ingredientIds": [
+        "pork"
+      ],
+      "audioId": "jeyuk-deopbap-step-4",
+      "durationSeconds": 360,
+      "timerRecommended": true,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "egg",
+      "order": 5,
+      "displayText": "In a small pan, fry the eggs in 1 tbsp oil for 2 minutes until the whites set.",
+      "speechText": "In a small pan, fry the eggs in one tablespoon of oil for two minutes, until the whites set.",
+      "ingredientIds": [
+        "egg",
+        "cooking-oil"
+      ],
+      "audioId": "jeyuk-deopbap-step-5",
+      "durationSeconds": 120,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "serve",
+      "order": 6,
+      "displayText": "Put rice in two bowls. Top with the pork, an egg, and scallions.",
+      "speechText": "Put the rice in two bowls. Top with the pork, an egg, and the scallions.",
+      "ingredientIds": [
+        "rice",
+        "pork",
+        "egg",
+        "scallion"
+      ],
+      "audioId": "jeyuk-deopbap-step-6",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook jeyuk-deopbap, a spicy pork rice bowl. Check your ingredients first.",
+    "speechText": "Let's cook jeyuk-deopbap, a spicy pork rice bowl. Check your ingredients first.",
+    "audioId": "jeyuk-deopbap-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 10 oz pork, onion, scallions, rice, eggs, and oil. Sauce: gochujang, gochugaru, soy sauce, sugar, garlic, sesame oil.",
+    "speechText": "You need ten ounces of pork, onion, scallions, rice, eggs, and oil. For the sauce: gochujang, which is red pepper paste, gochugaru, soy sauce, sugar, garlic, and sesame oil.",
+    "audioId": "jeyuk-deopbap-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Egg",
+    "Sesame",
+    "Soy",
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "Sugary sauce burns fast. Keep stirring and lower the heat if it darkens too quickly.",
+    "Cook pork until no pink remains. Wash your hands and board after touching raw pork.",
+    "If the yolk is runny it is only lightly cooked. Cook it through for young children or anyone at risk."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/jeyuk-deopbap",
+      "videoId": null,
+      "titleAtReview": "Jeyuk Deopbap (Spicy Pork Rice Bowl)",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum content team",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-11-02T00:00:00Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

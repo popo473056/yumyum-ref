@@ -1,0 +1,26 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "steps[3].displayText",
+      "problem": "\"Rest 3 minutes.\" does not say to take the pan off the heat. The pan is on high with a sugary sauce, so a cook who leaves it there could burn the sauce. A first-time cook may also be unsure whether to keep stirring.",
+      "fix": "Optional wording: \"...reads 145°F (63°C) on a food thermometer. Turn off the heat and rest 3 minutes.\" Make the same change in speechText. This is a minor wording note and does not block approval.",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Temperature source: the USDA and foodsafety.gov URLs returned 403. https://www.cdc.gov/food-safety/prevention/index.html worked. It gives 145°F plus a 3 minute rest for whole cuts of pork and 160°F for ground pork, and says color is not a reliable indicator.",
+    "Finding doneness.visual-only (steps[3]): fixed. The step now gives 145°F (63°C) with a probe location (thickest piece) and a 3 minute rest. The pork is sliced, not ground, so 145°F is correct. The listed substitutes, pork belly and pork loin, are also whole cuts at 145°F.",
+    "Finding doneness.visual-note (safetyNotes[1]): fixed. It now says 145°F (63°C) in the thickest piece, rest 3 minutes, and wash hands and board. No color or juices cue is left.",
+    "The temperature sits on the step where the pork finishes cooking. Step 3 only cooks the onion, and step 2 only marinates. Nothing implies the pork is safe before step 4.",
+    "speechText for step 4 matches displayText, with numbers and units written out in words.",
+    "Changed paths match the pipeline list exactly: revision (1 to 2), steps[3].displayText, speechText and audioId, safetyNotes[1], and updatedAt. I diffed the rest of the file against the original and found no other changes. Audio ids were not assessed, per repair rules.",
+    "Allergens Egg, Sesame, Soy and Wheat are still correct. Gochujang and soy sauce account for the wheat, and the sriracha and miso substitute adds nothing new. The profile was not re-read for this repair, since the diff touches only doneness text.",
+    "Title: 제육덮밥 romanizes to Jeyuk-deopbap under Revised Romanization, so it matches.",
+    "Timing: 25 + 12 = 37 minutes, unchanged. The 3 minute rest is not counted in cookMinutes, but the egg is fried during it.",
+    "outside repair: steps[1] Raw pork marinates 15 minutes with no note to refrigerate it. Queue a separate repair to add \"in the fridge\" and a safety note.",
+    "outside repair: steps[3] and steps[4] No hot-oil splatter warning on the high-heat stir-fry or the egg frying. Queue a separate repair.",
+    "outside repair: ingredientGroups[0].ingredients[0] prep says \"Cut into bite-size pieces\" for pork already described as thinly sliced. This makes the thermometer probe awkward. Queue a separate repair to say that several pieces can be stacked or the largest piece probed.",
+    "outside repair: safetyNotes[2] The runny-yolk note is fine, but the egg is optional and step 5 gives no doneness for it. Low priority."
+  ]
+}

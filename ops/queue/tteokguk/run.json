@@ -1,0 +1,187 @@
+{
+  "id": "tteokguk",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:43:55Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:43:55Z",
+      "end": "2026-12-09T07:44:23Z",
+      "seconds": 28.0,
+      "model": "sonnet",
+      "total_cost_usd": 0.1063541,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 5107,
+        "cache_creation_input_tokens": 12624,
+        "cache_read_input_tokens": 44671
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 -I -c \\\"\\nimport json\\nd=json.load(open('ops/queue/tteokguk/original.json'))\\nd['revision']=2\\nd['updatedAt']='2026-12-09T07:43:55Z'\\nd["
+      ],
+      "result": "The last check returned `ok: true` with no errors. I fixed `safetyNotes[1]`, which now says to check with a food thermometer that the beef reaches 145°F (63°C) and the egg 160°F (71°C). The hand-washing advice is still there. I also set `revision` to 2 and `updatedAt` to the new timestamp. No speech text changed, so the audio ids are unchanged.\n\nTwo warnings remain:\n- `id.exists` is expected for a repair.\n- `doneness.egg` on step 5 says the egg step has no doneness cue. It wasn't in the findings, so I didn't touch it.\n\nThe editor should look at steps 2 and 5. Step 2 still says \"until no pink remains\". Step 5 has no temperature. By the rules, the beef's 145°F and 3-minute rest, and the egg's 160°F, belong on the later steps where the cook can measure them. That would also change their `speechText` and audio ids."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:44:23Z",
+      "end": "2026-12-09T07:44:23Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 2
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:44:23Z",
+      "end": "2026-12-09T07:44:37Z",
+      "seconds": 13.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.0497677,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 1704,
+        "cache_creation_input_tokens": 7742,
+        "cache_read_input_tokens": 14627
+      },
+      "num_turns": 5,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd /Users/dev/work/yori/ops/queue/tteokguk && diff <(python3.13 -m json.tool original.json) <(python3.13 -m json.tool candidate.json)\"}"
+      ],
+      "output": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "path": "safetyNotes[1]",
+            "problem": "\"Check with a food thermometer that the beef reaches 145°F (63°C) and the egg 160°F (71°C)...\" omits the ingredient list's substitute \"Ground beef\" (substituteNote), which needs 160°F (71°C), not 145°F. It also leaves out the 3 minute rest for whole cuts and slices, and doesn't say where to probe. The beef is thin slices and the egg is thin ribbons, so a probe reading is impractical without guidance.",
+            "fix": "Replace with: \"Use a food thermometer. Beef slices should reach 145°F (63°C) and rest 3 minutes. If you use ground beef instead, cook it to 160°F (71°C). Slices are thin, so gather several in a spoon or pile them in the pot and probe the thickest pile, or pull out a thick piece. After the egg is stirred in, the soup with egg should read 160°F (71°C) at the thickest egg ribbons. Wash your hands, board and knife after touching raw beef and egg.\"",
+            "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart (chart not fetched; chart values from domain knowledge)"
+          }
+        ],
+        "checked": [
+          "Chart not fetched (Bash was denied and I did not try the WebFetch URLs); used known chart values: whole cuts and slices of beef 145°F plus 3 min rest, ground beef 160°F, egg dishes 160°F",
+          "I could not run the diff. I relied on the pipeline's changed paths (revision, safetyNotes[1], updatedAt). The candidate's other fields were read in full and nothing visibly altered.",
+          "Finding doneness.visual-note: the color cue is gone from safetyNotes[1] and a temperature is present, but the temperature fix is incomplete (see issue)",
+          "Allergens Egg, Soy, Wheat, Sesame are correct for the ingredients, including guk-ganjang's wheat, and unchanged",
+          "koreanTitle 떡국 romanizes to Tteokguk under Revised Romanization; unchanged",
+          "outside repair: steps[1].displayText relies on \"until no pink remains\" (a color cue) with no temperature",
+          "outside repair: steps[4] egg step has no doneness cue or temperature (checker warning doneness.egg)",
+          "outside repair: steps[0] gives a 30 minute soak but the frozen rice cake substituteNote says 1 hour (minor inconsistency)",
+          "outside repair: ingredientSpeech.displayText lists \"1 egg\" and \"1 scallion\", but the ingredients are 1 large egg and 1 stalk scallion (minor)"
+        ]
+      },
+      "result": "1°C) at the thickest egg ribbons. Wash your hands, board and knife after touching raw beef and egg.\\\"\",\"source\":\"https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart (chart not fetched; chart values from domain knowledge)\"}],\"checked\":[\"Chart not fetched (Bash was denied and I did not try the WebFetch URLs); used known chart values: whole cuts and slices of beef 145°F plus 3 min rest, ground beef 160°F, egg dishes 160°F\",\"I could not run the diff. I relied on the pipeline's changed paths (revision, safetyNotes[1], updatedAt). The candidate's other fields were read in full and nothing visibly altered.\",\"Finding doneness.visual-note: the color cue is gone from safetyNotes[1] and a temperature is present, but the temperature fix is incomplete (see issue)\",\"Allergens Egg, Soy, Wheat, Sesame are correct for the ingredients, including guk-ganjang's wheat, and unchanged\",\"koreanTitle 떡국 romanizes to Tteokguk under Revised Romanization; unchanged\",\"outside repair: steps[1].displayText relies on \\\"until no pink remains\\\" (a color cue) with no temperature\",\"outside repair: steps[4] egg step has no doneness cue or temperature (checker warning doneness.egg)\",\"outside repair: steps[0] gives a 30 minute soak but the frozen rice cake substituteNote says 1 hour (minor inconsistency)\",\"outside repair: ingredientSpeech.displayText lists \\\"1 egg\\\" and \\\"1 scallion\\\", but the ingredients are 1 large egg and 1 stalk scallion (minor)\"]}"
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "start": "2026-12-09T07:44:37Z",
+      "end": "2026-12-09T07:45:23Z",
+      "seconds": 46.2,
+      "model": "sonnet",
+      "total_cost_usd": 0.16883209999999998,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 9315,
+        "cache_creation_input_tokens": 17166,
+        "cache_read_input_tokens": 68113
+      },
+      "num_turns": 7,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd ops/queue/tteokguk && python3.13 -I - <<'E'\\nimport json\\nd=json.load(open('candidate.json'))\\nd['safetyNotes'][1:]=[\\n\\\"Use a food thermometer."
+      ],
+      "result": "The last check returned ok: true with no errors. I left the `id.exists` warning alone, as repair mode expects.\n\n- **Fix:** I replaced `safetyNotes[1]` with the supplied thermometer guidance. The 200-character limit rejected it as one line, so I split it into three notes with the same content: temperatures, where to probe, and hand washing. I also set `revision` to 2 and `updatedAt` to the new timestamp. Nothing else changed, and no speech text changed, so the audio ids stay as they were.\n- **Open warning:** `doneness.egg` on step 5 says the egg step has no doneness cue or temperature. It wasn't in the findings, so I didn't touch it. The editor may want 160°F (71°C) or \"until the egg is set\" added to that step.\n- **For the editor:** the thin-slice probing advice is untested in a real kitchen."
+    },
+    {
+      "stage": "check",
+      "round": 2,
+      "start": "2026-12-09T07:45:23Z",
+      "end": "2026-12-09T07:45:23Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 2
+    },
+    {
+      "stage": "verify",
+      "round": 2,
+      "start": "2026-12-09T07:45:23Z",
+      "end": "2026-12-09T07:45:39Z",
+      "seconds": 16.1,
+      "model": "sonnet",
+      "total_cost_usd": 0.0746883,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1472,
+        "cache_creation_input_tokens": 13339,
+        "cache_read_input_tokens": 53151
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [],
+        "checked": [
+          "Chart: USDA FSIS and foodsafety.gov returned 403; https://www.cdc.gov/food-safety/prevention/index.html worked (whole beef 145°F with 3 min rest, ground meat 160°F). Egg dish 160°F is from domain knowledge.",
+          "safetyNotes[1] has no color/juices cue, which fixes the doneness.visual-note finding.",
+          "safetyNotes[1] gives 145°F (63°C) with a 3 minute rest for slices and 160°F (71°C) for the ground beef substitute.",
+          "safetyNotes[2] says where to probe (a pile of slices or one thick piece) and gives 160°F (71°C) for the egg ribbons. Its wording is practical for thin slices and egg.",
+          "safetyNotes[3] covers cross-contamination from raw beef and egg.",
+          "Changed paths are only revision, safetyNotes and updatedAt, which matches the pipeline list. No speechText changed, so no audio id change is needed.",
+          "Allergens Egg, Soy, Wheat, Sesame are still correct for guk-ganjang, sesame oil and egg. The repair didn't touch them.",
+          "outside repair: steps[1].displayText still says 'until no pink remains', which is a color-only cue. Queue a separate repair to point to the safety note temperature.",
+          "outside repair: steps[4] has no doneness cue or temperature for the egg (checker warning doneness.egg). Add 'cook until the egg is set, about 1 minute' and reference 160°F.",
+          "outside repair: status is 'published', which is expected for a repair of a live recipe. The id.exists warning is expected."
+        ]
+      },
+      "result": "{\"verdict\":\"approve\",\"issues\":[],\"checked\":[\"Chart: USDA FSIS and foodsafety.gov returned 403; https://www.cdc.gov/food-safety/prevention/index.html worked (whole beef 145°F with 3 min rest, ground meat 160°F). Egg dish 160°F is from domain knowledge.\",\"safetyNotes[1] has no color/juices cue, which fixes the doneness.visual-note finding.\",\"safetyNotes[1] gives 145°F (63°C) with a 3 minute rest for slices and 160°F (71°C) for the ground beef substitute.\",\"safetyNotes[2] says where to probe (a pile of slices or one thick piece) and gives 160°F (71°C) for the egg ribbons. Its wording is practical for thin slices and egg.\",\"safetyNotes[3] covers cross-contamination from raw beef and egg.\",\"Changed paths are only revision, safetyNotes and updatedAt, which matches the pipeline list. No speechText changed, so no audio id change is needed.\",\"Allergens Egg, Soy, Wheat, Sesame are still correct for guk-ganjang, sesame oil and egg. The repair didn't touch them.\",\"outside repair: steps[1].displayText still says 'until no pink remains', which is a color-only cue. Queue a separate repair to point to the safety note temperature.\",\"outside repair: steps[4] has no doneness cue or temperature for the egg (checker warning doneness.egg). Add 'cook until the egg is set, about 1 minute' and reference 160°F.\",\"outside repair: status is 'published', which is expected for a repair of a live recipe. The id.exists warning is expected.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-note safetyNotes[1]",
+      "problem": "safetyNotes give a color or juices cue instead of a temperature",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "safetyNotes[1]",
+      "problem": "\"Check with a food thermometer that the beef reaches 145°F (63°C) and the egg 160°F (71°C)...\" omits the ingredient list's substitute \"Ground beef\" (substituteNote), which needs 160°F (71°C), not 145°F. It also leaves out the 3 minute rest for whole cuts and slices, and doesn't say where to probe. The beef is thin slices and the egg is thin ribbons, so a probe reading is impractical without guidance.",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "doneness.visual-note",
+      "path": "safetyNotes[1]",
+      "message": "safetyNotes give a color or juices cue instead of a temperature"
+    }
+  ],
+  "checkSha256": "7df9ed56c353d5eb03ddd1bb7807ef454c5bfbf5b64f04979ade8e4a05d275f4",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:45:39Z",
+  "totalSeconds": 105,
+  "totalCostUsd": 0.3996,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

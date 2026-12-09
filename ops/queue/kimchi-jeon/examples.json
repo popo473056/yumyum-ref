@@ -1,0 +1,596 @@
+[
+  {
+    "id": "galbi-jjim",
+    "schemaVersion": 1,
+    "revision": 1,
+    "locale": "en-US",
+    "status": "published",
+    "title": "Galbi-jjim (Braised Short Ribs)",
+    "koreanTitle": "갈비찜",
+    "romanizedTitle": "Galbi-jjim",
+    "summary": "Bone-in beef short ribs braised with radish and carrot in a sweet soy sauce until tender.",
+    "categories": [
+      "meat"
+    ],
+    "servings": 4,
+    "prepMinutes": 75,
+    "cookMinutes": 100,
+    "totalMinutes": 175,
+    "difficulty": "medium",
+    "heroIllustration": null,
+    "ingredientGroups": [
+      {
+        "id": "main",
+        "order": 1,
+        "title": "Main ingredients",
+        "ingredients": [
+          {
+            "id": "beef",
+            "name": "Bone-in beef short ribs",
+            "amount": {
+              "value": 2,
+              "unit": "lb",
+              "display": "2 lb (900 g)"
+            },
+            "prep": "Trim extra fat",
+            "optional": false,
+            "substituteNote": "Beef shank or chuck, cut in large chunks",
+            "koreanName": "갈비",
+            "description": "Beef short ribs cut into 2 inch (5 cm) pieces, rich in fat and tender after a long braise."
+          },
+          {
+            "id": "radish",
+            "name": "Korean radish",
+            "amount": {
+              "value": 8,
+              "unit": "oz",
+              "display": "8 oz (225 g)"
+            },
+            "prep": "Peel and cut into 2 inch (5 cm) chunks",
+            "optional": false,
+            "substituteNote": "Daikon radish",
+            "koreanName": "무",
+            "description": "A thick, crisp white radish that turns sweet and soft when braised."
+          },
+          {
+            "id": "carrot",
+            "name": "Carrot",
+            "amount": {
+              "value": 1,
+              "unit": "large",
+              "display": "1 large"
+            },
+            "prep": "Cut into 2 inch (5 cm) chunks",
+            "optional": false,
+            "substituteNote": null,
+            "koreanName": "당근",
+            "description": "A sweet orange root vegetable."
+          },
+          {
+            "id": "scallion",
+            "name": "Scallion",
+            "amount": {
+              "value": 2,
+              "unit": "stalks",
+              "display": "2 stalks"
+            },
+            "prep": "Cut into 2 inch (5 cm) pieces",
+            "optional": false,
+            "substituteNote": "4 regular scallions",
+            "koreanName": "대파",
+            "description": "A large Korean green onion, sweet once cooked."
+          },
+          {
+            "id": "water",
+            "name": "Water",
+            "amount": {
+              "value": 2,
+              "unit": "cups",
+              "display": "2 cups (480 ml)"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Unsalted beef broth",
+            "koreanName": "물",
+            "description": "Plain water for the braising liquid."
+          }
+        ]
+      },
+      {
+        "id": "sauce",
+        "order": 2,
+        "title": "Sauce",
+        "ingredients": [
+          {
+            "id": "soy-sauce",
+            "name": "Soy sauce",
+            "amount": {
+              "value": 0.33,
+              "unit": "cup",
+              "display": "1/3 cup (80 ml)"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Any regular soy sauce",
+            "koreanName": "간장",
+            "description": "Salty fermented soybean sauce, the base of the braise."
+          },
+          {
+            "id": "sugar",
+            "name": "Sugar",
+            "amount": {
+              "value": 3,
+              "unit": "tbsp",
+              "display": "3 tbsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Brown sugar",
+            "koreanName": "설탕",
+            "description": "Plain sugar that gives the glaze."
+          },
+          {
+            "id": "pear",
+            "name": "Grated Korean pear",
+            "amount": {
+              "value": 0.25,
+              "unit": "cup",
+              "display": "1/4 cup (60 ml)"
+            },
+            "prep": "Peel and grate",
+            "optional": false,
+            "substituteNote": "Grated apple",
+            "koreanName": "배",
+            "description": "Juicy, crisp pear that sweetens the sauce and softens the meat."
+          },
+          {
+            "id": "garlic",
+            "name": "Minced garlic",
+            "amount": {
+              "value": 2,
+              "unit": "tbsp",
+              "display": "2 tbsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Jarred minced garlic",
+            "koreanName": "다진 마늘",
+            "description": "Finely chopped fresh garlic."
+          },
+          {
+            "id": "rice-wine",
+            "name": "Rice wine",
+            "amount": {
+              "value": 2,
+              "unit": "tbsp",
+              "display": "2 tbsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Mirin or dry sherry",
+            "koreanName": "맛술",
+            "description": "Sweet cooking wine that removes any gamey smell."
+          },
+          {
+            "id": "sesame-oil",
+            "name": "Toasted sesame oil",
+            "amount": {
+              "value": 1,
+              "unit": "tbsp",
+              "display": "1 tbsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": null,
+            "koreanName": "참기름",
+            "description": "Dark, nutty oil pressed from toasted sesame seeds."
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "soak",
+        "order": 1,
+        "displayText": "Soak the ribs in cold water for 1 hour, changing the water once, to draw out blood.",
+        "speechText": "Soak the ribs in cold water for one hour, changing the water once, to draw out blood.",
+        "ingredientIds": [
+          "beef"
+        ],
+        "audioId": "galbi-jjim-step-1",
+        "durationSeconds": 3600,
+        "timerRecommended": true,
+        "temperature": null,
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "parboil",
+        "order": 2,
+        "displayText": "Boil the ribs in fresh water for 10 minutes. Drain and rinse off the scum under running water.",
+        "speechText": "Boil the ribs in fresh water for ten minutes. Drain them, and rinse off the scum under running water.",
+        "ingredientIds": [
+          "beef"
+        ],
+        "audioId": "galbi-jjim-step-2",
+        "durationSeconds": 600,
+        "timerRecommended": true,
+        "temperature": "High heat",
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "sauce",
+        "order": 3,
+        "displayText": "Mix the soy sauce, sugar, pear, garlic, rice wine, and 2 cups water.",
+        "speechText": "Mix the soy sauce, sugar, pear, garlic, rice wine, and two cups of water.",
+        "ingredientIds": [
+          "soy-sauce",
+          "sugar",
+          "pear",
+          "garlic",
+          "rice-wine",
+          "water"
+        ],
+        "audioId": "galbi-jjim-step-3",
+        "durationSeconds": null,
+        "timerRecommended": false,
+        "temperature": null,
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "braise",
+        "order": 4,
+        "displayText": "Put the ribs and sauce in a clean pot. Boil, then cover and simmer on low for 45 minutes.",
+        "speechText": "Put the ribs and the sauce in a clean pot. Bring to a boil, then cover and simmer on low for forty-five minutes.",
+        "ingredientIds": [
+          "beef"
+        ],
+        "audioId": "galbi-jjim-step-4",
+        "durationSeconds": 2700,
+        "timerRecommended": true,
+        "temperature": "Low heat",
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "vegetables",
+        "order": 5,
+        "displayText": "Add the radish and carrot. Cover and simmer 30 more minutes until the beef is tender and a chunk pierces easily.",
+        "speechText": "Add the radish and the carrot. Cover, and simmer for thirty more minutes, until the beef is tender and a chunk of radish pierces easily.",
+        "ingredientIds": [
+          "radish",
+          "carrot"
+        ],
+        "audioId": "galbi-jjim-step-5",
+        "durationSeconds": 1800,
+        "timerRecommended": true,
+        "temperature": "Low heat",
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "glaze",
+        "order": 6,
+        "displayText": "Uncover and simmer 5 minutes on medium, spooning sauce over, until it is glossy and coats a spoon.",
+        "speechText": "Uncover, and simmer for five minutes on medium heat, spooning the sauce over the ribs, until it is glossy and coats a spoon.",
+        "ingredientIds": [
+          "beef"
+        ],
+        "audioId": "galbi-jjim-step-6",
+        "durationSeconds": 300,
+        "timerRecommended": true,
+        "temperature": "Medium heat",
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "finish",
+        "order": 7,
+        "displayText": "Stir in the sesame oil and scallions. Serve hot with rice.",
+        "speechText": "Stir in the sesame oil and the scallions. Serve hot with rice.",
+        "ingredientIds": [
+          "sesame-oil",
+          "scallion"
+        ],
+        "audioId": "galbi-jjim-step-7",
+        "durationSeconds": null,
+        "timerRecommended": false,
+        "temperature": null,
+        "safetyNote": null,
+        "media": null
+      }
+    ],
+    "introSpeech": {
+      "displayText": "Let's cook galbi-jjim, Korean braised beef short ribs. Check your ingredients first.",
+      "speechText": "Let's cook galbi-jjim, Korean braised beef short ribs. Check your ingredients first.",
+      "audioId": "galbi-jjim-intro"
+    },
+    "ingredientSpeech": {
+      "displayText": "You need 2 lb short ribs, radish, carrot, scallions, water. Sauce: soy sauce, sugar, pear, garlic, rice wine, sesame oil.",
+      "speechText": "You need two pounds of short ribs, radish, carrot, scallions, and water. For the sauce: soy sauce, sugar, grated pear, garlic, rice wine, and sesame oil.",
+      "audioId": "galbi-jjim-ingredients"
+    },
+    "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+    "allergens": [
+      "Sesame",
+      "Soy",
+      "Wheat"
+    ],
+    "safetyNotes": [
+      "A pot of boiling water and fat is heavy and hot. Use both hands and drain away from your body.",
+      "Raw beef juices carry bacteria. Wash your hands and tools after handling the ribs."
+    ],
+    "sources": [
+      {
+        "type": "original",
+        "url": "https://yumyum.example/content/galbi-jjim",
+        "videoId": null,
+        "titleAtReview": "Galbi-jjim (Braised Short Ribs)",
+        "creatorAtReview": "YumYum content team",
+        "watchedAt": "2026-11-02",
+        "usage": "original",
+        "rightsStatus": "pending",
+        "attributionText": "YumYum original recipe",
+        "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+      }
+    ],
+    "editor": "YumYum content team",
+    "cookTestedAt": null,
+    "rightsStatus": "pending",
+    "createdAt": "2026-11-02T00:00:00Z",
+    "updatedAt": "2026-11-02T00:00:00Z",
+    "publishedAt": "2026-11-02T00:00:00Z",
+    "audioReviewedAt": null
+  },
+  {
+    "id": "sigeumchi-namul",
+    "schemaVersion": 1,
+    "revision": 1,
+    "locale": "en-US",
+    "status": "published",
+    "title": "Sigeumchi-namul (Seasoned Spinach)",
+    "koreanTitle": "시금치나물",
+    "romanizedTitle": "Sigeumchi-namul",
+    "summary": "Blanched spinach tossed with sesame oil and garlic, a basic Korean side dish.",
+    "categories": [
+      "side"
+    ],
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 8,
+    "totalMinutes": 13,
+    "difficulty": "easy",
+    "heroIllustration": null,
+    "ingredientGroups": [
+      {
+        "id": "main",
+        "order": 1,
+        "title": "Main ingredients",
+        "ingredients": [
+          {
+            "id": "spinach",
+            "name": "Spinach",
+            "amount": {
+              "value": 7,
+              "unit": "oz",
+              "display": "7 oz (200 g)"
+            },
+            "prep": "Trim the roots and rinse well",
+            "optional": false,
+            "substituteNote": "Baby spinach, blanched for only 15 seconds",
+            "koreanName": "시금치",
+            "description": "Leafy green with a mild, slightly sweet taste. Korean spinach has small, tender leaves with pink roots."
+          },
+          {
+            "id": "water",
+            "name": "Water",
+            "amount": {
+              "value": 5,
+              "unit": "cups",
+              "display": "5 cups (1.2 L)"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": null,
+            "koreanName": "물",
+            "description": "Plain water for blanching."
+          },
+          {
+            "id": "salt",
+            "name": "Salt",
+            "amount": {
+              "value": 1,
+              "unit": "tsp",
+              "display": "1 tsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Kosher salt or sea salt",
+            "koreanName": "소금",
+            "description": "Plain salt that seasons the blanching water."
+          },
+          {
+            "id": "soup-soy",
+            "name": "Guk-ganjang (soup soy sauce)",
+            "amount": {
+              "value": 1,
+              "unit": "tsp",
+              "display": "1 tsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Regular soy sauce",
+            "koreanName": "국간장",
+            "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+          },
+          {
+            "id": "garlic",
+            "name": "Minced garlic",
+            "amount": {
+              "value": 0.5,
+              "unit": "tsp",
+              "display": "1/2 tsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": "Jarred minced garlic",
+            "koreanName": "다진 마늘",
+            "description": "Finely chopped fresh garlic."
+          },
+          {
+            "id": "sesame-oil",
+            "name": "Toasted sesame oil",
+            "amount": {
+              "value": 1,
+              "unit": "tbsp",
+              "display": "1 tbsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": null,
+            "koreanName": "참기름",
+            "description": "Dark, nutty oil made from toasted sesame seeds."
+          },
+          {
+            "id": "sesame",
+            "name": "Toasted sesame seeds",
+            "amount": {
+              "value": 1,
+              "unit": "tsp",
+              "display": "1 tsp"
+            },
+            "prep": null,
+            "optional": false,
+            "substituteNote": null,
+            "koreanName": "통깨",
+            "description": "Whole sesame seeds with a nutty taste, used as a garnish."
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "boil",
+        "order": 1,
+        "displayText": "Bring 5 cups water and 1 tsp salt to a boil in a pot.",
+        "speechText": "Bring five cups of water and one teaspoon of salt to a boil in a pot.",
+        "ingredientIds": [
+          "water",
+          "salt"
+        ],
+        "audioId": "sigeumchi-namul-step-1",
+        "durationSeconds": null,
+        "timerRecommended": false,
+        "temperature": "High heat",
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "blanch",
+        "order": 2,
+        "displayText": "Add the spinach and blanch for 30 seconds, just until wilted.",
+        "speechText": "Add the spinach and blanch for thirty seconds, just until wilted.",
+        "ingredientIds": [
+          "spinach"
+        ],
+        "audioId": "sigeumchi-namul-step-2",
+        "durationSeconds": 30,
+        "timerRecommended": true,
+        "temperature": "High heat",
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "rinse",
+        "order": 3,
+        "displayText": "Rinse in cold water, then squeeze out the water by hand. Cut into 2 inch lengths.",
+        "speechText": "Rinse in cold water, then squeeze out the water by hand. Cut into two inch lengths.",
+        "ingredientIds": [
+          "spinach"
+        ],
+        "audioId": "sigeumchi-namul-step-3",
+        "durationSeconds": null,
+        "timerRecommended": false,
+        "temperature": null,
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "season",
+        "order": 4,
+        "displayText": "Toss with 1 tsp guk-ganjang, 1/2 tsp garlic and 1 tbsp sesame oil, using your hands.",
+        "speechText": "Toss with one teaspoon of guk-ganjang, half a teaspoon of garlic and one tablespoon of sesame oil, using your hands.",
+        "ingredientIds": [
+          "spinach",
+          "soup-soy",
+          "garlic",
+          "sesame-oil"
+        ],
+        "audioId": "sigeumchi-namul-step-4",
+        "durationSeconds": null,
+        "timerRecommended": false,
+        "temperature": null,
+        "safetyNote": null,
+        "media": null
+      },
+      {
+        "id": "finish",
+        "order": 5,
+        "displayText": "Sprinkle with sesame seeds and serve.",
+        "speechText": "Sprinkle with the sesame seeds and serve.",
+        "ingredientIds": [
+          "sesame"
+        ],
+        "audioId": "sigeumchi-namul-step-5",
+        "durationSeconds": null,
+        "timerRecommended": false,
+        "temperature": null,
+        "safetyNote": null,
+        "media": null
+      }
+    ],
+    "introSpeech": {
+      "displayText": "Let's cook sigeumchi-namul, a Korean seasoned spinach side dish. Check your ingredients first.",
+      "speechText": "Let's cook sigeumchi-namul, a Korean seasoned spinach side dish. Check your ingredients first.",
+      "audioId": "sigeumchi-namul-intro"
+    },
+    "ingredientSpeech": {
+      "displayText": "You need 7 oz spinach, 5 cups water, 1 tsp salt, 1 tsp guk-ganjang, 1/2 tsp garlic, 1 tbsp sesame oil, and 1 tsp sesame seeds.",
+      "speechText": "You need seven ounces of spinach, five cups of water, one teaspoon of salt, one teaspoon of guk-ganjang, which is soup soy sauce, half a teaspoon of garlic, sesame oil, and sesame seeds.",
+      "audioId": "sigeumchi-namul-ingredients"
+    },
+    "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+    "allergens": [
+      "Soy",
+      "Wheat",
+      "Sesame"
+    ],
+    "safetyNotes": [
+      "Lower the spinach into boiling water slowly so the water does not splash.",
+      "Wilted spinach holds heat. Let it cool under cold water before squeezing."
+    ],
+    "sources": [
+      {
+        "type": "original",
+        "url": "https://yumyum.example/content/sigeumchi-namul",
+        "videoId": null,
+        "titleAtReview": "Sigeumchi-namul (Seasoned Spinach)",
+        "creatorAtReview": "YumYum content team",
+        "watchedAt": "2026-11-02",
+        "usage": "original",
+        "rightsStatus": "pending",
+        "attributionText": "YumYum original recipe",
+        "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review. Based on the Korean seed draft."
+      }
+    ],
+    "editor": "YumYum content team",
+    "cookTestedAt": null,
+    "rightsStatus": "pending",
+    "createdAt": "2026-11-02T00:00:00Z",
+    "updatedAt": "2026-11-02T00:00:00Z",
+    "publishedAt": "2026-11-02T00:00:00Z",
+    "audioReviewedAt": null
+  }
+]

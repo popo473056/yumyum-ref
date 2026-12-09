@@ -1,0 +1,330 @@
+{
+  "id": "samgyetang",
+  "schemaVersion": 1,
+  "revision": 2,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Samgyetang (Ginseng Chicken Soup)",
+  "koreanTitle": "삼계탕",
+  "romanizedTitle": "Samgyetang",
+  "summary": "A whole small hen stuffed with sweet rice and simmered until the broth turns rich and milky.",
+  "categories": [
+    "stew"
+  ],
+  "servings": 2,
+  "prepMinutes": 45,
+  "cookMinutes": 65,
+  "totalMinutes": 110,
+  "difficulty": "medium",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "chicken",
+          "name": "Cornish hens",
+          "amount": {
+            "value": 2,
+            "unit": "hens",
+            "display": "2 hens (about 1 lb / 450 g each)"
+          },
+          "prep": "Rinse inside, remove giblets, pat dry",
+          "optional": false,
+          "substituteNote": "1 small chicken, about 2 lb, cooked 15 minutes longer",
+          "koreanName": "영계",
+          "description": "Young small chickens whose tender meat falls off the bone after simmering."
+        },
+        {
+          "id": "rice",
+          "name": "Sweet rice (glutinous rice)",
+          "amount": {
+            "value": 0.5,
+            "unit": "cup",
+            "display": "1/2 cup (100 g)"
+          },
+          "prep": "Rinse and soak 30 minutes, drain",
+          "optional": false,
+          "substituteNote": "Short-grain white rice",
+          "koreanName": "찹쌀",
+          "description": "Sticky short-grain rice that turns soft and chewy inside the hen."
+        },
+        {
+          "id": "garlic",
+          "name": "Garlic cloves",
+          "amount": {
+            "value": 8,
+            "unit": "cloves",
+            "display": "8 cloves"
+          },
+          "prep": "Peel, leave whole",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "마늘",
+          "description": "Whole garlic that mellows in the broth."
+        },
+        {
+          "id": "jujube",
+          "name": "Dried jujubes",
+          "amount": {
+            "value": 4,
+            "unit": "jujubes",
+            "display": "4 jujubes"
+          },
+          "prep": "Rinse",
+          "optional": false,
+          "substituteNote": "Leave out",
+          "koreanName": "대추",
+          "description": "Small, dried red dates that taste mildly sweet and chewy."
+        },
+        {
+          "id": "ginseng",
+          "name": "Fresh ginseng root",
+          "amount": {
+            "value": 2,
+            "unit": "small roots",
+            "display": "2 small roots"
+          },
+          "prep": "Rinse well",
+          "optional": true,
+          "substituteNote": "Leave out, or use a few slices of ginger",
+          "koreanName": "인삼",
+          "description": "A bitter, earthy root that gives the soup its tonic flavor."
+        },
+        {
+          "id": "ginger",
+          "name": "Ginger",
+          "amount": {
+            "value": 2,
+            "unit": "slices",
+            "display": "2 slices"
+          },
+          "prep": null,
+          "optional": true,
+          "substituteNote": null,
+          "koreanName": "생강",
+          "description": "A spicy, fragrant root that keeps the broth from tasting gamey."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 1,
+            "unit": "stalk",
+            "display": "1 stalk"
+          },
+          "prep": "Slice thinly, for serving",
+          "optional": false,
+          "substituteNote": "1 to 2 regular scallions or the white part of 1/4 leek",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, thicker than a regular scallion and sweet once cooked."
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 7,
+            "unit": "cups",
+            "display": "7 cups (1.7 L)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water, the base of the broth."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {
+            "value": null,
+            "unit": null,
+            "display": "To taste"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt for seasoning."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "soak",
+      "order": 1,
+      "displayText": "Rinse the sweet rice and soak it in cold water for 30 minutes, then drain.",
+      "speechText": "Rinse the sweet rice and soak it in cold water for thirty minutes, then drain.",
+      "ingredientIds": [
+        "rice"
+      ],
+      "audioId": "samgyetang-step-1",
+      "durationSeconds": 1800,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "stuff",
+      "order": 2,
+      "displayText": "Fill each hen with 1/4 cup rice, 2 garlic cloves, 1 jujube and a ginseng root. Do not overfill.",
+      "speechText": "Fill each hen with a quarter cup of rice, two garlic cloves, one jujube, and a ginseng root. Do not overfill, because the rice swells.",
+      "ingredientIds": [
+        "chicken",
+        "rice",
+        "garlic",
+        "jujube",
+        "ginseng"
+      ],
+      "audioId": "samgyetang-step-2",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "tie",
+      "order": 3,
+      "displayText": "Cross the hen's legs and tie them with kitchen twine so the stuffing stays inside.",
+      "speechText": "Cross the hen's legs and tie them with kitchen twine, so the stuffing stays inside.",
+      "ingredientIds": [
+        "chicken"
+      ],
+      "audioId": "samgyetang-step-3",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "boil",
+      "order": 4,
+      "displayText": "Put the hens in a large pot with 4 garlic cloves, 2 jujubes, ginger and 7 cups water. Boil on high heat.",
+      "speechText": "Put the hens in a large pot with four garlic cloves, two jujubes, the ginger, and seven cups of water. Boil on high heat.",
+      "ingredientIds": [
+        "chicken",
+        "garlic",
+        "jujube",
+        "ginger",
+        "water"
+      ],
+      "audioId": "samgyetang-step-4",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "simmer",
+      "order": 5,
+      "displayText": "Lower to low, cover and simmer 50 minutes, until the rice is soft.",
+      "speechText": "Lower to low heat, cover, and simmer fifty minutes, until the rice is soft.",
+      "ingredientIds": [],
+      "audioId": "samgyetang-r2-step-5",
+      "durationSeconds": 3000,
+      "timerRecommended": true,
+      "temperature": "Low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "lift",
+      "order": 6,
+      "displayText": "Lift one hen out of the pot onto a plate with tongs.",
+      "speechText": "Lift one hen out of the pot onto a plate with tongs.",
+      "ingredientIds": [],
+      "audioId": "samgyetang-r2-step-6",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "check",
+      "order": 7,
+      "displayText": "Push a food thermometer into the thickest part of the thigh without touching bone, then into the center of the rice. Both must read at least 165°F (74°C).",
+      "speechText": "Push a food thermometer into the thickest part of the thigh, away from bone, then into the center of the rice. Both must reach one hundred sixty-five degrees Fahrenheit, seventy-four Celsius.",
+      "ingredientIds": [],
+      "audioId": "samgyetang-r2-step-7",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "recheck",
+      "order": 8,
+      "displayText": "If either is below 165°F (74°C), return the hen to the pot, cover and simmer 5 more minutes, then check again.",
+      "speechText": "If either is below one hundred sixty-five degrees Fahrenheit, return the hen to the pot, cover, and simmer five more minutes, then check again.",
+      "ingredientIds": [],
+      "audioId": "samgyetang-r2-step-8",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "serve",
+      "order": 9,
+      "displayText": "Remove the twine. Serve each hen in a bowl with broth, scallion and salt on the side.",
+      "speechText": "Remove the twine. Serve each hen in a bowl with broth, scallion, and salt on the side.",
+      "ingredientIds": [
+        "scallion",
+        "salt"
+      ],
+      "audioId": "samgyetang-step-6",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook samgyetang, a Korean ginseng chicken soup. It takes about two hours. Check your ingredients first.",
+    "speechText": "Let's cook samgyetang, a Korean ginseng chicken soup. It takes about two hours. Check your ingredients first.",
+    "audioId": "samgyetang-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 2 Cornish hens, 1/2 cup sweet rice, 8 garlic cloves, 4 jujubes, 2 ginseng roots, 2 ginger slices, 1 scallion, 7 cups water, salt.",
+    "speechText": "You need two Cornish hens, half a cup of sweet rice, eight garlic cloves, four jujubes, two optional ginseng roots, two ginger slices, one scallion, seven cups of water, and salt.",
+    "audioId": "samgyetang-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [],
+  "safetyNotes": [
+    "Poultry and the rice stuffing must both reach 165°F (74°C). Check the thickest part of the thigh and the center of the stuffing with a food thermometer. Wash hands and tools after raw poultry.",
+    "Let the pot cool a little before lifting the hens, and hold them with tongs."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/samgyetang",
+      "videoId": null,
+      "titleAtReview": "Samgyetang (Ginseng Chicken Soup)",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum content team",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-12-09T07:25:06Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

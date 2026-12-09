@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "audio.id",
+      "path": "steps[3].audioId",
+      "message": "audio id must be 'jeyuk-deopbap-step-4', got 'jeyuk-deopbap-r2-step-4'"
+    },
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'jeyuk-deopbap' already exists in the seed bundle"
+    }
+  ]
+}

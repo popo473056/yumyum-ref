@@ -1,0 +1,11 @@
+{
+  "id": "janchi-guksu",
+  "mode": "add",
+  "revision": 1,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T08:14:34Z",
+  "checkSha256": "a5a02dff9db0c09b48c838d6a38f7572600081bdd39bb6ea156dc674a7dadf97",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 0.0,
+  "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bulgogi",
+  "mode": "fix",
+  "revision": 2,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T08:14:34Z",
+  "checkSha256": "8548ac3c2e12b02d8fed23f3098ca77b72f6886bc52b091fb32d10c9298cdb30",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 0.0,
+  "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+}

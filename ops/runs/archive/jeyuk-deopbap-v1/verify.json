@@ -1,0 +1,28 @@
+{
+  "verdict": "revise",
+  "issues": [
+    {
+      "path": "steps[3].speechText",
+      "problem": "Previous round's issue is only partly fixed. displayText says \"145°F (63°C)\", but speechText says \"Aim for one hundred forty-five degrees Fahrenheit.\" It drops the Celsius value. \"Aim for\" also reads as a goal, not a minimum. It never says the pork must reach that reading. It also leaves out \"off the heat\" after \"Rest three minutes\".",
+      "fix": "Make speechText match displayText, for example: \"Add the pork and the sauce. Stir-fry for six minutes on high heat, until the sauce clings. Take the pan off the heat and gather the pork into a pile. Push a food thermometer sideways into the thickest piece. It must read one hundred forty-five degrees Fahrenheit, or sixty-three degrees Celsius. If it reads lower, cook one more minute and check again. Then rest the pork off the heat for three minutes.\"",
+      "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    {
+      "path": "steps[3].displayText",
+      "problem": "\"Stir-fry pork and sauce 6 minutes. Off heat, push a food thermometer into the thickest piece: 145°F (63°C).\" The temperature and rest match the chart. The step is still unclear for a first-time cook. It no longer says to add the pork to the pan with the onion. \"Off heat\" is terse and could be read as a heat setting. The pork is bite-size and thin, so there is no probe guidance beyond \"thickest piece\". The reading is written as a label (\": 145°F\") and not as a requirement. The earlier \"until the sauce clings\" cue was dropped.",
+      "fix": "Replace with: \"Add the pork and sauce to the pan. Stir-fry 6 minutes on high until the sauce clings. Remove the pan from the heat and gather the pork into a pile. Push a food thermometer sideways into the thickest piece. It must read 145°F (63°C). If it reads lower, cook 1 more minute and check again. Then rest the pork off the heat for 3 minutes.\"",
+      "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+    }
+  ],
+  "checked": [
+    "Chart: the FSIS and foodsafety.gov URLs returned 403. The CDC page https://www.cdc.gov/food-safety/prevention/index.html worked. Whole cuts of pork are 145°F with a 3 minute rest, ground pork is 160°F, and color is not a reliable cue.",
+    "Repair scope: only revision, steps[3].displayText, steps[3].speechText, steps[3].audioId, safetyNotes[1] and updatedAt differ from the original, and each is a path the fix needs.",
+    "Finding doneness.visual-only: a temperature, a probe cue and a 3 minute rest are now present in steps[3]. The 145°F value is correct for whole-cut pork, but the wording issues above remain.",
+    "Finding doneness.visual-note: safetyNotes[1] now reads \"Check the pork with a food thermometer, not by color.\" and keeps the hand and board washing line. This is fixed.",
+    "Allergens unchanged and correct: Egg, Sesame, Soy, Wheat (soy sauce and gochujang carry wheat).",
+    "The pork substitutes (belly, thin loin) are whole cuts, so 145°F applies to all of them.",
+    "Totals: prep 25 + cook 12 = 37.",
+    "Round-1 issues: the speechText thermometer gap is only partly fixed (Celsius, \"must\" and \"off the heat\" are missing). The displayText probe and low-reading guidance is partly fixed (a low-reading action was added, but not a sideways probe or gathering the pork).",
+    "Audio id r2-step-4 follows the repair rule, so no issue raised. Checker warnings audio.id and id.exists are expected."
+  ]
+}

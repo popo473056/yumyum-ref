@@ -1,0 +1,21 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "ingredientGroups[0].ingredients[2].amount.display",
+      "problem": "\"1/2 block (7 oz / 196 g)\" adds the metric equivalent, which fixes the finding. The figure is slightly off, because 7 oz is 198.4 g and 196 g isn't a standard rounding of that. This is a minor wording note, not a blocker.",
+      "fix": "Use \"1/2 block (7 oz / 200 g)\" or \"1/2 block (7 oz / 198 g)\".",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Chart not needed: the recipe has no raw meat, poultry, fish or egg, and the repair touched no cooking step.",
+    "I read candidate.json and check.json in full. The diff command was denied, so I relied on the pipeline's changed-path list (revision, tofu amount.display, updatedAt) and did not read original.json. I did not independently confirm that no other path changed.",
+    "Finding measurements.metric is fixed: the tofu display now has a metric equivalent (7 oz / 196 g), and it is about 2 g off the exact 198 g.",
+    "Changed paths are limited to the flagged field, revision and updatedAt. The amount's value and unit are unchanged, and no speechText needed updating, because ingredientSpeech says \"half a block\" without the metric figure.",
+    "Audio ids: not raised, per the repair rules.",
+    "outside repair: allergens vs safetyNotes. safetyNotes mention wheat in some doenjang brands but allergens lists only Soy. The checker's allergens.note-mismatch warning shows this. Queue a separate repair to add Wheat or reword the note.",
+    "outside repair: status is \"published\" and the source url is an example.com address. Neither was touched by this repair.",
+    "Romanization checked: 된장찌개 gives doenjang-jjigae under Revised Romanization, which matches. The ingredient koreanNames are correct."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Finding allergens.missing: 'Fish' is now in allergens, and the broth ingredient says 'Beef or anchovy broth', so the fix is correct.",
+    "Allergens re-derived from every ingredient and substituteNote: Egg (egg), Fish (anchovy broth), Soy (guk-ganjang, mandu), Wheat (soy sauce, dumpling wrappers), Sesame (sesame oil). The list is complete. Potstickers and gyoza substitutes add no new allergen.",
+    "Changed paths match the pipeline list exactly: revision (1 to 2), allergens, safetyNotes, updatedAt. No other field differs, and all speechText and displayText are unchanged. I did not check audio ids, as instructed.",
+    "New safetyNotes line 'Anchovy broth contains fish. Check the label of store-bought broth and dumplings for allergens.' is accurate and gives the brand-dependent label warning. The two original notes are kept.",
+    "Chart not fetched: this repair changes no doneness values, so I used the known chart values (ground meat 160°F, egg dishes 160°F).",
+    "Checker re-read: ok true. The doneness.egg and id.exists warnings are not caused by this repair; id.exists is expected on a repair.",
+    "Contract fields unchanged from the original: source type original, rightsStatus pending, cookTestedAt null. Status is published, as it is in the original.",
+    "outside repair: steps[2] The egg is poured into simmering soup with no doneness cue (for example 'until the egg is opaque and set, about 30 seconds'). This is the checker's doneness.egg warning. Queue a separate repair.",
+    "outside repair: steps[1] The pork dumpling doneness cue is 'until they float', with no 160°F check and no probe location. The safety note says only 'hot all the way through'. Queue a separate repair to add 'check the center of one dumpling reads 160°F (71°C)' or to rely on the package timing."
+  ]
+}

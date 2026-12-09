@@ -1,0 +1,128 @@
+{
+  "id": "galbi-gui",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:37:19Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:37:19Z",
+      "end": "2026-12-09T07:37:48Z",
+      "seconds": 29.1,
+      "model": "sonnet",
+      "total_cost_usd": 0.1127727,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 5556,
+        "cache_creation_input_tokens": 13498,
+        "cache_read_input_tokens": 30530
+      },
+      "num_turns": 5,
+      "is_error": false,
+      "permission_denials": [],
+      "result": "The last check came back `ok: true` with no errors. The only warnings were the expected `audio.id` and `id.exists` ones for a repair.\n\n- **Step 5 (sear):** I added \"They are not done yet.\" to the display and speech text. The step has no temperature, because the doneness check belongs on the finishing step.\n- **Step 6 (flip):** I replaced \"no pink remains\" with a check that the thickest piece reaches 145°F (63°C) on a food thermometer. The speech text says \"one hundred forty-five degrees Fahrenheit\". The rest time went from 2 to 3 minutes to match the whole-cut rule.\n- **Revision fields:** `revision` is 2 and `updatedAt` is 2026-12-09T07:37:19Z. Steps 5 and 6 now use `galbi-gui-r2-step-5` and `galbi-gui-r2-step-6`, since their speech text changed.\n\nThe 3-minute rest is not in `durationSeconds`, which stays at 180 for the cooking time. The editor should decide whether the rest needs its own timer step."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:37:48Z",
+      "end": "2026-12-09T07:37:48Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 3
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:37:48Z",
+      "end": "2026-12-09T07:38:10Z",
+      "seconds": 22.4,
+      "model": "sonnet",
+      "total_cost_usd": 0.0720939,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2370,
+        "cache_creation_input_tokens": 10253,
+        "cache_read_input_tokens": 59687
+      },
+      "num_turns": 9,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 -I -c \\\"\\nimport json\\na=json.load(open('ops/queue/galbi-gui/original.json'));b=json.load(open('ops/queue/galbi-gui/candidate.json'))\\nf"
+      ],
+      "output": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "path": "steps[5].displayText",
+            "problem": "\"Check that the thickest piece reaches 145°F (63°C)\" doesn't say where to probe. Flanken ribs are about 1/2 inch thick and have bone.",
+            "fix": "Optional wording: \"Insert the thermometer sideways into the thickest piece, away from the bone, and check that it reaches 145°F (63°C), then rest 3 minutes.\" Update speechText to match.",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Chart: foodsafety.gov and the FSIS URL returned 403. cdc.gov/food-safety/prevention/index.html worked: whole beef cuts need 145°F plus a 3 minute rest, and color is not reliable.",
+          "Finding steps[4]: the sear step only browns the meat and now says \"They are not done yet.\" It carries no temperature, so nothing is implied as safe. Fixed.",
+          "Finding steps[5]: the finishing step now gives 145°F (63°C) on a food thermometer and a 3 minute rest. This is correct for whole-cut beef and for the thin ribeye or boneless short rib substitute. The old \"no pink remains\" cue and the 2 minute rest are gone. Fixed.",
+          "The 3 minute rest in steps[5] has no timer. Fine, because durationSeconds 180 covers the cooking.",
+          "Scope of changes: I couldn't run the diff script, so I compared steps[4] and steps[5] in original.json and candidate.json by hand. The pipeline's changed-paths list covers only revision, updatedAt, and displayText, speechText and audioId of steps 5 and 6. speechText matches displayText with 145°F written in words.",
+          "Allergens Soy, Wheat and Sesame match the ingredients: soy sauce gives soy and wheat, and sesame oil and seeds give sesame. The mirin and sherry substitutes add none. The beef and pear substitutes add none.",
+          "Safety notes already cover hot or smoking pan and raw beef cross-contamination.",
+          "Romanization of 갈비구이 gives galbi-gui under Revised Romanization. Correct.",
+          "Timing: prep 280 + cook 12 = 292 total. Correct.",
+          "Checker re-run not possible (Bash denied); check.json shows ok true. Its only warnings are the expected audio.id and id.exists warnings.",
+          "Profile file ops/profiles/default.json was not opened. The profile check rests on ingredient review: no forbidden or hidden ingredients stood out, but I did not compare against the profile's list.",
+          "outside repair: ingredientGroups[0].ingredients[2].koreanName \"깨\" is colloquial. 참깨 or 통깨 is the standard ingredient name.",
+          "outside repair: status is \"published\" and audioReviewedAt is null. This is an existing recipe, so the new-draft contract does not apply."
+        ]
+      },
+      "result": "nk remains\\\" cue and the 2 minute rest are gone. Fixed.\",\"The 3 minute rest in steps[5] has no timer. Fine, because durationSeconds 180 covers the cooking.\",\"Scope of changes: I couldn't run the diff script, so I compared steps[4] and steps[5] in original.json and candidate.json by hand. The pipeline's changed-paths list covers only revision, updatedAt, and displayText, speechText and audioId of steps 5 and 6. speechText matches displayText with 145°F written in words.\",\"Allergens Soy, Wheat and Sesame match the ingredients: soy sauce gives soy and wheat, and sesame oil and seeds give sesame. The mirin and sherry substitutes add none. The beef and pear substitutes add none.\",\"Safety notes already cover hot or smoking pan and raw beef cross-contamination.\",\"Romanization of 갈비구이 gives galbi-gui under Revised Romanization. Correct.\",\"Timing: prep 280 + cook 12 = 292 total. Correct.\",\"Checker re-run not possible (Bash denied); check.json shows ok true. Its only warnings are the expected audio.id and id.exists warnings.\",\"Profile file ops/profiles/default.json was not opened. The profile check rests on ingredient review: no forbidden or hidden ingredients stood out, but I did not compare against the profile's list.\",\"outside repair: ingredientGroups[0].ingredients[2].koreanName \\\"깨\\\" is colloquial. 참깨 or 통깨 is the standard ingredient name.\",\"outside repair: status is \\\"published\\\" and audioReviewedAt is null. This is an existing recipe, so the new-draft contract does not apply.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-only steps[4]",
+      "problem": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)",
+      "fixed": true
+    },
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-only steps[5]",
+      "problem": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "doneness.visual-only",
+      "path": "steps[4]",
+      "message": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)"
+    },
+    {
+      "rule": "doneness.visual-only",
+      "path": "steps[5]",
+      "message": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)"
+    }
+  ],
+  "checkSha256": "1f35e6808a67f457850af9e0a363d5a877af62a25bd696bca14e6927e44774b4",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:38:10Z",
+  "totalSeconds": 52,
+  "totalCostUsd": 0.1849,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

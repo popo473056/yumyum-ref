@@ -1,0 +1,18 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Chart: USDA and foodsafety.gov returned 403; CDC https://www.cdc.gov/food-safety/prevention/index.html worked (whole cuts of pork, beef and lamb 145°F with a 3 minute rest; poultry 165°F; color is not a reliable doneness cue).",
+    "Finding doneness.visual-note: safetyNotes[1] no longer relies on color. It gives 145°F (63°C), the 3 minute rest, and says to probe after the curry has simmered. The cooking finishes in steps 3-4, so this timing is correct.",
+    "Previous issue 1 (rest and timing) is fixed. The note says to check after simmering and rest 3 minutes. It is worded slightly differently from my suggestion, but it is correct.",
+    "Previous issue 2 (chicken/beef substitutes) is fixed. safetyNotes[3] gives chicken 165°F (74°C) and beef 145°F (63°C) with a 3 minute rest.",
+    "Previous issue 3 (probe on small cubes) is fixed. safetyNotes[2] says to use a thin-tip probe or lift out the largest cube, insert sideways into its center, and keep the tip off the pot.",
+    "Changed paths are only revision, safetyNotes and updatedAt. Both safetyNotes[2] and [3] are new lines, and both belong to the same fix. No step, ingredient or speech text changed, so no speechText/displayText mismatch.",
+    "Raw-pork handwashing and cutting-board warning kept in safetyNotes[1]. Hot-splatter warning kept in safetyNotes[0].",
+    "Allergens: Wheat still correct for the curry powder and roux substitute. The fix did not change allergens.",
+    "Re-run of the checker is not needed: check.json is ok with only the expected id.exists warning.",
+    "outside repair: steps[1].displayText \"until the pork is no longer pink\" is a color cue on a step where the pork is only browned. Queue a separate repair to say the pork is not cooked through yet and finishes in step 3.",
+    "outside repair: ingredientGroups[0].ingredients[7].substituteNote Japanese curry roux is brand-dependent and may add milk, soy or other allergens. It needs a label warning.",
+    "outside repair: steps[2] and steps[3] do not tell the cook to take the pork temperature reading. The probe instruction exists only in safetyNotes. Consider setting steps[3].safetyNote."
+  ]
+}

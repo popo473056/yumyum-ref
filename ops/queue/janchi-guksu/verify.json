@@ -1,0 +1,18 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Chart not fetched: the dish has no raw meat, poultry, fish or egg, so no doneness temperature applies.",
+    "Previous issue: soup-soy substituteNote now reads 'Regular soy sauce (jin-ganjang) is darker and sweeter. Use 2 tsp, taste the broth, and add a pinch of salt if it needs more. Expect a browner broth.' This is fixed.",
+    "Checker output is ok with no errors or warnings. I did not re-run it.",
+    "Vegan profile: I found no forbidden ingredient. The broth is kelp and shiitake, with no anchovy, dashi or dashida. The substitutes (kombu, somen, angel hair, fresh shiitake, jarred garlic) are all vegan.",
+    "Allergens: Soy (guk-ganjang), Wheat (somyeon and soy sauce), Sesame (oil and seeds). This list is complete, and the safety note tells the cook to check labels.",
+    "Names: 잔치국수 is the usual name, and Revised Romanization gives janchi-guksu, which matches. The ingredient koreanName values are correct (다시마, 건표고버섯, 소면, 애호박, 당근, 대파, 김, 국간장, 소금, 다진 마늘, 참기름, 통깨, 물).",
+    "Quantities and metric: the conversions are consistent (5 cups = 1200 ml, 8 cups = 1920 ml, 8 oz = 225 g, 4 in = 10 cm). Seasoning (1 tbsp guk-ganjang and 1/2 tsp salt for about 4 cups of broth) is plausible for 2 servings.",
+    "Timing: prep 15 + cook 35 = 50. The step durations (10, 10, 3, 4 minutes) fit inside the cook time.",
+    "Step order and ingredient use: every ingredient is used, and the order is sensible. The separate noodle pot keeps the broth clear.",
+    "Speech: speechText matches displayText with numbers in words. Timers appear only on the waiting steps (2, 3 and 7).",
+    "Safety notes: a scald warning is present. No raw animal products are used, so cross-contamination is not a concern.",
+    "Contract fields: status is draft, rightsStatus and the source rightsStatus are pending, source type is original, cookTestedAt is null, and the audio ids follow the new-recipe pattern."
+  ]
+}

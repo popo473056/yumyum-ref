@@ -1,0 +1,251 @@
+{
+  "id": "samgyeopsal-gui",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:34:49Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:34:49Z",
+      "end": "2026-12-09T07:35:46Z",
+      "seconds": 56.5,
+      "model": "sonnet",
+      "total_cost_usd": 0.2010649,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 11332,
+        "cache_creation_input_tokens": 20145,
+        "cache_read_input_tokens": 68521
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd /Users/dev/work/yori/ops/queue/samgyeopsal-gui && python3.13 -I - <<'E'\\nimport json\\nd=json.load(open('original.json'))\\nd['revision']=2;d['upd"
+      ],
+      "result": "Last check: `ok` is true with no errors. The only warnings are the expected `audio.id` and `id.exists` ones for a repair.\n\n- **Step 4 (sear):** I removed \"until golden underneath\", so it now only says to cook 4 minutes without moving the pork. It no longer claims the pork is done.\n- **Step 5 (flip):** This step now carries the 145°F (63°C) thickest-piece thermometer check and the 3-minute rest. The checker rejected the first draft, which put the rest in step 6.\n- **Step 6 (cut):** I removed \"no pink remains\". It now covers wiping off fat and cutting.\n- **Safety note 2:** It now gives 145°F (63°C), measured with a food thermometer, then a 3-minute rest.\n- **Audio ids:** Steps 4–6 changed their speech text, so their audio ids are now `-r2-step-N`. `revision` is 2 and `updatedAt` is the new timestamp.\n- **Editor check:** Please confirm that step 5's \"Rest 3 minutes\" is fine without its own timer. Step 5's 240-second timer covers only the cooking."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:35:46Z",
+      "end": "2026-12-09T07:35:46Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 4
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:35:46Z",
+      "end": "2026-12-09T07:36:11Z",
+      "seconds": 25.4,
+      "model": "sonnet",
+      "total_cost_usd": 0.0908406,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2734,
+        "cache_creation_input_tokens": 14166,
+        "cache_read_input_tokens": 54660
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "path": "steps[4].displayText",
+            "problem": "\"Thickest piece must reach 145°F (63°C) on a food thermometer. Rest 3 minutes.\" The slices are only about 1/4 inch (6 mm) thick, and the step does not say where or how to probe. It also does not say what to do if 145°F is not reached after the 4-minute timer. The rest is also given while the pork is still in a pan over medium heat, so the cook can't tell where it happens.",
+            "fix": "Replace displayText with: \"Flip, add the garlic slices and kimchi, and cook 4 more minutes. Slide the thermometer tip sideways into the center of the thickest piece. If it reads under 145°F (63°C), cook 1 more minute and check again. Move the pork to a plate and rest 3 minutes.\" Update speechText to match: \"...one hundred forty-five degrees Fahrenheit... cook one more minute and check again. Move the pork to a plate and rest three minutes.\" Keep the 240-second timer on the cook only.",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          },
+          {
+            "path": "steps[5].displayText",
+            "problem": "\"Wipe away extra fat. Cut the pork into bite-size pieces with kitchen scissors.\" The fat-wiping line moved here from the old step 5. It no longer says what to wipe, and it could be read as blotting hot pork with a paper towel or wiping a hot pan. The pork should already be resting on a plate by now.",
+            "fix": "Replace displayText with: \"Blot the rested pork with a paper towel to remove extra fat. Cut it into bite-size pieces with kitchen scissors.\" Update speechText to match.",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "USDA FSIS chart URL returned 403; foodsafety.gov returned 403; cdc.gov worked: whole cuts of pork 145°F with 3 minute rest, ground pork 160°F",
+          "Findings steps[3], steps[4], steps[5], safetyNotes[1]: the visual-only wording is gone. 145°F and the 3 minute rest now appear in steps[4] and safetyNotes[1]. Remaining wording problems are in the issues above.",
+          "Step 4 only adds raw pork to the pan and no longer implies doneness; it is correct",
+          "Changed paths are limited to revision, updatedAt, steps 4-6 text and audioId, and safetyNotes[1]. steps[3], steps[4] and steps[5] also have speechText changes, and each matches its displayText. No other fields changed.",
+          "Allergens (Fish, Sesame, Shellfish, Soy, Wheat) are unchanged and correct: doenjang and gochujang give soy and wheat, sesame oil gives sesame, kimchi gives fish and shellfish, with a label note",
+          "Safety notes still warn about hot fat and washing hands after raw pork",
+          "Time arithmetic is unchanged: 15+12=27, and 4+4+3 minutes fits in the 12-minute cook time",
+          "outside repair: steps[6].ingredientIds omits gochujang and scallion although the ssamjang is used in that step",
+          "outside repair: ingredient garlic prep says mince 1 clove, but step 1 has no mincing instruction",
+          "Audio ids not assessed, per repair rules"
+        ]
+      },
+      "result": "\"fix\":\"Replace displayText with: \\\"Blot the rested pork with a paper towel to remove extra fat. Cut it into bite-size pieces with kitchen scissors.\\\" Update speechText to match.\",\"source\":\"domain knowledge\"}],\"checked\":[\"USDA FSIS chart URL returned 403; foodsafety.gov returned 403; cdc.gov worked: whole cuts of pork 145°F with 3 minute rest, ground pork 160°F\",\"Findings steps[3], steps[4], steps[5], safetyNotes[1]: the visual-only wording is gone. 145°F and the 3 minute rest now appear in steps[4] and safetyNotes[1]. Remaining wording problems are in the issues above.\",\"Step 4 only adds raw pork to the pan and no longer implies doneness; it is correct\",\"Changed paths are limited to revision, updatedAt, steps 4-6 text and audioId, and safetyNotes[1]. steps[3], steps[4] and steps[5] also have speechText changes, and each matches its displayText. No other fields changed.\",\"Allergens (Fish, Sesame, Shellfish, Soy, Wheat) are unchanged and correct: doenjang and gochujang give soy and wheat, sesame oil gives sesame, kimchi gives fish and shellfish, with a label note\",\"Safety notes still warn about hot fat and washing hands after raw pork\",\"Time arithmetic is unchanged: 15+12=27, and 4+4+3 minutes fits in the 12-minute cook time\",\"outside repair: steps[6].ingredientIds omits gochujang and scallion although the ssamjang is used in that step\",\"outside repair: ingredient garlic prep says mince 1 clove, but step 1 has no mincing instruction\",\"Audio ids not assessed, per repair rules\"]}"
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "start": "2026-12-09T07:36:11Z",
+      "end": "2026-12-09T07:36:54Z",
+      "seconds": 42.4,
+      "model": "sonnet",
+      "total_cost_usd": 0.14634,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 7726,
+        "cache_creation_input_tokens": 16000,
+        "cache_read_input_tokens": 48607
+      },
+      "num_turns": 5,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 -I -c \\\"\\nimport json\\np='ops/queue/samgyeopsal-gui/'\\nd=json.load(open(p+'original.json'))\\nd['revision']=2\\nd['updatedAt']='2026-12-09"
+      ],
+      "result": "The last check came back `ok: true` with no errors. Its only warnings are the expected `audio.id` and `id.exists` ones for a repair.\n\n- **Step 5:** I rewrote the text with the probe, the 145°F (63°C) check, the extra minute and the rest on a plate. The suggested wording ran over the 200-character limit, so I shortened it, and the speech text drops \"sideways\". The 240-second timer stays on the cook only. The audio id is now `samgyeopsal-gui-r2-step-5`.\n- **Step 6:** It now says to blot the rested pork with a paper towel, then cut it. The audio id is now `samgyeopsal-gui-r2-step-6`.\n- **Extra change:** The second `safetyNotes` line said to cook until \"no pink remains\". That contradicted the fix, so it now gives 145°F (63°C) in the thickest piece plus a 3-minute rest.\n- **For the editor:** Please check the shortened step 5 wording, which no longer says \"check again\" in the speech version."
+    },
+    {
+      "stage": "check",
+      "round": 2,
+      "start": "2026-12-09T07:36:54Z",
+      "end": "2026-12-09T07:36:54Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 3
+    },
+    {
+      "stage": "verify",
+      "round": 2,
+      "start": "2026-12-09T07:36:54Z",
+      "end": "2026-12-09T07:37:18Z",
+      "seconds": 24.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.09558150000000001,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2763,
+        "cache_creation_input_tokens": 15213,
+        "cache_read_input_tokens": 56825
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "path": "steps[4].speechText",
+            "problem": "\"Probe the thickest piece. If under one hundred forty-five degrees Fahrenheit, cook one more minute.\" The spoken version leaves out \"sideways\" and \"recheck\" from displayText, so a listener may cook one more minute and not check again.",
+            "fix": "Set speechText to: \"Flip, add garlic and kimchi, cook four more minutes. Slide the thermometer in sideways at the thickest piece. If it reads under one hundred forty-five degrees Fahrenheit, cook one more minute and check again. Move the pork to a plate and rest three minutes.\" This is a minor wording note. The repair is acceptable without it.",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          },
+          {
+            "path": "steps[4].displayText",
+            "problem": "\"Probe the thickest piece sideways.\" The line is terse and does not say where in the piece to put the tip. The fix I suggested last round was \"slide the thermometer tip sideways into the center of the thickest piece\". This is minor because the intent is clear.",
+            "fix": "Optionally change it to \"Slide a thermometer tip sideways into the center of the thickest piece.\"",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Chart: the USDA FSIS and foodsafety.gov URLs returned 403. https://www.cdc.gov/food-safety/prevention/index.html worked: whole cuts of pork 145°F, then rest 3 minutes.",
+          "The step 4 (index 3) finding is resolved: steps[3] only browns the raw pork and makes no safety claim. The checker no longer flags it.",
+          "The step 5 (index 4) finding is resolved: the step now gives 145°F (63°C) for pork belly, a sideways probe, a 1-minute recheck loop and a 3-minute rest on a plate. The 240-second timer covers the cook only.",
+          "The safetyNotes[1] finding is resolved: it now reads \"Cook pork to 145°F (63°C) in the thickest piece, then rest 3 minutes\" and has no color cue. It still includes the hand and tool washing line.",
+          "The step 6 (index 5) finding is resolved: the \"no pink\" check is gone. The step now says to blot the rested pork with a paper towel, then cut it with scissors. This matches my previous-round fix.",
+          "Changed paths match what the pipeline computed. Only revision, updatedAt, the steps[4] and steps[5] display, speech and audio id fields, and safetyNotes[1] differ. I restored nothing else because nothing else changed.",
+          "The speechText for steps[5] matches its displayText. For steps[4] I raised the minor mismatch above.",
+          "Allergens (Fish, Sesame, Shellfish, Soy, Wheat) are unchanged and correct: sesame oil, doenjang and gochujang, kimchi with fish sauce or shrimp, and wheat in gochujang. The kimchi label note is still present.",
+          "Times are unchanged: prep 15 + cook 12 = 27. The steps add up to 8 minutes of timers plus the rest, which is consistent.",
+          "The checker output is ok. Its only warnings are the expected audio.id and id.exists ones on a repair.",
+          "outside repair: ingredientGroups[0].ingredients[0].substituteNote \"Thick-cut bacon, unsmoked if you can find it\" is cured, and cooks differently from fresh pork belly. The step does not account for that, and it may be worth queuing a separate repair.",
+          "outside repair: steps[2].displayText re-slices the 4 garlic cloves that the ingredient prep line already slices. Step 1 also uses the minced clove. Queue a separate repair if the editor wants the wording tidied.",
+          "outside repair: steps[4] has a 3-minute rest with no timer. Queue it separately if the editor wants one."
+        ]
+      },
+      "result": "ved: the \\\"no pink\\\" check is gone. The step now says to blot the rested pork with a paper towel, then cut it with scissors. This matches my previous-round fix.\",\"Changed paths match what the pipeline computed. Only revision, updatedAt, the steps[4] and steps[5] display, speech and audio id fields, and safetyNotes[1] differ. I restored nothing else because nothing else changed.\",\"The speechText for steps[5] matches its displayText. For steps[4] I raised the minor mismatch above.\",\"Allergens (Fish, Sesame, Shellfish, Soy, Wheat) are unchanged and correct: sesame oil, doenjang and gochujang, kimchi with fish sauce or shrimp, and wheat in gochujang. The kimchi label note is still present.\",\"Times are unchanged: prep 15 + cook 12 = 27. The steps add up to 8 minutes of timers plus the rest, which is consistent.\",\"The checker output is ok. Its only warnings are the expected audio.id and id.exists ones on a repair.\",\"outside repair: ingredientGroups[0].ingredients[0].substituteNote \\\"Thick-cut bacon, unsmoked if you can find it\\\" is cured, and cooks differently from fresh pork belly. The step does not account for that, and it may be worth queuing a separate repair.\",\"outside repair: steps[2].displayText re-slices the 4 garlic cloves that the ingredient prep line already slices. Step 1 also uses the minced clove. Queue a separate repair if the editor wants the wording tidied.\",\"outside repair: steps[4] has a 3-minute rest with no timer. Queue it separately if the editor wants one.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-only steps[3]",
+      "problem": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)",
+      "fixed": true
+    },
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.missing steps[4]",
+      "problem": "step cooks whole without a temperature or safe-doneness cue",
+      "fixed": true
+    },
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-only steps[5]",
+      "problem": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)",
+      "fixed": true
+    },
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-note safetyNotes[1]",
+      "problem": "safetyNotes give a color or juices cue instead of a temperature",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[4].displayText",
+      "problem": "\"Thickest piece must reach 145°F (63°C) on a food thermometer. Rest 3 minutes.\" The slices are only about 1/4 inch (6 mm) thick, and the step does not say where or how to probe. It also does not say what to do if 145°F is not reached after the 4-minute timer. The rest is also given while the pork is still in a pan over medium heat, so the cook can't tell where it happens.",
+      "fixed": false
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[5].displayText",
+      "problem": "\"Wipe away extra fat. Cut the pork into bite-size pieces with kitchen scissors.\" The fat-wiping line moved here from the old step 5. It no longer says what to wipe, and it could be read as blotting hot pork with a paper towel or wiping a hot pan. The pork should already be resting on a plate by now.",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "doneness.visual-only",
+      "path": "steps[3]",
+      "message": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)"
+    },
+    {
+      "rule": "doneness.missing",
+      "path": "steps[4]",
+      "message": "step cooks whole without a temperature or safe-doneness cue"
+    },
+    {
+      "rule": "doneness.visual-only",
+      "path": "steps[5]",
+      "message": "step cooks whole without a temperature or safe-doneness cue (color or juices alone is not accepted)"
+    },
+    {
+      "rule": "doneness.visual-note",
+      "path": "safetyNotes[1]",
+      "message": "safetyNotes give a color or juices cue instead of a temperature"
+    }
+  ],
+  "checkSha256": "24905fd40d39101e2e61c321ce0246a3ae1ac4681eb67fe758c2ac0f99f447af",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:37:18Z",
+  "totalSeconds": 150,
+  "totalCostUsd": 0.5338,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

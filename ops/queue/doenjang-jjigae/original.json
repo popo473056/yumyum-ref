@@ -1,0 +1,230 @@
+{
+  "id": "doenjang-jjigae",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Doenjang Jjigae",
+  "koreanTitle": "된장찌개",
+  "romanizedTitle": "Doenjang-jjigae",
+  "summary": "A hearty Korean soybean paste stew with tofu and vegetables.",
+  "categories": [
+    "stew"
+  ],
+  "servings": 2,
+  "prepMinutes": 10,
+  "cookMinutes": 15,
+  "totalMinutes": 25,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 3,
+            "unit": "cups",
+            "display": "3 cups (720 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water, the base of the broth."
+        },
+        {
+          "id": "doenjang",
+          "name": "Doenjang",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Red miso, using a little less",
+          "koreanName": "된장",
+          "description": "Fermented soybean paste, saltier and funkier than Japanese miso."
+        },
+        {
+          "id": "tofu",
+          "name": "Firm tofu",
+          "amount": {
+            "value": 0.5,
+            "unit": "block",
+            "display": "1/2 block (7 oz)"
+          },
+          "prep": "Cut into bite-size pieces",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "두부",
+          "description": "Soybean curd; firm tofu holds its shape in a hot stew."
+        },
+        {
+          "id": "zucchini",
+          "name": "Zucchini",
+          "amount": {
+            "value": 0.5,
+            "unit": "small",
+            "display": "1/2 small"
+          },
+          "prep": "Cut into bite-size pieces",
+          "optional": false,
+          "substituteNote": "Regular zucchini",
+          "koreanName": "애호박",
+          "description": "A mild, tender Korean squash, smaller and sweeter than regular zucchini, with thin skin."
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "amount": {
+            "value": 0.5,
+            "unit": "medium",
+            "display": "1/2 medium"
+          },
+          "prep": "Cut into bite-size pieces",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양파",
+          "description": "A common yellow onion that sweetens the broth as it simmers."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 1,
+            "unit": "stalk",
+            "display": "1 stalk"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": "2 to 3 regular scallions or the white part of 1/2 leek",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, thicker than a regular scallion and sweet once cooked."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "boil-broth",
+      "order": 1,
+      "displayText": "Pour 3 cups water into a pot, stir in 2 tbsp doenjang, and simmer for 5 minutes.",
+      "speechText": "Pour three cups of water into a pot, stir in two tablespoons of doenjang, and simmer for five minutes.",
+      "ingredientIds": [
+        "water",
+        "doenjang"
+      ],
+      "audioId": "djj-step-1",
+      "durationSeconds": 300,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "add-vegetables",
+      "order": 2,
+      "displayText": "Add the tofu, zucchini, and onion, and simmer for 5 minutes.",
+      "speechText": "Add the tofu, zucchini, and onion, and simmer for five minutes.",
+      "ingredientIds": [
+        "tofu",
+        "zucchini",
+        "onion"
+      ],
+      "audioId": "djj-step-2",
+      "durationSeconds": 300,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": "Boiling broth can splash, so add the vegetables slowly.",
+      "media": null
+    },
+    {
+      "id": "add-garlic-scallion",
+      "order": 3,
+      "displayText": "Add 1 tsp garlic and the scallion, and simmer for 2 more minutes.",
+      "speechText": "Add one teaspoon of garlic and the scallion, and simmer for two more minutes.",
+      "ingredientIds": [
+        "garlic",
+        "scallion"
+      ],
+      "audioId": "djj-step-3",
+      "durationSeconds": 120,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "serve",
+      "order": 4,
+      "displayText": "Turn off the heat and ladle the stew into bowls.",
+      "speechText": "Turn off the heat and ladle the stew into bowls.",
+      "ingredientIds": [],
+      "audioId": "djj-step-4",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": "Use a pot holder on the hot pot handle.",
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook doenjang jjigae, a Korean soybean paste stew. Check your ingredients first.",
+    "speechText": "Let's cook doenjang jjigae, a Korean soybean paste stew. Check your ingredients first.",
+    "audioId": "djj-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 3 cups water, 2 tbsp doenjang, 1/2 block firm tofu, 1/2 small zucchini, 1/2 medium onion, 1 scallion, and 1 tsp minced garlic.",
+    "speechText": "You need three cups of water, two tablespoons of doenjang, half a block of firm tofu, half a small zucchini, half a medium onion, one scallion, and one teaspoon of minced garlic.",
+    "audioId": "djj-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Soy"
+  ],
+  "safetyNotes": [
+    "Boiling broth can burn, so handle the pot with care.",
+    "Some doenjang brands contain wheat, so check the label."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/doenjang-jjigae",
+      "videoId": null,
+      "titleAtReview": "Doenjang Jjigae",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-10-27",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written from the YumYum Korean seed on 2026-10-27. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum content team",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-08-28T01:00:00Z",
+  "updatedAt": "2026-10-27T00:00:00Z",
+  "publishedAt": "2026-10-27T00:00:00Z",
+  "audioReviewedAt": null
+}

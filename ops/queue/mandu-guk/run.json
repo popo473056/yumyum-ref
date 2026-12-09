@@ -1,0 +1,103 @@
+{
+  "id": "mandu-guk",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:40:45Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:40:45Z",
+      "end": "2026-12-09T07:41:06Z",
+      "seconds": 21.4,
+      "model": "sonnet",
+      "total_cost_usd": 0.0836452,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 3917,
+        "cache_creation_input_tokens": 10327,
+        "cache_read_input_tokens": 28910
+      },
+      "num_turns": 5,
+      "is_error": false,
+      "permission_denials": [],
+      "result": "The last check returned ok: true with no errors. I added \"Fish\" to `allergens`, because the anchovy broth implies it. I also set `revision` to 2 and `updatedAt` to the new timestamp. No speech text changed, so the audio ids stay as they were.\n\n- **Added beyond the finding:** I added a `safetyNotes` line saying anchovy broth contains fish and to check store-bought broth and dumpling labels.\n- **Left open:** the checker warns `doneness.egg` on step 3, where the beaten egg is poured into the soup with no temperature or firmness cue. You didn't flag it, so I left it. An editor may want to add a 160°F (71°C) or \"until firm\" cue there.\n- **Expected warning:** `id.exists` is the one the repair brief says to leave."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:41:06Z",
+      "end": "2026-12-09T07:41:06Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 2
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:41:06Z",
+      "end": "2026-12-09T07:41:18Z",
+      "seconds": 11.5,
+      "model": "sonnet",
+      "total_cost_usd": 0.058170299999999994,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 1425,
+        "cache_creation_input_tokens": 10576,
+        "cache_read_input_tokens": 14625
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [],
+        "checked": [
+          "Finding allergens.missing: 'Fish' is now in allergens, and the broth ingredient says 'Beef or anchovy broth', so the fix is correct.",
+          "Allergens re-derived from every ingredient and substituteNote: Egg (egg), Fish (anchovy broth), Soy (guk-ganjang, mandu), Wheat (soy sauce, dumpling wrappers), Sesame (sesame oil). The list is complete. Potstickers and gyoza substitutes add no new allergen.",
+          "Changed paths match the pipeline list exactly: revision (1 to 2), allergens, safetyNotes, updatedAt. No other field differs, and all speechText and displayText are unchanged. I did not check audio ids, as instructed.",
+          "New safetyNotes line 'Anchovy broth contains fish. Check the label of store-bought broth and dumplings for allergens.' is accurate and gives the brand-dependent label warning. The two original notes are kept.",
+          "Chart not fetched: this repair changes no doneness values, so I used the known chart values (ground meat 160°F, egg dishes 160°F).",
+          "Checker re-read: ok true. The doneness.egg and id.exists warnings are not caused by this repair; id.exists is expected on a repair.",
+          "Contract fields unchanged from the original: source type original, rightsStatus pending, cookTestedAt null. Status is published, as it is in the original.",
+          "outside repair: steps[2] The egg is poured into simmering soup with no doneness cue (for example 'until the egg is opaque and set, about 30 seconds'). This is the checker's doneness.egg warning. Queue a separate repair.",
+          "outside repair: steps[1] The pork dumpling doneness cue is 'until they float', with no 160°F check and no probe location. The safety note says only 'hot all the way through'. Queue a separate repair to add 'check the center of one dumpling reads 160°F (71°C)' or to rely on the package timing."
+        ]
+      },
+      "result": " sauce, dumpling wrappers), Sesame (sesame oil). The list is complete. Potstickers and gyoza substitutes add no new allergen.\",\"Changed paths match the pipeline list exactly: revision (1 to 2), allergens, safetyNotes, updatedAt. No other field differs, and all speechText and displayText are unchanged. I did not check audio ids, as instructed.\",\"New safetyNotes line 'Anchovy broth contains fish. Check the label of store-bought broth and dumplings for allergens.' is accurate and gives the brand-dependent label warning. The two original notes are kept.\",\"Chart not fetched: this repair changes no doneness values, so I used the known chart values (ground meat 160°F, egg dishes 160°F).\",\"Checker re-read: ok true. The doneness.egg and id.exists warnings are not caused by this repair; id.exists is expected on a repair.\",\"Contract fields unchanged from the original: source type original, rightsStatus pending, cookTestedAt null. Status is published, as it is in the original.\",\"outside repair: steps[2] The egg is poured into simmering soup with no doneness cue (for example 'until the egg is opaque and set, about 30 seconds'). This is the checker's doneness.egg warning. Queue a separate repair.\",\"outside repair: steps[1] The pork dumpling doneness cue is 'until they float', with no 160°F check and no probe location. The safety note says only 'hot all the way through'. Queue a separate repair to add 'check the center of one dumpling reads 160°F (71°C)' or to rely on the package timing.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "allergens.missing allergens",
+      "problem": "'Beef or anchovy broth' implies Fish, which is not listed",
+      "fixed": true
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "allergens.missing",
+      "path": "allergens",
+      "message": "'Beef or anchovy broth' implies Fish, which is not listed"
+    }
+  ],
+  "checkSha256": "0a01f8828c818d2dfb8f3f693d778e01f9cd6b83676d1f49eebcdda25666252a",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:41:18Z",
+  "totalSeconds": 33,
+  "totalCostUsd": 0.1418,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

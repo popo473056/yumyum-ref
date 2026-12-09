@@ -1,0 +1,316 @@
+{
+  "id": "bulgogi",
+  "schemaVersion": 1,
+  "revision": 2,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Bulgogi",
+  "koreanTitle": "불고기",
+  "romanizedTitle": "Bulgogi",
+  "summary": "Thin slices of beef marinated in a sweet soy sauce and quickly pan-fried.",
+  "categories": [
+    "meat"
+  ],
+  "servings": 2,
+  "prepMinutes": 40,
+  "cookMinutes": 10,
+  "totalMinutes": 50,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "beef",
+          "name": "Thinly sliced beef",
+          "amount": {
+            "value": 10,
+            "unit": "oz",
+            "display": "10 oz (300 g)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Shaved ribeye or sirloin from any butcher or hot pot meat",
+          "koreanName": "소고기",
+          "description": "Paper-thin slices of ribeye or sirloin, sold as bulgogi cut in Korean markets."
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "amount": {
+            "value": 0.5,
+            "unit": "onion",
+            "display": "1/2 onion"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양파",
+          "description": "A common onion that turns sweet when cooked."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 2,
+            "unit": "stalks",
+            "display": "2 stalks"
+          },
+          "prep": "Cut into 2 inch (5 cm) pieces",
+          "optional": false,
+          "substituteNote": "4 regular scallions",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, mild and sweet once cooked."
+        },
+        {
+          "id": "cooking-oil",
+          "name": "Cooking oil",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any neutral oil",
+          "koreanName": "식용유",
+          "description": "A neutral oil for the pan."
+        },
+        {
+          "id": "sesame",
+          "name": "Toasted sesame seeds",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": true,
+          "substituteNote": null,
+          "koreanName": "깨",
+          "description": "Small nutty seeds sprinkled on top for flavor."
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "title": "Sauce",
+      "ingredients": [
+        {
+          "id": "soy-sauce",
+          "name": "Soy sauce",
+          "amount": {
+            "value": 3,
+            "unit": "tbsp",
+            "display": "3 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any regular soy sauce",
+          "koreanName": "간장",
+          "description": "Salty fermented soybean sauce, the base of the marinade."
+        },
+        {
+          "id": "sugar",
+          "name": "Sugar",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Brown sugar",
+          "koreanName": "설탕",
+          "description": "Plain sugar that caramelizes on the beef."
+        },
+        {
+          "id": "pear",
+          "name": "Grated Korean pear",
+          "amount": {
+            "value": 3,
+            "unit": "tbsp",
+            "display": "3 tbsp"
+          },
+          "prep": "Peel and grate",
+          "optional": false,
+          "substituteNote": "Grated apple or a ripe Bartlett pear",
+          "koreanName": "배",
+          "description": "Juicy, crisp pear that sweetens the marinade and softens the meat."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds."
+        },
+        {
+          "id": "rice-wine",
+          "name": "Rice wine",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Mirin or dry sherry",
+          "koreanName": "맛술",
+          "description": "Sweet cooking wine that removes any gamey smell from meat."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "sauce",
+      "order": 1,
+      "displayText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, and rice wine until the sugar dissolves.",
+      "speechText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, and rice wine together until the sugar dissolves.",
+      "ingredientIds": [
+        "soy-sauce",
+        "sugar",
+        "pear",
+        "garlic",
+        "sesame-oil",
+        "rice-wine"
+      ],
+      "audioId": "bulgogi-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "marinate",
+      "order": 2,
+      "displayText": "Toss in the beef and onion. Cover and rest in the fridge for 30 minutes.",
+      "speechText": "Toss in the beef and the onion. Cover, and rest in the fridge for thirty minutes.",
+      "ingredientIds": [
+        "beef",
+        "onion"
+      ],
+      "audioId": "bulgogi-step-2",
+      "durationSeconds": 1800,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "heat",
+      "order": 3,
+      "displayText": "Heat the oil in a wide pan over high heat. Spread in the beef and all of the marinade.",
+      "speechText": "Heat the oil in a wide pan over high heat. Spread in the beef and all of the marinade.",
+      "ingredientIds": [
+        "cooking-oil",
+        "beef"
+      ],
+      "audioId": "bulgogi-step-3",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "cook",
+      "order": 4,
+      "displayText": "Lower the heat to medium. Cook 4 to 5 minutes, stirring. Pile the beef up and push a food thermometer in sideways. Cook until it reads 145°F (63°C). Turn off the heat; rest 3 minutes.",
+      "speechText": "Turn the heat to medium. Cook four to five minutes, stirring. Pile the beef, push a thermometer in sideways. Cook to one hundred forty-five degrees Fahrenheit, sixty-three Celsius. Rest three minutes.",
+      "ingredientIds": [
+        "beef"
+      ],
+      "audioId": "bulgogi-r2-step-4",
+      "durationSeconds": 300,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 5,
+      "displayText": "Stir in the scallions and sprinkle with sesame seeds. Serve with rice.",
+      "speechText": "Stir in the scallions, and sprinkle with sesame seeds. Serve with rice.",
+      "ingredientIds": [
+        "scallion",
+        "sesame"
+      ],
+      "audioId": "bulgogi-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook bulgogi, Korean marinated beef. Check your ingredients first.",
+    "speechText": "Let's cook bulgogi, Korean marinated beef. Check your ingredients first.",
+    "audioId": "bulgogi-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 10 oz sliced beef, onion, scallions, oil, and sesame seeds. Sauce: soy sauce, sugar, pear, garlic, sesame oil, rice wine.",
+    "speechText": "You need ten ounces of sliced beef, onion, scallions, oil, and sesame seeds. For the sauce: soy sauce, sugar, grated pear, garlic, sesame oil, and rice wine.",
+    "audioId": "bulgogi-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Sesame",
+    "Soy",
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "Raw beef juices carry bacteria. Wash your hands, bowl, and utensils after handling the marinade.",
+    "The sugary marinade can spit in a hot pan. Keep your face back and stir with a long spoon."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/bulgogi",
+      "videoId": null,
+      "titleAtReview": "Bulgogi",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "approved",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "popo473056",
+  "cookTestedAt": null,
+  "rightsStatus": "approved",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-12-09T07:33:23Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

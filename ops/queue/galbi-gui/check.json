@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "audio.id",
+      "path": "steps[4].audioId",
+      "message": "audio id must be 'galbi-gui-step-5', got 'galbi-gui-r2-step-5'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[5].audioId",
+      "message": "audio id must be 'galbi-gui-step-6', got 'galbi-gui-r2-step-6'"
+    },
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'galbi-gui' already exists in the seed bundle"
+    }
+  ]
+}

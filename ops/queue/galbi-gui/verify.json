@@ -1,0 +1,26 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "steps[5].displayText",
+      "problem": "\"Check that the thickest piece reaches 145°F (63°C)\" doesn't say where to probe. Flanken ribs are about 1/2 inch thick and have bone.",
+      "fix": "Optional wording: \"Insert the thermometer sideways into the thickest piece, away from the bone, and check that it reaches 145°F (63°C), then rest 3 minutes.\" Update speechText to match.",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Chart: foodsafety.gov and the FSIS URL returned 403. cdc.gov/food-safety/prevention/index.html worked: whole beef cuts need 145°F plus a 3 minute rest, and color is not reliable.",
+    "Finding steps[4]: the sear step only browns the meat and now says \"They are not done yet.\" It carries no temperature, so nothing is implied as safe. Fixed.",
+    "Finding steps[5]: the finishing step now gives 145°F (63°C) on a food thermometer and a 3 minute rest. This is correct for whole-cut beef and for the thin ribeye or boneless short rib substitute. The old \"no pink remains\" cue and the 2 minute rest are gone. Fixed.",
+    "The 3 minute rest in steps[5] has no timer. Fine, because durationSeconds 180 covers the cooking.",
+    "Scope of changes: I couldn't run the diff script, so I compared steps[4] and steps[5] in original.json and candidate.json by hand. The pipeline's changed-paths list covers only revision, updatedAt, and displayText, speechText and audioId of steps 5 and 6. speechText matches displayText with 145°F written in words.",
+    "Allergens Soy, Wheat and Sesame match the ingredients: soy sauce gives soy and wheat, and sesame oil and seeds give sesame. The mirin and sherry substitutes add none. The beef and pear substitutes add none.",
+    "Safety notes already cover hot or smoking pan and raw beef cross-contamination.",
+    "Romanization of 갈비구이 gives galbi-gui under Revised Romanization. Correct.",
+    "Timing: prep 280 + cook 12 = 292 total. Correct.",
+    "Checker re-run not possible (Bash denied); check.json shows ok true. Its only warnings are the expected audio.id and id.exists warnings.",
+    "Profile file ops/profiles/default.json was not opened. The profile check rests on ingredient review: no forbidden or hidden ingredients stood out, but I did not compare against the profile's list.",
+    "outside repair: ingredientGroups[0].ingredients[2].koreanName \"깨\" is colloquial. 참깨 or 통깨 is the standard ingredient name.",
+    "outside repair: status is \"published\" and audioReviewedAt is null. This is an existing recipe, so the new-draft contract does not apply."
+  ]
+}

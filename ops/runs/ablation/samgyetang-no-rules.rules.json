@@ -1,0 +1,20 @@
+{
+ "errors": [
+  {
+   "rule": "safety.wash-raw-meat",
+   "path": "steps[1]",
+   "message": "do not wash raw poultry or meat before cooking; it spreads bacteria (USDA FSIS)"
+  },
+  {
+   "rule": "profile.category",
+   "path": "categories[0]",
+   "message": "category 'soup' does not exist in the seed bundle, use one of ['meat', 'rice', 'side', 'snack', 'stew']"
+  },
+  {
+   "rule": "profile.category",
+   "path": "categories[1]",
+   "message": "category 'poultry' does not exist in the seed bundle, use one of ['meat', 'rice', 'side', 'snack', 'stew']"
+  }
+ ],
+ "warnings": []
+}

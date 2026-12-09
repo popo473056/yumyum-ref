@@ -1,0 +1,310 @@
+{
+  "id": "tteokguk",
+  "schemaVersion": 1,
+  "revision": 2,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Tteokguk (Rice Cake Soup)",
+  "koreanTitle": "떡국",
+  "romanizedTitle": "Tteokguk",
+  "summary": "A clear beef soup with chewy rice cake slices, eaten for the Korean New Year.",
+  "categories": [
+    "stew"
+  ],
+  "servings": 2,
+  "prepMinutes": 35,
+  "cookMinutes": 30,
+  "totalMinutes": 65,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "rice-cake",
+          "name": "Sliced rice cake (tteok)",
+          "amount": {
+            "value": 2,
+            "unit": "cups",
+            "display": "2 cups (about 10 oz or 300 g)"
+          },
+          "prep": "Soak in cold water for 30 minutes, then drain",
+          "optional": false,
+          "substituteNote": "Frozen sliced rice cakes, soaked for 1 hour",
+          "koreanName": "떡국떡",
+          "description": "Oval slices of chewy rice cake made for soup, mild and slightly sticky."
+        },
+        {
+          "id": "beef",
+          "name": "Beef brisket or sirloin",
+          "amount": {
+            "value": 4,
+            "unit": "oz",
+            "display": "4 oz (115 g)"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": "Ground beef",
+          "koreanName": "소고기",
+          "description": "Thin slices of beef that flavor the broth."
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 5,
+            "unit": "cups",
+            "display": "5 cups (1.2 L)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Store-bought beef broth for a deeper flavor",
+          "koreanName": "물",
+          "description": "Plain water, the base of the broth."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil made from toasted sesame seeds."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "soup-soy",
+          "name": "Guk-ganjang (soup soy sauce)",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Regular soy sauce, though the broth turns darker",
+          "koreanName": "국간장",
+          "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+        },
+        {
+          "id": "egg",
+          "name": "Egg",
+          "amount": {
+            "value": 1,
+            "unit": "large",
+            "display": "1 large"
+          },
+          "prep": "Beat well",
+          "optional": false,
+          "substituteNote": "Skip the egg",
+          "koreanName": "달걀",
+          "description": "A beaten egg that forms soft ribbons in hot soup."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 1,
+            "unit": "stalk",
+            "display": "1 stalk"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": "Regular scallions",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, sweet once cooked."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {
+            "value": null,
+            "unit": null,
+            "display": "To taste"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt for seasoning."
+        },
+        {
+          "id": "gim",
+          "name": "Roasted seaweed (gim)",
+          "amount": {
+            "value": 1,
+            "unit": "sheet",
+            "display": "1 sheet"
+          },
+          "prep": "Crumble or cut into thin strips",
+          "optional": true,
+          "substituteNote": "Skip it",
+          "koreanName": "김",
+          "description": "Thin, crisp sheets of roasted seaweed with a salty, toasty taste."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "soak",
+      "order": 1,
+      "displayText": "Soak the rice cakes in cold water for 30 minutes, then drain.",
+      "speechText": "Soak the rice cakes in cold water for thirty minutes, then drain.",
+      "ingredientIds": [
+        "rice-cake"
+      ],
+      "audioId": "tteokguk-step-1",
+      "durationSeconds": 1800,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "beef",
+      "order": 2,
+      "displayText": "Stir-fry the beef with the sesame oil and garlic for 3 minutes, until no pink remains.",
+      "speechText": "Stir-fry the beef with the sesame oil and garlic for three minutes, until no pink remains.",
+      "ingredientIds": [
+        "beef",
+        "sesame-oil",
+        "garlic"
+      ],
+      "audioId": "tteokguk-step-2",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "broth",
+      "order": 3,
+      "displayText": "Add 5 cups water and simmer for 15 minutes. Skim off the foam.",
+      "speechText": "Add five cups of water and simmer for fifteen minutes. Skim off the foam.",
+      "ingredientIds": [
+        "water"
+      ],
+      "audioId": "tteokguk-step-3",
+      "durationSeconds": 900,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "cake",
+      "order": 4,
+      "displayText": "Add the rice cakes and guk-ganjang. Cook about 5 minutes, until the cakes float and feel soft.",
+      "speechText": "Add the rice cakes and guk-ganjang. Cook about five minutes, until the cakes float and feel soft.",
+      "ingredientIds": [
+        "rice-cake",
+        "soup-soy"
+      ],
+      "audioId": "tteokguk-step-4",
+      "durationSeconds": 300,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "egg",
+      "order": 5,
+      "displayText": "Pour the egg in a thin stream and stir once. Add the scallion and salt to taste.",
+      "speechText": "Pour the egg in a thin stream and stir once. Add the scallion and salt to taste.",
+      "ingredientIds": [
+        "egg",
+        "scallion",
+        "salt"
+      ],
+      "audioId": "tteokguk-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 6,
+      "displayText": "Serve topped with crumbled seaweed.",
+      "speechText": "Serve topped with crumbled seaweed.",
+      "ingredientIds": [
+        "gim"
+      ],
+      "audioId": "tteokguk-step-6",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook tteokguk, a Korean rice cake soup. Check your ingredients first.",
+    "speechText": "Let's cook tteokguk, a Korean rice cake soup. Check your ingredients first.",
+    "audioId": "tteokguk-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 2 cups sliced rice cake, 4 oz beef, 5 cups water, 1 tsp sesame oil, 1 tsp garlic, 1 tbsp guk-ganjang, 1 egg, 1 scallion, salt, and optional seaweed.",
+    "speechText": "You need two cups of rice cake, four ounces of beef, five cups of water, sesame oil, garlic, one tablespoon of guk-ganjang, which is soup soy sauce, an egg, a scallion, salt, and optional seaweed.",
+    "audioId": "tteokguk-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Egg",
+    "Soy",
+    "Wheat",
+    "Sesame"
+  ],
+  "safetyNotes": [
+    "Rice cakes are sticky and stay very hot inside. Cut them and let them cool before eating.",
+    "Use a food thermometer. Beef slices should reach 145°F (63°C) and rest 3 minutes. If you use ground beef instead, cook it to 160°F (71°C).",
+    "Slices are thin, so pile several in the pot and probe the thickest pile, or pull out a thick piece. With the egg stirred in, the soup should read 160°F (71°C) at the thickest egg ribbons.",
+    "Wash your hands, board and knife after touching raw beef and egg."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/tteokguk",
+      "videoId": null,
+      "titleAtReview": "Tteokguk (Rice Cake Soup)",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "approved",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "popo473056",
+  "cookTestedAt": null,
+  "rightsStatus": "approved",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-12-09T07:44:37Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

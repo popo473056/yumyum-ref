@@ -1,0 +1,198 @@
+{
+  "id": "gochujang-jjigae",
+  "mode": "fix",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:45:39Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:45:39Z",
+      "end": "2026-12-09T07:46:09Z",
+      "seconds": 30.3,
+      "model": "sonnet",
+      "total_cost_usd": 0.1064775,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 5192,
+        "cache_creation_input_tokens": 12488,
+        "cache_read_input_tokens": 44408
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd /Users/dev/work/yori/ops/queue/gochujang-jjigae && sed -e 's/\\\"revision\\\": 1,/\\\"revision\\\": 2,/' -e 's/\\\"updatedAt\\\": \\\"2026-11-02T00:00:00Z\\\"/\\"
+      ],
+      "result": "The last check returned ok true with no errors. Its only warning was the expected `id.exists` one for a repair.\n\n- **Fix:** I replaced the \"no pink remains\" line in `safetyNotes[1]` with a temperature. It now says the pork should reach 145°F (63°C) on a food thermometer in the thickest piece. It also keeps the hand-washing reminder.\n- **Other fields:** I set `revision` to 2 and `updatedAt` to 2026-12-09T07:45:39Z. Nothing else changed.\n- **For the editor:** No step states the 145°F (63°C) temperature or the 3-minute rest. The checker didn't flag this. Step 1 still says the pork is done when it \"turns white\", and the temperature belongs on the simmer step. Adding it there would change that step's `speechText` and give it a new audio id."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:46:09Z",
+      "end": "2026-12-09T07:46:10Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 1
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:46:10Z",
+      "end": "2026-12-09T07:46:38Z",
+      "seconds": 28.2,
+      "model": "sonnet",
+      "total_cost_usd": 0.08531889999999999,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 3506,
+        "cache_creation_input_tokens": 10740,
+        "cache_read_input_tokens": 58479
+      },
+      "num_turns": 10,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd /Users/dev/work/yori/ops/queue/gochujang-jjigae && diff <(python3.13 -m json.tool original.json) <(python3.13 -m json.tool candidate.json)\"}"
+      ],
+      "output": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "path": "safetyNotes[1]",
+            "problem": "\"Check that the pork reaches 145°F (63°C) on a food thermometer in the thickest piece, and wash your hands after handling raw pork.\" The temperature is right, but it leaves out the 3 minute rest the chart requires for pork cuts and slices. It also doesn't say when to measure. The pieces are bite-size and the pork is only browned in step 1, so a reading then means nothing.",
+            "fix": "Replace with: \"After the stew has simmered, take the pot off the heat and check that the largest piece of pork reaches 145°F (63°C) on a food thermometer. Leave the probe in the center of the piece, then let it rest for 3 minutes before eating. Wash your hands, the cutting board and the knife with hot soapy water after handling raw pork.\" Keep it in safetyNotes[1] and change nothing else, apart from revision and updatedAt.",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          }
+        ],
+        "checked": [
+          "Chart: the USDA FSIS and foodsafety.gov URLs returned 403. The CDC URL (https://www.cdc.gov/food-safety/prevention/index.html) worked: whole pork 145°F plus a 3 minute rest, ground pork 160°F.",
+          "Finding doneness.visual-note: the color cue \"no pink remains\" is gone, replaced by a temperature of 145°F (63°C). 145°F is correct for pork pieces. The rest time is missing and the timing of the check is vague (see issue).",
+          "Changed paths: I diffed by reading the original and the candidate, since the shell diff was denied. Only revision, safetyNotes[1] and updatedAt differ in the lines I compared. Original status, ingredients, steps and speech are unchanged in the lines I read. No speechText changed.",
+          "check.json shows ok true, with only the expected id.exists warning. I did not re-run the checker.",
+          "Candidate safetyNotes[1] includes a \"wash your hands\" line. The splatter note at safetyNotes[0] is unchanged.",
+          "outside repair: steps[0].displayText says to cook the pork \"until it turns white\", a color cue, and the step's temperature says \"Medium heat\" while the text says medium-high",
+          "outside repair: ingredientGroups[0].ingredients[8].substituteNote \"Unsalted anchovy broth\" adds Fish, but allergens lists only Soy and Wheat",
+          "outside repair: ingredientGroups[0].ingredients[0].substituteNote offers bacon or ham. Cured pork has different doneness and sodium, and ham is already cooked.",
+          "outside repair: the stew never gets a step where the temperature is checked. Step 5 has no safetyNote and the check sits only in the general safetyNotes.",
+          "Romanization: 고추장찌개 gives Gochujang-jjigae under Revised Romanization, which is acceptable.",
+          "Allergens: gochujang gives Soy and Wheat, tofu gives Soy. The list is correct for the listed ingredients."
+        ]
+      },
+      "result": "ne, replaced by a temperature of 145°F (63°C). 145°F is correct for pork pieces. The rest time is missing and the timing of the check is vague (see issue).\",\"Changed paths: I diffed by reading the original and the candidate, since the shell diff was denied. Only revision, safetyNotes[1] and updatedAt differ in the lines I compared. Original status, ingredients, steps and speech are unchanged in the lines I read. No speechText changed.\",\"check.json shows ok true, with only the expected id.exists warning. I did not re-run the checker.\",\"Candidate safetyNotes[1] includes a \\\"wash your hands\\\" line. The splatter note at safetyNotes[0] is unchanged.\",\"outside repair: steps[0].displayText says to cook the pork \\\"until it turns white\\\", a color cue, and the step's temperature says \\\"Medium heat\\\" while the text says medium-high\",\"outside repair: ingredientGroups[0].ingredients[8].substituteNote \\\"Unsalted anchovy broth\\\" adds Fish, but allergens lists only Soy and Wheat\",\"outside repair: ingredientGroups[0].ingredients[0].substituteNote offers bacon or ham. Cured pork has different doneness and sodium, and ham is already cooked.\",\"outside repair: the stew never gets a step where the temperature is checked. Step 5 has no safetyNote and the check sits only in the general safetyNotes.\",\"Romanization: 고추장찌개 gives Gochujang-jjigae under Revised Romanization, which is acceptable.\",\"Allergens: gochujang gives Soy and Wheat, tofu gives Soy. The list is correct for the listed ingredients.\"]}"
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "start": "2026-12-09T07:46:38Z",
+      "end": "2026-12-09T07:47:25Z",
+      "seconds": 47.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.1682351,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 9396,
+        "cache_creation_input_tokens": 16848,
+        "cache_read_input_tokens": 66847
+      },
+      "num_turns": 7,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd ops/queue/gochujang-jjigae && python3.13 -I - <<'E'\\nimport json\\np='candidate.json'\\nd=json.load(open(p,encoding='utf-8'))\\ns=\\\"After simmering"
+      ],
+      "result": "The last check came back `ok: true`. Its only warning was the expected `id.exists` one for a repair of a published recipe.\n\n- **What changed:** `safetyNotes[1]` now covers the measuring point and the rest time. It says to take the pot off the heat after simmering, check the largest pork piece at 145°F (63°C), then rest 3 minutes. It also covers washing hands, board and knife. I also set `revision` to 2 and `updatedAt` to 2026-12-09T07:46:38Z.\n- **Wording:** your suggested replacement ran over the 200-character limit, so I shortened it. The note now says \"Check the largest pork piece reaches 145°F (63°C) on a food thermometer\" and drops \"leave the probe in the center\".\n- **For the editor:** the original `safetyNotes[1]` read \"Cook the pork until no pink remains…\", not the text quoted in the finding, so check it against the intended copy. Step 4 doesn't prompt the temperature check, so decide whether the simmer step should cue it."
+    },
+    {
+      "stage": "check",
+      "round": 2,
+      "start": "2026-12-09T07:47:25Z",
+      "end": "2026-12-09T07:47:25Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 1
+    },
+    {
+      "stage": "verify",
+      "round": 2,
+      "start": "2026-12-09T07:47:25Z",
+      "end": "2026-12-09T07:47:44Z",
+      "seconds": 19.0,
+      "model": "sonnet",
+      "total_cost_usd": 0.07833609999999999,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1977,
+        "cache_creation_input_tokens": 13029,
+        "cache_read_input_tokens": 52177
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "path": "safetyNotes[1]",
+            "problem": "\"Check the largest pork piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes.\" This is correct and fixes the finding. It doesn't say where to probe, which my earlier fix asked for (center of the piece). It also doesn't say to rest before eating. These are minor wording gaps.",
+            "fix": "Optional: \"...Check that the center of the largest pork piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes before eating.\"",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          }
+        ],
+        "checked": [
+          "Chart: the FSIS and foodsafety.gov URLs returned 403. https://www.cdc.gov/food-safety/prevention/index.html worked: whole pork cuts 145°F with a 3 minute rest, ground pork 160°F.",
+          "Previous issue: safetyNotes[1] now states the 145°F (63°C) target, says to measure after the stew has simmered with the pot off the heat, and gives the 3 minute rest. It also covers washing hands, the board and the knife. The color/juices cue is gone. Fixed.",
+          "Changed paths match the pipeline list exactly: revision (1 to 2), safetyNotes[1], updatedAt. Every other field is identical to the original.",
+          "Re-ran the checker output: ok true, only the expected id.exists warning.",
+          "The 145°F reading is taken after more than 18 minutes of simmering, so it is true when the cook reads it. Bite-size pieces are practical to probe if the cook picks the largest one.",
+          "Allergens Soy and Wheat are correct for gochujang and tofu (the repair did not touch them).",
+          "outside repair: steps[0].displayText says \"until it turns white\". This is a color cue, but it is only a browning step, not the finish, and the thermometer note covers doneness. Queue a separate wording repair if wanted.",
+          "outside repair: ingredientGroups[0].ingredients[8].substituteNote \"Unsalted anchovy broth\" adds Fish, and fish is not in allergens.",
+          "outside repair: ingredientGroups[0].ingredients[0].substituteNote lists \"Bacon, ham\". These are cured pork and the recipe doesn't explain the doneness or salt difference.",
+          "outside repair: steps[0].temperature says \"Medium heat\" while the displayText says medium-high.",
+          "outside repair: ingredientSpeech.speechText omits the amounts for gochugaru, garlic and scallion, and the displayText has them.",
+          "outside repair: the source url is a yumyum.example URL, and the sources review note says the recipe is not cook-tested."
+        ]
+      },
+      "result": "ives the 3 minute rest. It also covers washing hands, the board and the knife. The color/juices cue is gone. Fixed.\",\"Changed paths match the pipeline list exactly: revision (1 to 2), safetyNotes[1], updatedAt. Every other field is identical to the original.\",\"Re-ran the checker output: ok true, only the expected id.exists warning.\",\"The 145°F reading is taken after more than 18 minutes of simmering, so it is true when the cook reads it. Bite-size pieces are practical to probe if the cook picks the largest one.\",\"Allergens Soy and Wheat are correct for gochujang and tofu (the repair did not touch them).\",\"outside repair: steps[0].displayText says \\\"until it turns white\\\". This is a color cue, but it is only a browning step, not the finish, and the thermometer note covers doneness. Queue a separate wording repair if wanted.\",\"outside repair: ingredientGroups[0].ingredients[8].substituteNote \\\"Unsalted anchovy broth\\\" adds Fish, and fish is not in allergens.\",\"outside repair: ingredientGroups[0].ingredients[0].substituteNote lists \\\"Bacon, ham\\\". These are cured pork and the recipe doesn't explain the doneness or salt difference.\",\"outside repair: steps[0].temperature says \\\"Medium heat\\\" while the displayText says medium-high.\",\"outside repair: ingredientSpeech.speechText omits the amounts for gochugaru, garlic and scallion, and the displayText has them.\",\"outside repair: the source url is a yumyum.example URL, and the sources review note says the recipe is not cook-tested.\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "audit",
+      "round": 0,
+      "key": "doneness.visual-note safetyNotes[1]",
+      "problem": "safetyNotes give a color or juices cue instead of a temperature",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "safetyNotes[1]",
+      "problem": "\"Check that the pork reaches 145°F (63°C) on a food thermometer in the thickest piece, and wash your hands after handling raw pork.\" The temperature is right, but it leaves out the 3 minute rest the chart requires for pork cuts and slices. It also doesn't say when to measure. The pieces are bite-size and the pork is only browned in step 1, so a reading then means nothing.",
+      "fixed": false
+    }
+  ],
+  "baseRevision": 1,
+  "revision": 2,
+  "findings": [
+    {
+      "rule": "doneness.visual-note",
+      "path": "safetyNotes[1]",
+      "message": "safetyNotes give a color or juices cue instead of a temperature"
+    }
+  ],
+  "checkSha256": "efcae42d00125548dc58412f7b682c3164a59c2f7bcc5876a8c8f92d4e29e5c6",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:47:44Z",
+  "totalSeconds": 126,
+  "totalCostUsd": 0.4384,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

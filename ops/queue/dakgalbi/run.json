@@ -1,0 +1,213 @@
+{
+  "id": "dakgalbi",
+  "mode": "add",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "approved",
+  "startedAt": "2026-12-09T07:29:45Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:29:45Z",
+      "end": "2026-12-09T07:30:34Z",
+      "seconds": 48.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.1631643,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 8127,
+        "cache_creation_input_tokens": 19582,
+        "cache_read_input_tokens": 34096
+      },
+      "num_turns": 5,
+      "is_error": false,
+      "permission_denials": [],
+      "result": "The check passed on the first run (`ok` true, no errors, no warnings). The draft is at `ops/queue/dakgalbi/candidate.json`.\n- **Quantities:** The 1 lb chicken, 2 tbsp each of gochujang and gochugaru, and the 30-minute marinade are my estimates. Nobody has cook-tested them.\n- **Optional ingredients:** Cylinder rice cakes and perilla leaves are marked optional, with substitute notes. Please check that both notes are honest about the change in taste and texture.\n- **Allergens:** I listed Soy, Wheat and Sesame. A safety note tells the cook to check the gochujang and soy sauce labels for wheat and other allergens.\n- **Doneness:** The 165°F (74°C) chicken temperature is on step 6, the step that finishes the cooking. The step that adds the chicken carries no temperature."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:30:34Z",
+      "end": "2026-12-09T07:30:34Z",
+      "seconds": 0.1,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:30:34Z",
+      "end": "2026-12-09T07:31:07Z",
+      "seconds": 32.8,
+      "model": "sonnet",
+      "total_cost_usd": 0.083654,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3672,
+        "cache_creation_input_tokens": 10271,
+        "cache_read_input_tokens": 46538
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "path": "steps[5].displayText",
+            "problem": "\"Cover and cook 10 minutes ... until the thickest chicken piece reaches 165°F\" gives no probe location and no action if it is not there yet. The chicken is in 1 inch (2.5 cm) pieces mixed with vegetables and sauce, so the cook doesn't know how to take a reading. It also asks for a fixed 10 minutes and a temperature endpoint together.",
+            "fix": "Replace with: \"Add the cabbage and onion. Cover and cook 8 minutes, stirring now and then. Uncover and push the vegetables aside. Insert a food thermometer sideways into the center of the thickest chicken piece. Check 2 or 3 pieces. Keep cooking and stirring until every piece reads at least 165°F (74°C).\" Update speechText to match, with numbers in words and no symbols. Set durationSeconds to 480 and keep the timer only for the covered wait.",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          },
+          {
+            "path": "steps[0].displayText",
+            "problem": "The chicken is listed as \"Cut into bite-size pieces about 1 inch wide\", but no step cuts it before step 1 says \"Add the chicken and coat well\". Step 3 then says to use a separate board from the chicken, after the chicken has already been handled.",
+            "fix": "Start step 1 with \"Cut the chicken into 1 inch (2.5 cm) pieces and put it in a large bowl. Wash your hands, board and knife.\" Then mix in the sauce ingredients and coat the chicken. Add \"Peel and grate the ginger.\" Update speechText to match and add the ginger prep to step 1. Change step 3 to \"Use a clean board, not the one from the chicken.\"",
+            "source": "domain knowledge"
+          },
+          {
+            "path": "steps[4].displayText",
+            "problem": "Raw chicken goes into the pan here and the step says nothing about it being unfinished. The doneness check sits only in step 6, and the safetyNote fields are null.",
+            "fix": "Add a safetyNote to step 6, for example \"Chicken must reach 165°F (74°C). Do not judge by color or juices.\" Optionally add \"The chicken is still raw\" to step 5.",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          },
+          {
+            "path": "ingredientGroups[0].ingredients[6].koreanName",
+            "problem": "대파 means the large Korean leek-like green onion. The ingredient is a US scallion, which is 쪽파, though 대파 is also used in practice.",
+            "fix": "Set koreanName to \"대파\" only if the ingredient name is changed to \"Korean large green onion or leek\". Otherwise use \"쪽파\". Using 대파 for scallions is acceptable if an editor prefers it.",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Doneness chart: the FSIS and foodsafety.gov URLs returned 403. The CDC URL worked and confirmed 165°F for poultry, with a thermometer needed and color not reliable.",
+          "Allergens Soy, Wheat, Sesame are complete: soy sauce, gochujang and sesame oil. Chicken breast, perilla and rice cakes add none. The label warning is present.",
+          "Romanization: 닭갈비 gives Dakgalbi under RR, which follows pronunciation. The other Korean ingredient names are correct apart from the 대파 note.",
+          "Metric conversions are correct. Total time 50+20=70. Cook step durations are plausible.",
+          "Quantities are plausible for 2 servings. Substitutes are honest: gochujang is not swapped for gochugaru, and jin-ganjang is not swapped for guk-ganjang.",
+          "Profile has no forbidden ingredients. Contract fields are correct: audio ids, draft, pending, original, cookTestedAt null.",
+          "Cross-contamination and hot-oil warnings are present. No rest is needed for bite-size poultry."
+        ]
+      },
+      "result": " Optionally add \\\"The chicken is still raw\\\" to step 5.\",\"source\":\"https://www.cdc.gov/food-safety/prevention/index.html\"},{\"path\":\"ingredientGroups[0].ingredients[6].koreanName\",\"problem\":\"대파 means the large Korean leek-like green onion. The ingredient is a US scallion, which is 쪽파, though 대파 is also used in practice.\",\"fix\":\"Set koreanName to \\\"대파\\\" only if the ingredient name is changed to \\\"Korean large green onion or leek\\\". Otherwise use \\\"쪽파\\\". Using 대파 for scallions is acceptable if an editor prefers it.\",\"source\":\"domain knowledge\"}],\"checked\":[\"Doneness chart: the FSIS and foodsafety.gov URLs returned 403. The CDC URL worked and confirmed 165°F for poultry, with a thermometer needed and color not reliable.\",\"Allergens Soy, Wheat, Sesame are complete: soy sauce, gochujang and sesame oil. Chicken breast, perilla and rice cakes add none. The label warning is present.\",\"Romanization: 닭갈비 gives Dakgalbi under RR, which follows pronunciation. The other Korean ingredient names are correct apart from the 대파 note.\",\"Metric conversions are correct. Total time 50+20=70. Cook step durations are plausible.\",\"Quantities are plausible for 2 servings. Substitutes are honest: gochujang is not swapped for gochugaru, and jin-ganjang is not swapped for guk-ganjang.\",\"Profile has no forbidden ingredients. Contract fields are correct: audio ids, draft, pending, original, cookTestedAt null.\",\"Cross-contamination and hot-oil warnings are present. No rest is needed for bite-size poultry.\"]}"
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "start": "2026-12-09T07:31:07Z",
+      "end": "2026-12-09T07:32:04Z",
+      "seconds": 57.4,
+      "model": "sonnet",
+      "total_cost_usd": 0.20019389999999998,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 10910,
+        "cache_creation_input_tokens": 21330,
+        "cache_read_input_tokens": 55113
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 -I - <<'EOF'\\nimport json\\np='ops/queue/dakgalbi/candidate.json'\\nd=json.load(open(p))\\nd['ingredientGroups'][0]['ingredients'][6]['kore"
+      ],
+      "result": "I fixed all four items in `ops/queue/dakgalbi/candidate.json`. The last check returned `ok: true` with no errors or warnings.\n- **Steps:** The fixes needed more room than the 200-character limit allows, so the recipe now has 9 steps instead of 7. Step 1 cuts the chicken, washes hands, board and knife, and grates the ginger. Step 2 mixes the sauce. Step 7 is the covered 8-minute cook (480 s timer), and step 8 is the thermometer check. Step 4 now says to use a clean board.\n- **Doneness:** The probe instructions and 165°F (74°C) sit only on step 8, with no timer. Step 6 says the chicken is still raw. Safety notes are on steps 1, 5, 6, 7 and 8.\n- **Scallion:** `koreanName` is now 쪽파.\n- **For the editor:** Please check the 8-minute covered time with the thermometer step, the 20-minute cook time with the extra check, and the optional rice cakes and perilla substitutes."
+    },
+    {
+      "stage": "check",
+      "round": 2,
+      "start": "2026-12-09T07:32:04Z",
+      "end": "2026-12-09T07:32:04Z",
+      "seconds": 0.0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "verify",
+      "round": 2,
+      "start": "2026-12-09T07:32:04Z",
+      "end": "2026-12-09T07:32:27Z",
+      "seconds": 22.8,
+      "model": "sonnet",
+      "total_cost_usd": 0.0794041,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2550,
+        "cache_creation_input_tokens": 11888,
+        "cache_read_input_tokens": 50788
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "path": "steps[7].speechText",
+            "problem": "\"Cook until each reads one hundred sixty-five degrees Fahrenheit\" drops \"at least\" and \"Keep cooking\" from displayText, so the spoken version is slightly different from the written one.",
+            "fix": "Set speechText to \"Uncover and push the vegetables aside. Put a food thermometer sideways into the center of the thickest chicken piece. Check two or three pieces. Keep cooking until each reads at least one hundred sixty-five degrees Fahrenheit.\"",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Chart: fsis.usda.gov and foodsafety.gov returned HTTP 403; cdc.gov/food-safety/prevention/index.html worked and confirms poultry 165°F with a thermometer, not color",
+          "Previous issue 1 (probe location, timer): fixed. Step 7 covers 8 minutes with a timer. Step 8 says where to probe, how many pieces to check, and to keep cooking until 165°F.",
+          "Previous issue 2 (cutting and board hygiene): fixed. Step 1 cuts the chicken, washes hands, board and knife, and grates the ginger. Step 4 says to use a clean board.",
+          "Previous issue 3 (raw-chicken warning): fixed. Step 6 says the chicken is still raw, step 7 says it is not safe yet, and step 8 has the 165°F safetyNote.",
+          "Previous issue 4 (scallion koreanName): fixed. Scallion koreanName is 쪽파.",
+          "Allergens Soy, Wheat, Sesame match the ingredients (gochujang, soy sauce, sesame oil). The label warning is present in safetyNotes. The chicken breast substitute uses the same 165°F.",
+          "Names: 닭갈비 romanizes to Dakgalbi under Revised Romanization. Ingredient Korean names are correct.",
+          "Plausibility: quantities fit 2 servings. Metric conversions are present. prep 50 + cook 20 = total 70. Step timers are 30 minutes, 5 minutes and 8 minutes, and they sit only on waiting steps.",
+          "Substitutes: gochujang and gochugaru warnings are correct, and jin-ganjang is used correctly. The perilla and rice cake substitutes are honest.",
+          "Profile: no forbidden ingredients. Contract fields are correct: draft status, pending rights, original source, cookTestedAt null, and audio ids follow the new-recipe pattern.",
+          "Checker re-read: ok true, no errors or warnings"
+        ]
+      },
+      "result": ".html worked and confirms poultry 165°F with a thermometer, not color\",\"Previous issue 1 (probe location, timer): fixed. Step 7 covers 8 minutes with a timer. Step 8 says where to probe, how many pieces to check, and to keep cooking until 165°F.\",\"Previous issue 2 (cutting and board hygiene): fixed. Step 1 cuts the chicken, washes hands, board and knife, and grates the ginger. Step 4 says to use a clean board.\",\"Previous issue 3 (raw-chicken warning): fixed. Step 6 says the chicken is still raw, step 7 says it is not safe yet, and step 8 has the 165°F safetyNote.\",\"Previous issue 4 (scallion koreanName): fixed. Scallion koreanName is 쪽파.\",\"Allergens Soy, Wheat, Sesame match the ingredients (gochujang, soy sauce, sesame oil). The label warning is present in safetyNotes. The chicken breast substitute uses the same 165°F.\",\"Names: 닭갈비 romanizes to Dakgalbi under Revised Romanization. Ingredient Korean names are correct.\",\"Plausibility: quantities fit 2 servings. Metric conversions are present. prep 50 + cook 20 = total 70. Step timers are 30 minutes, 5 minutes and 8 minutes, and they sit only on waiting steps.\",\"Substitutes: gochujang and gochugaru warnings are correct, and jin-ganjang is used correctly. The perilla and rice cake substitutes are honest.\",\"Profile: no forbidden ingredients. Contract fields are correct: draft status, pending rights, original source, cookTestedAt null, and audio ids follow the new-recipe pattern.\",\"Checker re-read: ok true, no errors or warnings\"]}"
+    }
+  ],
+  "catches": [
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[5].displayText",
+      "problem": "\"Cover and cook 10 minutes ... until the thickest chicken piece reaches 165°F\" gives no probe location and no action if it is not there yet. The chicken is in 1 inch (2.5 cm) pieces mixed with vegetables and sauce, so the cook doesn't know how to take a reading. It also asks for a fixed 10 minutes and a temperature endpoint together.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[0].displayText",
+      "problem": "The chicken is listed as \"Cut into bite-size pieces about 1 inch wide\", but no step cuts it before step 1 says \"Add the chicken and coat well\". Step 3 then says to use a separate board from the chicken, after the chicken has already been handled.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[4].displayText",
+      "problem": "Raw chicken goes into the pan here and the step says nothing about it being unfinished. The doneness check sits only in step 6, and the safetyNote fields are null.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "ingredientGroups[0].ingredients[6].koreanName",
+      "problem": "대파 means the large Korean leek-like green onion. The ingredient is a US scallion, which is 쪽파, though 대파 is also used in practice.",
+      "fixed": true
+    }
+  ],
+  "dish": "Dakgalbi",
+  "checkSha256": "a447718bd143b1abc3892fdb9b8e155487c409101bac29e5093dd2dc9e92b2df",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:32:27Z",
+  "totalSeconds": 162,
+  "totalCostUsd": 0.5264,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T08:14:34Z",
+    "reviewSeconds": 0.0,
+    "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+  }
+}

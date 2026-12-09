@@ -1,0 +1,324 @@
+{
+  "id": "samgyeopsal-gui",
+  "schemaVersion": 1,
+  "revision": 2,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Samgyeopsal-gui (Grilled Pork Belly)",
+  "koreanTitle": "삼겹살구이",
+  "romanizedTitle": "Samgyeopsal-gui",
+  "summary": "Thick pork belly slices pan-grilled until crisp, eaten in lettuce wraps with ssamjang.",
+  "categories": [
+    "meat"
+  ],
+  "servings": 2,
+  "prepMinutes": 15,
+  "cookMinutes": 12,
+  "totalMinutes": 27,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "pork",
+          "name": "Pork belly slices",
+          "amount": {
+            "value": 1,
+            "unit": "lb",
+            "display": "1 lb (450 g)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Thick-cut bacon, unsmoked if you can find it",
+          "koreanName": "삼겹살",
+          "description": "Fatty, unseasoned pork belly sliced about 1/4 inch (6 mm) thick, sold fresh or frozen at Asian grocers."
+        },
+        {
+          "id": "lettuce",
+          "name": "Lettuce leaves",
+          "amount": {
+            "value": 10,
+            "unit": "leaves",
+            "display": "10 leaves"
+          },
+          "prep": "Wash and pat dry",
+          "optional": false,
+          "substituteNote": "Perilla leaves, or romaine hearts",
+          "koreanName": "상추",
+          "description": "Soft red leaf or butterhead lettuce used as wraps."
+        },
+        {
+          "id": "garlic",
+          "name": "Garlic cloves",
+          "amount": {
+            "value": 5,
+            "unit": "cloves",
+            "display": "5 cloves"
+          },
+          "prep": "Slice 4 cloves thin, mince 1 clove",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "마늘",
+          "description": "Fresh garlic that grills sweet and soft."
+        },
+        {
+          "id": "kimchi",
+          "name": "Kimchi",
+          "amount": {
+            "value": 1,
+            "unit": "cup",
+            "display": "1 cup (150 g)"
+          },
+          "prep": "Cut into bite-size pieces",
+          "optional": true,
+          "substituteNote": null,
+          "koreanName": "김치",
+          "description": "Spicy, tangy fermented cabbage that crisps up in pork fat."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 2,
+            "unit": "tsp",
+            "display": "2 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {
+            "value": 1,
+            "unit": "pinch",
+            "display": "1 pinch"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt mixed with the sesame oil as a dip."
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "title": "Ssamjang",
+      "ingredients": [
+        {
+          "id": "doenjang",
+          "name": "Doenjang",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "White or red miso, though it is milder",
+          "koreanName": "된장",
+          "description": "Salty, earthy Korean fermented soybean paste."
+        },
+        {
+          "id": "gochujang",
+          "name": "Gochujang",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "고추장",
+          "description": "A thick, sweet, spicy Korean red pepper paste."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 1,
+            "unit": "stalk",
+            "display": "1 stalk"
+          },
+          "prep": "Mince",
+          "optional": false,
+          "substituteNote": "2 regular scallions",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, mild and fresh."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "ssamjang",
+      "order": 1,
+      "displayText": "Mix the doenjang, gochujang, minced garlic, scallion, and 1 tsp sesame oil into a paste.",
+      "speechText": "Mix the doenjang, gochujang, minced garlic, scallion, and one teaspoon of sesame oil into a paste.",
+      "ingredientIds": [
+        "doenjang",
+        "gochujang",
+        "garlic",
+        "scallion",
+        "sesame-oil"
+      ],
+      "audioId": "samgyeopsal-gui-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "dip",
+      "order": 2,
+      "displayText": "Stir 1 tsp sesame oil with a pinch of salt in a small dish for dipping.",
+      "speechText": "Stir one teaspoon of sesame oil with a pinch of salt in a small dish, for dipping.",
+      "ingredientIds": [
+        "sesame-oil",
+        "salt"
+      ],
+      "audioId": "samgyeopsal-gui-step-2",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "prep",
+      "order": 3,
+      "displayText": "Wash and dry the lettuce. Slice 4 garlic cloves thin and put everything on the table.",
+      "speechText": "Wash and dry the lettuce. Slice four garlic cloves thin, and put everything on the table.",
+      "ingredientIds": [
+        "lettuce",
+        "garlic"
+      ],
+      "audioId": "samgyeopsal-gui-step-3",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "sear",
+      "order": 4,
+      "displayText": "Lay the pork in a dry pan over medium heat, without crowding. Cook 4 minutes until golden underneath.",
+      "speechText": "Lay the pork in a dry pan over medium heat, without crowding. Cook for four minutes, until golden underneath.",
+      "ingredientIds": [
+        "pork"
+      ],
+      "audioId": "samgyeopsal-gui-step-4",
+      "durationSeconds": 240,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "flip",
+      "order": 5,
+      "displayText": "Flip, add garlic and kimchi, cook 4 more minutes. Probe the thickest piece sideways. Under 145°F (63°C)? Cook 1 more minute, recheck. Move pork to a plate and rest 3 minutes.",
+      "speechText": "Flip, add garlic and kimchi, cook four more minutes. Probe the thickest piece. If under one hundred forty-five degrees Fahrenheit, cook one more minute. Move pork to a plate, rest three minutes.",
+      "ingredientIds": [
+        "pork",
+        "garlic",
+        "kimchi"
+      ],
+      "audioId": "samgyeopsal-gui-r2-step-5",
+      "durationSeconds": 240,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "cut",
+      "order": 6,
+      "displayText": "Blot the rested pork with a paper towel to remove extra fat. Cut it into bite-size pieces with kitchen scissors.",
+      "speechText": "Blot the rested pork with a paper towel to remove extra fat. Cut it into bite-size pieces with kitchen scissors.",
+      "ingredientIds": [
+        "pork"
+      ],
+      "audioId": "samgyeopsal-gui-r2-step-6",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "wrap",
+      "order": 7,
+      "displayText": "Place pork, a garlic slice, and a dab of ssamjang on a lettuce leaf. Fold it up and eat in one bite.",
+      "speechText": "Place a piece of pork, a garlic slice, and a dab of ssamjang on a lettuce leaf. Fold it up, and eat it in one bite.",
+      "ingredientIds": [
+        "lettuce",
+        "pork",
+        "garlic",
+        "doenjang"
+      ],
+      "audioId": "samgyeopsal-gui-step-7",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook samgyeopsal-gui, Korean grilled pork belly with lettuce wraps. Check your ingredients first.",
+    "speechText": "Let's cook samgyeopsal-gui, Korean grilled pork belly with lettuce wraps. Check your ingredients first.",
+    "audioId": "samgyeopsal-gui-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 1 lb pork belly, lettuce, garlic, kimchi, sesame oil, and salt. For ssamjang: doenjang, gochujang, and scallion.",
+    "speechText": "You need one pound of pork belly, lettuce, garlic, kimchi, sesame oil, and salt. For the ssamjang, which is wrap sauce: doenjang, which is soybean paste, gochujang, and scallion.",
+    "audioId": "samgyeopsal-gui-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Fish",
+    "Sesame",
+    "Shellfish",
+    "Soy",
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "Pork belly releases hot fat that splatters. Use a splatter screen and keep your face back.",
+    "Cook pork to 145°F (63°C) in the thickest piece, then rest 3 minutes. Wash your hands and tools after touching raw pork.",
+    "Most kimchi contains fish sauce or salted shrimp. Check the label if you avoid fish or shellfish."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/samgyeopsal-gui",
+      "videoId": null,
+      "titleAtReview": "Samgyeopsal-gui (Grilled Pork Belly)",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "approved",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "popo473056",
+  "cookTestedAt": null,
+  "rightsStatus": "approved",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-12-09T07:36:11Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

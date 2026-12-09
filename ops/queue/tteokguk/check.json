@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "doneness.egg",
+      "path": "steps[4]",
+      "message": "cooked egg step has no doneness cue (set, firm) or temperature"
+    },
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'tteokguk' already exists in the seed bundle"
+    }
+  ]
+}

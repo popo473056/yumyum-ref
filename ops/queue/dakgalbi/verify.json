@@ -1,0 +1,24 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "steps[7].speechText",
+      "problem": "\"Cook until each reads one hundred sixty-five degrees Fahrenheit\" drops \"at least\" and \"Keep cooking\" from displayText, so the spoken version is slightly different from the written one.",
+      "fix": "Set speechText to \"Uncover and push the vegetables aside. Put a food thermometer sideways into the center of the thickest chicken piece. Check two or three pieces. Keep cooking until each reads at least one hundred sixty-five degrees Fahrenheit.\"",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Chart: fsis.usda.gov and foodsafety.gov returned HTTP 403; cdc.gov/food-safety/prevention/index.html worked and confirms poultry 165°F with a thermometer, not color",
+    "Previous issue 1 (probe location, timer): fixed. Step 7 covers 8 minutes with a timer. Step 8 says where to probe, how many pieces to check, and to keep cooking until 165°F.",
+    "Previous issue 2 (cutting and board hygiene): fixed. Step 1 cuts the chicken, washes hands, board and knife, and grates the ginger. Step 4 says to use a clean board.",
+    "Previous issue 3 (raw-chicken warning): fixed. Step 6 says the chicken is still raw, step 7 says it is not safe yet, and step 8 has the 165°F safetyNote.",
+    "Previous issue 4 (scallion koreanName): fixed. Scallion koreanName is 쪽파.",
+    "Allergens Soy, Wheat, Sesame match the ingredients (gochujang, soy sauce, sesame oil). The label warning is present in safetyNotes. The chicken breast substitute uses the same 165°F.",
+    "Names: 닭갈비 romanizes to Dakgalbi under Revised Romanization. Ingredient Korean names are correct.",
+    "Plausibility: quantities fit 2 servings. Metric conversions are present. prep 50 + cook 20 = total 70. Step timers are 30 minutes, 5 minutes and 8 minutes, and they sit only on waiting steps.",
+    "Substitutes: gochujang and gochugaru warnings are correct, and jin-ganjang is used correctly. The perilla and rice cake substitutes are honest.",
+    "Profile: no forbidden ingredients. Contract fields are correct: draft status, pending rights, original source, cookTestedAt null, and audio ids follow the new-recipe pattern.",
+    "Checker re-read: ok true, no errors or warnings"
+  ]
+}

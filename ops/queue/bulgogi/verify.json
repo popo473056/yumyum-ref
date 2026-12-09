@@ -1,0 +1,24 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "steps[3].speechText",
+      "problem": "\"sixty-three Celsius\" drops the word \"degrees\" that last round's fix asked for, so the spoken line is slightly clipped. It also says \"Pile the beef, push a thermometer in sideways\" without saying into the middle of the pile.",
+      "fix": "Use: \"Cook to one hundred forty-five degrees Fahrenheit, sixty-three degrees Celsius.\" Optionally add \"into the middle of the pile\" to the display and speech text. Minor, not blocking.",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Chart: https://www.cdc.gov/food-safety/prevention/index.html worked and says whole beef cuts need 145°F plus a 3 minute rest. The USDA FSIS and foodsafety.gov URLs returned 403.",
+    "Bash was denied, so I read the files with Read and did not re-run the checker. The supplied check.json has ok true and only the expected audio.id and id.exists warnings.",
+    "Changed paths: I compared original and candidate by reading both. Only revision, updatedAt and steps[3] displayText, speechText, audioId and durationSeconds differ, which is the pipeline's list. Nothing else was altered.",
+    "Finding doneness.missing on steps[2]: that step only adds raw beef and now states no temperature or doneness. The finish moved to step 4, so this is correct.",
+    "Finding doneness.visual-only on steps[3]: the step now gives 145°F (63°C), probes a pile of beef sideways, and rests 3 minutes. Color and sauce thickness are no longer the cue.",
+    "Previous issue 1, thermometer on thin slices: fixed by piling the beef and probing sideways. The wording is a little shorter than I suggested and omits \"middle\", which is minor.",
+    "Previous issue 2, heat mismatch: fixed. Step 4 opens with \"Lower the heat to medium\", which matches temperature \"Medium heat\", and the speech says the same.",
+    "Allergens: Soy, Wheat (soy sauce) and Sesame (oil, seeds) are correct. The rice wine substitutes (mirin, sherry) add no new allergen. Unchanged by the repair.",
+    "Metric on the beef and the scallion cut is present. totalMinutes 50 equals prep 40 plus cook 10. Step 4 durationSeconds 300 fits the 4 to 5 minute cook.",
+    "outside repair: steps[2] high heat with 1 tsp oil and a sugary marinade may scorch before the pan settles. A separate repair could lower this or add more oil.",
+    "outside repair: beef substituteNote \"hot pot meat\" is unlabeled. Some pre-marinated or seasoned slices could add allergens. A separate repair could add a label warning."
+  ]
+}

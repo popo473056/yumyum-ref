@@ -1,0 +1,487 @@
+{
+  "id": "dakgalbi",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "draft",
+  "title": "Dakgalbi (Spicy Stir-fried Chicken)",
+  "koreanTitle": "닭갈비",
+  "romanizedTitle": "Dakgalbi",
+  "summary": "Chicken thigh pieces stir-fried with rice cakes, sweet potato and cabbage in a sweet, spicy red pepper sauce.",
+  "categories": [
+    "meat"
+  ],
+  "servings": 4,
+  "prepMinutes": 50,
+  "cookMinutes": 25,
+  "totalMinutes": 75,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "chicken",
+          "name": "Boneless chicken thighs",
+          "amount": {
+            "value": 1.5,
+            "unit": "lb",
+            "display": "1 1/2 lb (680 g)"
+          },
+          "prep": "Cut into 1 1/2 inch (4 cm) pieces",
+          "optional": false,
+          "substituteNote": "Boneless chicken breast works but turns drier and firmer",
+          "koreanName": "닭다리살",
+          "description": "Juicy dark chicken meat that stays tender in a fast, hot stir-fry."
+        },
+        {
+          "id": "sweet-potato",
+          "name": "Sweet potato",
+          "amount": {
+            "value": 1,
+            "unit": "medium",
+            "display": "1 medium"
+          },
+          "prep": "Peel and cut into 1/2 inch (1 cm) thick half-moons",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "고구마",
+          "description": "A sweet orange root that turns soft and balances the heat of the sauce."
+        },
+        {
+          "id": "cabbage",
+          "name": "Green cabbage",
+          "amount": {
+            "value": 8,
+            "unit": "oz",
+            "display": "8 oz (225 g)"
+          },
+          "prep": "Cut into bite-size squares",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양배추",
+          "description": "Crisp, mild cabbage that releases water and sweetens the sauce."
+        },
+        {
+          "id": "onion",
+          "name": "Yellow onion",
+          "amount": {
+            "value": 1,
+            "unit": "medium",
+            "display": "1 medium"
+          },
+          "prep": "Cut into thick slices",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양파",
+          "description": "Adds sweetness and juice to the stir-fry."
+        },
+        {
+          "id": "tteok",
+          "name": "Cylinder rice cakes (tteok)",
+          "amount": {
+            "value": 8,
+            "unit": "oz",
+            "display": "8 oz (225 g)"
+          },
+          "prep": "If hard or frozen, soak in warm water for 10 minutes, then drain",
+          "optional": false,
+          "substituteNote": "Sold at Korean grocers, often frozen. There is no close substitute; leave them out and add more sweet potato, which gives a softer, less chewy dish",
+          "koreanName": "떡볶이떡",
+          "description": "Chewy cylinders of pounded rice that soak up the spicy sauce."
+        },
+        {
+          "id": "perilla",
+          "name": "Perilla leaves",
+          "amount": {
+            "value": 8,
+            "unit": "leaves",
+            "display": "8 leaves"
+          },
+          "prep": "Stack and cut into strips",
+          "optional": true,
+          "substituteNote": "Fresh shiso or a handful of basil leaves; the taste is more minty and sweet than earthy",
+          "koreanName": "깻잎",
+          "description": "Fragrant, slightly minty leaves that give a fresh finish. Skip if you cannot find them."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallions",
+          "amount": {
+            "value": 2,
+            "unit": "stalks",
+            "display": "2 stalks"
+          },
+          "prep": "Cut into 2 inch (5 cm) pieces",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "대파",
+          "description": "Green onions that add a fresh bite at the end."
+        },
+        {
+          "id": "oil",
+          "name": "Neutral cooking oil",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Canola, vegetable or grapeseed oil",
+          "koreanName": "식용유",
+          "description": "Mild oil for stir-frying over higher heat."
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 0.25,
+            "unit": "cup",
+            "display": "1/4 cup (60 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water that creates steam so the sweet potato cooks through."
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "title": "Sauce",
+      "ingredients": [
+        {
+          "id": "gochujang",
+          "name": "Gochujang (red pepper paste)",
+          "amount": {
+            "value": 3,
+            "unit": "tbsp",
+            "display": "3 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "No honest substitute. Sriracha or chili sauce is thinner and lacks the fermented depth; do not use gochugaru in its place",
+          "koreanName": "고추장",
+          "description": "Thick, sweet, spicy fermented red pepper paste that forms the base of the sauce."
+        },
+        {
+          "id": "gochugaru",
+          "name": "Gochugaru (red pepper flakes)",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Mild chili flakes or paprika mixed with a little cayenne; Korean flakes are fruity and less hot. Never use gochujang in its place",
+          "koreanName": "고춧가루",
+          "description": "Coarse dried red pepper flakes that add heat, color and a smoky sweetness."
+        },
+        {
+          "id": "soy-sauce",
+          "name": "Soy sauce",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any regular soy sauce (jin-ganjang). Do not swap in guk-ganjang, which is saltier",
+          "koreanName": "진간장",
+          "description": "Regular salty fermented soybean sauce that seasons the chicken."
+        },
+        {
+          "id": "sugar",
+          "name": "Sugar",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Brown sugar, for a slightly deeper sweetness",
+          "koreanName": "설탕",
+          "description": "Plain sugar that balances the heat."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic for a pungent base flavor."
+        },
+        {
+          "id": "ginger",
+          "name": "Grated ginger",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": "Peel and grate",
+          "optional": false,
+          "substituteNote": "1/4 tsp ground ginger",
+          "koreanName": "생강",
+          "description": "Fresh ginger that masks any poultry smell and adds warmth."
+        },
+        {
+          "id": "rice-wine",
+          "name": "Rice wine",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Mirin or dry sherry",
+          "koreanName": "맛술",
+          "description": "Sweet cooking wine that softens the chicken smell."
+        },
+        {
+          "id": "pepper",
+          "name": "Black pepper",
+          "amount": {
+            "value": 0.25,
+            "unit": "tsp",
+            "display": "1/4 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "후추",
+          "description": "Ground black pepper for a light bite."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds, stirred in at the end for aroma."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep",
+      "order": 1,
+      "displayText": "Cut the chicken, sweet potato, cabbage, onion and scallions as listed. Drain the rice cakes if you soaked them.",
+      "speechText": "Cut the chicken, sweet potato, cabbage, onion and scallions as listed. Drain the rice cakes if you soaked them.",
+      "ingredientIds": [
+        "chicken",
+        "sweet-potato",
+        "cabbage",
+        "onion",
+        "scallion",
+        "tteok"
+      ],
+      "audioId": "dakgalbi-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": "Use a separate cutting board for the raw chicken.",
+      "media": null
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "displayText": "Whisk the gochujang, gochugaru, soy sauce, sugar, garlic, ginger, rice wine and pepper in a large bowl.",
+      "speechText": "Whisk the gochujang, gochugaru, soy sauce, sugar, garlic, ginger, rice wine and pepper in a large bowl.",
+      "ingredientIds": [
+        "gochujang",
+        "gochugaru",
+        "soy-sauce",
+        "sugar",
+        "garlic",
+        "ginger",
+        "rice-wine",
+        "pepper"
+      ],
+      "audioId": "dakgalbi-step-2",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "coat",
+      "order": 3,
+      "displayText": "Add the chicken to the sauce and mix well with a spoon. Wash your hands afterward.",
+      "speechText": "Add the chicken to the sauce and mix well with a spoon. Wash your hands afterward.",
+      "ingredientIds": [
+        "chicken"
+      ],
+      "audioId": "dakgalbi-step-3",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "marinate",
+      "order": 4,
+      "displayText": "Cover the bowl and marinate in the refrigerator for 30 minutes.",
+      "speechText": "Cover the bowl and marinate in the refrigerator for thirty minutes.",
+      "ingredientIds": [
+        "chicken"
+      ],
+      "audioId": "dakgalbi-step-4",
+      "durationSeconds": 1800,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "start",
+      "order": 5,
+      "displayText": "Heat the oil in a large deep skillet. Add the sweet potato, chicken with its sauce and 1/4 cup water. Chicken is safe at 165°F (74°C).",
+      "speechText": "Heat the oil in a large deep skillet. Add the sweet potato, chicken with its sauce and a quarter cup of water. Chicken is safe at one hundred sixty-five degrees Fahrenheit.",
+      "ingredientIds": [
+        "oil",
+        "sweet-potato",
+        "chicken",
+        "water"
+      ],
+      "audioId": "dakgalbi-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Medium heat",
+      "safetyNote": "Hot oil and sauce can splatter. Add ingredients gently and keep your face back.",
+      "media": null
+    },
+    {
+      "id": "cover",
+      "order": 6,
+      "displayText": "Cover and cook 8 minutes, stirring twice. The chicken is not done until it reaches 165°F (74°C).",
+      "speechText": "Cover and cook eight minutes, stirring twice. The chicken is not done until it reaches one hundred sixty-five degrees Fahrenheit.",
+      "ingredientIds": [
+        "sweet-potato",
+        "chicken"
+      ],
+      "audioId": "dakgalbi-step-6",
+      "durationSeconds": 480,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "vegetables",
+      "order": 7,
+      "displayText": "Add the cabbage, onion and rice cakes. Stir and cook uncovered for 6 minutes until the cabbage wilts.",
+      "speechText": "Add the cabbage, onion and rice cakes. Stir and cook uncovered for six minutes, until the cabbage wilts.",
+      "ingredientIds": [
+        "cabbage",
+        "onion",
+        "tteok"
+      ],
+      "audioId": "dakgalbi-step-7",
+      "durationSeconds": 360,
+      "timerRecommended": true,
+      "temperature": "Medium-high heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "doneness",
+      "order": 8,
+      "displayText": "Check the thickest piece of chicken with a food thermometer. It must reach 165°F (74°C). Cook longer if needed.",
+      "speechText": "Check the thickest piece of chicken with a food thermometer. It must reach one hundred sixty-five degrees Fahrenheit. Cook longer if needed.",
+      "ingredientIds": [
+        "chicken"
+      ],
+      "audioId": "dakgalbi-step-8",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Medium-high heat",
+      "safetyNote": "Do not rely on color alone; use a thermometer.",
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 9,
+      "displayText": "Stir in the scallions, perilla leaves and sesame oil. Serve hot, straight from the pan.",
+      "speechText": "Stir in the scallions, perilla leaves and sesame oil. Serve hot, straight from the pan.",
+      "ingredientIds": [
+        "scallion",
+        "perilla",
+        "sesame-oil"
+      ],
+      "audioId": "dakgalbi-step-9",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook dakgalbi, a Korean spicy stir-fried chicken. Check your ingredients first.",
+    "speechText": "Let's cook dakgalbi, a Korean spicy stir-fried chicken. Check your ingredients first.",
+    "audioId": "dakgalbi-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "1 1/2 lb chicken, sweet potato, cabbage, onion, rice cakes, perilla, scallions, oil, water. Sauce: gochujang, gochugaru, soy sauce, sugar, garlic, ginger, wine, pepper, sesame oil.",
+    "speechText": "One and a half pounds chicken, sweet potato, cabbage, onion, rice cakes, perilla, scallions, oil, water. Sauce: gochujang, gochugaru, soy sauce, sugar, garlic, ginger, wine, pepper, sesame oil.",
+    "audioId": "dakgalbi-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Soy",
+    "Wheat",
+    "Sesame"
+  ],
+  "safetyNotes": [
+    "Raw chicken juices carry bacteria. Use a separate board, wash your hands and tools after handling the chicken.",
+    "Hot oil and sauce can splatter. Keep your face back and stir with a long spoon.",
+    "Gochujang and soy sauce usually contain soy and wheat. Check the label if you need a gluten-free or soy-free product."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/dakgalbi",
+      "videoId": null,
+      "titleAtReview": "Dakgalbi (Spicy Stir-fried Chicken)",
+      "creatorAtReview": "YumYum recipe agent",
+      "watchedAt": "2026-12-09",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "Drafted by the YumYum recipe agent on 2026-12-09. Not cook-tested; quantities, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum recipe agent",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-12-09T07:18:56Z",
+  "updatedAt": "2026-12-09T07:18:56Z",
+  "publishedAt": null,
+  "audioReviewedAt": null
+}

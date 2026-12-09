@@ -1,0 +1,249 @@
+{
+  "id": "mandu-guk",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Mandu-guk (Dumpling Soup)",
+  "koreanTitle": "만둣국",
+  "romanizedTitle": "Mandu-guk",
+  "summary": "A comforting broth with plump dumplings and ribbons of egg.",
+  "categories": [
+    "stew"
+  ],
+  "servings": 2,
+  "prepMinutes": 5,
+  "cookMinutes": 15,
+  "totalMinutes": 20,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "mandu",
+          "name": "Store-bought mandu (dumplings)",
+          "amount": {
+            "value": 10,
+            "unit": "pieces",
+            "display": "10 pieces (about 9 oz or 250 g)"
+          },
+          "prep": "Use frozen, no need to thaw",
+          "optional": false,
+          "substituteNote": "Potstickers or gyoza, any filling",
+          "koreanName": "만두",
+          "description": "Korean dumplings filled with pork, tofu and vegetables."
+        },
+        {
+          "id": "broth",
+          "name": "Beef or anchovy broth",
+          "amount": {
+            "value": 4,
+            "unit": "cups",
+            "display": "4 cups (960 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Water plus 1 more tsp of guk-ganjang",
+          "koreanName": "육수",
+          "description": "Store-bought or homemade broth, the savory base of the soup."
+        },
+        {
+          "id": "soup-soy",
+          "name": "Guk-ganjang (soup soy sauce)",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Regular soy sauce, though the broth turns darker",
+          "koreanName": "국간장",
+          "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "egg",
+          "name": "Egg",
+          "amount": {
+            "value": 1,
+            "unit": "large",
+            "display": "1 large"
+          },
+          "prep": "Beat well",
+          "optional": false,
+          "substituteNote": "Skip the egg",
+          "koreanName": "달걀",
+          "description": "A beaten egg that forms soft ribbons in hot soup."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 1,
+            "unit": "stalk",
+            "display": "1 stalk"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": "Regular scallions",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, sweet once cooked."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil made from toasted sesame seeds."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {
+            "value": null,
+            "unit": null,
+            "display": "To taste"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt for seasoning."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "broth",
+      "order": 1,
+      "displayText": "Bring the broth, guk-ganjang and garlic to a boil.",
+      "speechText": "Bring the broth, guk-ganjang and garlic to a boil.",
+      "ingredientIds": [
+        "broth",
+        "soup-soy",
+        "garlic"
+      ],
+      "audioId": "mandu-guk-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "mandu",
+      "order": 2,
+      "displayText": "Add the mandu and boil 6 minutes, until they float. Check the package for exact timing.",
+      "speechText": "Add the mandu and boil for six minutes, until they float. Check the package for exact timing.",
+      "ingredientIds": [
+        "mandu"
+      ],
+      "audioId": "mandu-guk-step-2",
+      "durationSeconds": 360,
+      "timerRecommended": true,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "egg",
+      "order": 3,
+      "displayText": "Lower the heat. Pour in the egg in a thin stream and stir once.",
+      "speechText": "Lower the heat. Pour in the egg in a thin stream and stir once.",
+      "ingredientIds": [
+        "egg"
+      ],
+      "audioId": "mandu-guk-step-3",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 4,
+      "displayText": "Add the scallion and sesame oil. Season with salt to taste.",
+      "speechText": "Add the scallion and sesame oil. Season with salt to taste.",
+      "ingredientIds": [
+        "scallion",
+        "sesame-oil",
+        "salt"
+      ],
+      "audioId": "mandu-guk-step-4",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook mandu-guk, a Korean dumpling soup. Check your ingredients first.",
+    "speechText": "Let's cook mandu-guk, a Korean dumpling soup. Check your ingredients first.",
+    "audioId": "mandu-guk-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 10 mandu, 4 cups broth, 1 tbsp guk-ganjang, 1 tsp garlic, 1 egg, 1 scallion, 1 tsp sesame oil, and salt to taste.",
+    "speechText": "You need ten mandu, which are dumplings, four cups of broth, one tablespoon of guk-ganjang, which is soup soy sauce, garlic, an egg, a scallion, one teaspoon of sesame oil, and salt.",
+    "audioId": "mandu-guk-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Egg",
+    "Soy",
+    "Wheat",
+    "Sesame"
+  ],
+  "safetyNotes": [
+    "Dumpling fillings stay hot. Cut one open and let it cool before eating.",
+    "Cook frozen pork dumplings until hot all the way through."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/mandu-guk",
+      "videoId": null,
+      "titleAtReview": "Mandu-guk (Dumpling Soup)",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum content team",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-11-02T00:00:00Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

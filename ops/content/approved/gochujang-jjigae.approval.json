@@ -1,0 +1,11 @@
+{
+  "id": "gochujang-jjigae",
+  "mode": "fix",
+  "revision": 2,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T08:14:34Z",
+  "checkSha256": "efcae42d00125548dc58412f7b682c3164a59c2f7bcc5876a8c8f92d4e29e5c6",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 0.0,
+  "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+}

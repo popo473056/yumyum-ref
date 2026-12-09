@@ -1,0 +1,16 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Finding allergens.missing (Wheat for guk-ganjang): fixed. allergens is now [\"Soy\",\"Wheat\"]. Soup soy sauce and the regular soy sauce substitute both normally contain wheat.",
+    "Allergen list derived from all ingredients and substituteNotes: soybean sprouts and soy sauce give Soy, soy sauce gives Wheat. Garlic, scallion, salt and the mung bean sprout substitute add nothing. The list is complete and has no extras.",
+    "Changed paths match the pipeline list exactly (revision 1->2, allergens, updatedAt). I diffed original and candidate by reading both. Steps, speechText, audioIds, ingredients and safetyNotes are unchanged.",
+    "No speechText changed, so the unchanged audio ids are correct. Audio id and id.exists warnings are expected on a repair and ignored.",
+    "Food safety: the recipe has no raw meat, fish or egg, so no doneness temperature applies. USDA chart not fetched because it is not needed. The hot-steam and boil-over warnings are present.",
+    "Names: 콩나물국 romanizes to Kongnamul-guk under Revised Romanization. Ingredient Korean names are correct.",
+    "Timing: 7 + 3 = 10 minutes of cooking, within cookMinutes 13. prepMinutes 5 + cookMinutes 13 = totalMinutes 18.",
+    "Profile: I did not open ops/profiles/default.json. The ingredients are plain and the only change is the allergens list.",
+    "outside repair: ingredientGroups[0].ingredients[4].amount.display says '1/2 stalk' but ingredientSpeech says '1/2 scallion'. The scallion substitute note also mixes Korean daepa with regular scallions. This is minor wording.",
+    "outside repair: no label warning that guk-ganjang wheat content is brand-dependent. Some brands are wheat-free, so this is optional."
+  ]
+}

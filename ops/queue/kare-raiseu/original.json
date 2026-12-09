@@ -1,0 +1,280 @@
+{
+  "id": "kare-raiseu",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Kare Raiseu (Korean Curry Rice)",
+  "koreanTitle": "카레라이스",
+  "romanizedTitle": "Kare-raiseu",
+  "summary": "Mild, yellow Korean curry with pork, potato, and carrot over rice.",
+  "categories": [
+    "rice"
+  ],
+  "servings": 2,
+  "prepMinutes": 15,
+  "cookMinutes": 30,
+  "totalMinutes": 45,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "rice",
+          "name": "Warm cooked rice",
+          "amount": {
+            "value": 2,
+            "unit": "bowls",
+            "display": "2 bowls (about 2 cups, 400 g)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any cooked white rice, reheated until hot",
+          "koreanName": "따뜻한 밥",
+          "description": "Freshly cooked short-grain rice, soft and slightly sticky."
+        },
+        {
+          "id": "pork",
+          "name": "Pork shoulder",
+          "amount": {
+            "value": 5,
+            "unit": "oz",
+            "display": "5 oz (150 g)"
+          },
+          "prep": "Cut into bite-size cubes",
+          "optional": false,
+          "substituteNote": "Chicken thigh or beef",
+          "koreanName": "돼지고기",
+          "description": "A tender, slightly fatty cut of pork that stays soft when simmered."
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "amount": {
+            "value": 0.5,
+            "unit": "piece",
+            "display": "1/2 medium"
+          },
+          "prep": "Cut into 1/2 inch (1.5 cm) pieces",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양파",
+          "description": "A round onion that turns sweet and soft when cooked."
+        },
+        {
+          "id": "potato",
+          "name": "Potato",
+          "amount": {
+            "value": 1,
+            "unit": "piece",
+            "display": "1 medium"
+          },
+          "prep": "Peel and cut into 1/2 inch (1.5 cm) cubes",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "감자",
+          "description": "A starchy potato that softens and thickens the curry."
+        },
+        {
+          "id": "carrot",
+          "name": "Carrot",
+          "amount": {
+            "value": 0.5,
+            "unit": "piece",
+            "display": "1/2 medium"
+          },
+          "prep": "Cut into 1/2 inch (1.5 cm) cubes",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "당근",
+          "description": "A sweet orange root vegetable."
+        },
+        {
+          "id": "cooking-oil",
+          "name": "Cooking oil",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any neutral oil, such as canola or sunflower",
+          "koreanName": "식용유",
+          "description": "Neutral oil for browning the pork."
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 2.25,
+            "unit": "cups",
+            "display": "2 1/4 cups (540 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water, the base of the curry."
+        },
+        {
+          "id": "curry-powder",
+          "name": "Korean curry powder",
+          "amount": {
+            "value": 3,
+            "unit": "tbsp",
+            "display": "3 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Japanese curry roux: about 1.5 oz (40 g), broken up, with less salt added",
+          "koreanName": "카레가루",
+          "description": "A mild, turmeric-yellow spice mix sold as a powder that thickens as it simmers."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {
+            "value": null,
+            "unit": null,
+            "display": "To taste"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt for seasoning."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cut",
+      "order": 1,
+      "displayText": "Cut the pork, onion, potato, and carrot into bite-size 1/2 inch pieces.",
+      "speechText": "Cut the pork, onion, potato, and carrot into bite-size pieces, about half an inch.",
+      "ingredientIds": [
+        "pork",
+        "onion",
+        "potato",
+        "carrot"
+      ],
+      "audioId": "kare-raiseu-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "sear",
+      "order": 2,
+      "displayText": "Heat 1 tbsp oil. Cook the pork and onion about 3 minutes, until the pork is no longer pink.",
+      "speechText": "Heat one tablespoon of oil. Cook the pork and onion for about three minutes, until the pork is no longer pink.",
+      "ingredientIds": [
+        "cooking-oil",
+        "pork",
+        "onion"
+      ],
+      "audioId": "kare-raiseu-step-2",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "simmer",
+      "order": 3,
+      "displayText": "Add the potato, carrot, and 2 cups water. Boil, then cover and simmer 15 minutes, until the potato is soft.",
+      "speechText": "Add the potato, carrot, and two cups of water. Bring to a boil, then cover and simmer for fifteen minutes, until the potato is soft.",
+      "ingredientIds": [
+        "potato",
+        "carrot",
+        "water"
+      ],
+      "audioId": "kare-raiseu-step-3",
+      "durationSeconds": 900,
+      "timerRecommended": true,
+      "temperature": "Low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "thicken",
+      "order": 4,
+      "displayText": "Stir 3 tbsp curry powder into 1/4 cup water, pour into the pot, and simmer 5 minutes, stirring.",
+      "speechText": "Stir three tablespoons of curry powder into a quarter cup of water, pour it into the pot, and simmer for five minutes, stirring often. The curry is ready when it coats a spoon.",
+      "ingredientIds": [
+        "curry-powder",
+        "water"
+      ],
+      "audioId": "kare-raiseu-step-4",
+      "durationSeconds": 300,
+      "timerRecommended": true,
+      "temperature": "Low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "serve",
+      "order": 5,
+      "displayText": "Add salt to taste. Spoon the curry over the rice.",
+      "speechText": "Add salt to taste. Spoon the curry over the rice.",
+      "ingredientIds": [
+        "salt",
+        "rice"
+      ],
+      "audioId": "kare-raiseu-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook kare raiseu, Korean curry rice. Check your ingredients first.",
+    "speechText": "Let's cook kare raiseu, Korean curry rice. Check your ingredients first.",
+    "audioId": "kare-raiseu-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 2 bowls warm rice, 5 oz pork, 1/2 onion, 1 potato, 1/2 carrot, 1 tbsp cooking oil, 2 1/4 cups water, 3 tbsp curry powder, and salt to taste.",
+    "speechText": "You need two bowls of rice, five ounces of pork, half an onion, one potato, half a carrot, one tablespoon of oil, two and a quarter cups of water, three tablespoons of curry powder, and salt.",
+    "audioId": "kare-raiseu-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "Hot curry bubbles and splatters. Stir with the heat low and keep your hands back.",
+    "Wash your hands and the cutting board after handling raw pork. Cook the pork until no pink remains."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/kare-raiseu",
+      "videoId": null,
+      "titleAtReview": "Kare Raiseu (Korean Curry Rice)",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum content team",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-11-02T00:00:00Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

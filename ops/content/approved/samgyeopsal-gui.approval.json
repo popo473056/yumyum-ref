@@ -1,0 +1,11 @@
+{
+  "id": "samgyeopsal-gui",
+  "mode": "fix",
+  "revision": 2,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T08:14:34Z",
+  "checkSha256": "24905fd40d39101e2e61c321ce0246a3ae1ac4681eb67fe758c2ac0f99f447af",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 0.0,
+  "note": "Operator approved in the Claude Code chat at 2026-12-09 17:14 KST after reading the change summary; the orchestrator agent ran this command"
+}

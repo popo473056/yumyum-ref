@@ -1,0 +1,345 @@
+{
+  "id": "galbi-gui",
+  "schemaVersion": 1,
+  "revision": 2,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Galbi-gui (Marinated Short Ribs)",
+  "koreanTitle": "갈비구이",
+  "romanizedTitle": "Galbi-gui",
+  "summary": "LA-style beef short ribs marinated overnight in sweet soy sauce, then seared in a pan.",
+  "categories": [
+    "meat"
+  ],
+  "servings": 2,
+  "prepMinutes": 280,
+  "cookMinutes": 12,
+  "totalMinutes": 292,
+  "difficulty": "medium",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "beef",
+          "name": "Flanken-cut beef short ribs",
+          "amount": {
+            "value": 1.5,
+            "unit": "lb",
+            "display": "1 1/2 lb (700 g)"
+          },
+          "prep": "Rinse and pat dry after soaking",
+          "optional": false,
+          "substituteNote": "Boneless beef short rib or thin ribeye, with a shorter marinade",
+          "koreanName": "갈비",
+          "description": "Beef short ribs cut across the bone into thin strips, about 1/2 inch (1.2 cm) thick."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 2,
+            "unit": "stalks",
+            "display": "2 stalks"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": "4 regular scallions",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, mild and fresh."
+        },
+        {
+          "id": "sesame",
+          "name": "Toasted sesame seeds",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": true,
+          "substituteNote": null,
+          "koreanName": "깨",
+          "description": "Small nutty seeds sprinkled on top."
+        },
+        {
+          "id": "cooking-oil",
+          "name": "Cooking oil",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any neutral oil",
+          "koreanName": "식용유",
+          "description": "A neutral oil for the pan."
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "title": "Marinade",
+      "ingredients": [
+        {
+          "id": "soy-sauce",
+          "name": "Soy sauce",
+          "amount": {
+            "value": 0.25,
+            "unit": "cup",
+            "display": "1/4 cup (60 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any regular soy sauce",
+          "koreanName": "간장",
+          "description": "Salty fermented soybean sauce, the base of the marinade."
+        },
+        {
+          "id": "sugar",
+          "name": "Sugar",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Brown sugar",
+          "koreanName": "설탕",
+          "description": "Plain sugar that caramelizes on the meat."
+        },
+        {
+          "id": "pear",
+          "name": "Grated Korean pear",
+          "amount": {
+            "value": 0.25,
+            "unit": "cup",
+            "display": "1/4 cup (60 ml)"
+          },
+          "prep": "Peel and grate",
+          "optional": false,
+          "substituteNote": "Grated apple or ripe Bartlett pear",
+          "koreanName": "배",
+          "description": "Juicy, crisp pear that sweetens the marinade and softens the meat."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds."
+        },
+        {
+          "id": "rice-wine",
+          "name": "Rice wine",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Mirin or dry sherry",
+          "koreanName": "맛술",
+          "description": "Sweet cooking wine that removes any gamey smell from meat."
+        },
+        {
+          "id": "pepper",
+          "name": "Black pepper",
+          "amount": {
+            "value": 0.25,
+            "unit": "tsp",
+            "display": "1/4 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "후추",
+          "description": "Ground black pepper with a sharp, warm bite."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "soak",
+      "order": 1,
+      "displayText": "Soak the ribs in cold water for 30 minutes, then drain and pat dry with paper towels.",
+      "speechText": "Soak the ribs in cold water for thirty minutes, then drain them and pat them dry with paper towels.",
+      "ingredientIds": [
+        "beef"
+      ],
+      "audioId": "galbi-gui-step-1",
+      "durationSeconds": 1800,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "marinade",
+      "order": 2,
+      "displayText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, rice wine, and pepper until the sugar dissolves.",
+      "speechText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, rice wine, and pepper until the sugar dissolves.",
+      "ingredientIds": [
+        "soy-sauce",
+        "sugar",
+        "pear",
+        "garlic",
+        "sesame-oil",
+        "rice-wine",
+        "pepper"
+      ],
+      "audioId": "galbi-gui-step-2",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "marinate",
+      "order": 3,
+      "displayText": "Coat the ribs in the marinade, cover, and chill at least 4 hours. Overnight tastes better.",
+      "speechText": "Coat the ribs in the marinade, cover, and chill for at least four hours. Overnight tastes better.",
+      "ingredientIds": [
+        "beef"
+      ],
+      "audioId": "galbi-gui-step-3",
+      "durationSeconds": 14400,
+      "timerRecommended": true,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "heat",
+      "order": 4,
+      "displayText": "Heat the oil in a heavy pan over high heat. For the oven, heat the broiler on high instead.",
+      "speechText": "Heat the oil in a heavy pan over high heat. For the oven, heat the broiler on high instead.",
+      "ingredientIds": [
+        "cooking-oil"
+      ],
+      "audioId": "galbi-gui-step-4",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "sear",
+      "order": 5,
+      "displayText": "Lay in the ribs without crowding and sear 3 minutes, or broil 4 minutes, until deeply browned. They are not done yet.",
+      "speechText": "Lay in the ribs without crowding and sear for three minutes, or broil for four minutes, until deeply browned. They are not done yet.",
+      "ingredientIds": [
+        "beef"
+      ],
+      "audioId": "galbi-gui-r2-step-5",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "flip",
+      "order": 6,
+      "displayText": "Flip and cook 3 more minutes until caramelized. Check that the thickest piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes.",
+      "speechText": "Flip, and cook three more minutes until caramelized. Check that the thickest piece reaches one hundred forty-five degrees Fahrenheit on a food thermometer, then rest for three minutes.",
+      "ingredientIds": [
+        "beef"
+      ],
+      "audioId": "galbi-gui-r2-step-6",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 7,
+      "displayText": "Sprinkle with scallion and sesame seeds. Serve with rice and lettuce.",
+      "speechText": "Sprinkle with scallion and sesame seeds. Serve with rice and lettuce.",
+      "ingredientIds": [
+        "scallion",
+        "sesame"
+      ],
+      "audioId": "galbi-gui-step-7",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook galbi-gui, Korean marinated grilled short ribs. Check your ingredients first.",
+    "speechText": "Let's cook galbi-gui, Korean marinated grilled short ribs. Check your ingredients first.",
+    "audioId": "galbi-gui-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 1 1/2 lb short ribs, scallions, sesame seeds, and oil. Marinade: soy sauce, sugar, pear, garlic, sesame oil, rice wine, pepper.",
+    "speechText": "You need one and a half pounds of short ribs, scallions, sesame seeds, and oil. For the marinade: soy sauce, sugar, grated pear, garlic, sesame oil, rice wine, and pepper.",
+    "audioId": "galbi-gui-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Sesame",
+    "Soy",
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "The sugary marinade smokes in a hot pan. Turn on the vent fan and keep your face back.",
+    "Raw beef juices carry bacteria. Wash your hands and dishes after handling the ribs and marinade."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/galbi-gui",
+      "videoId": null,
+      "titleAtReview": "Galbi-gui (Marinated Short Ribs)",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "approved",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "popo473056",
+  "cookTestedAt": null,
+  "rightsStatus": "approved",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-12-09T07:37:19Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

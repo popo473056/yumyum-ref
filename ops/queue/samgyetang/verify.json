@@ -1,0 +1,16 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Chart: USDA FSIS and foodsafety.gov returned 403; https://www.cdc.gov/food-safety/prevention/index.html worked and confirms 165°F for all poultry (stuffing is not named there, but casseroles and leftovers are 165°F, and I know USDA requires 165°F for stuffing)",
+    "Finding doneness.visual-only (steps[4]): the 'juices run clear' cue is gone from steps[4]. Steps 6 to 8 now cover lifting one hen out with tongs, probing the thigh away from bone and then the center of the rice, 165°F (74°C) for both, and a re-simmer for 5 minutes followed by another check if either reading is low.",
+    "Previous round, steps[4].displayText: fixed. The 165°F reading is no longer on the simmer step. It now sits on the step where the cook can measure it, and it covers both the thigh and the stuffing. The lower-reading action and the way to probe a hen from the pot are both given.",
+    "Previous round, steps[4].speechText: fixed. The speech for steps 6 to 8 matches the display text with numbers and units in words and no symbols.",
+    "safetyNotes[0] now says poultry and the rice stuffing must both reach 165°F, and it keeps the wash-hands and tools line. This is correct and consistent with steps 7 and 8.",
+    "Changed paths: only revision, steps, safetyNotes[0] and updatedAt differ from the original, as the pipeline reported. Ingredients, allergens, titles, servings and times are untouched. Steps 1 to 4 and the serve step keep their original text and audioIds. The new steps 5 to 8 use r2 ids, and the serve step keeps its original id because its speechText did not change. Audio ids are out of scope per the repair rules.",
+    "Step statements are true when the cook reads them. Step 5 only simmers and makes no doneness claim. Step 6 lifts the hen out. Step 7 measures. Step 8 returns the hen to the pot at low heat. Step 9 serves.",
+    "Romanization of 삼계탕: sam-gye-tang, so Samgyetang is correct. Korean names in the ingredient list are unchanged and correct.",
+    "Allergens: the list is empty and matches the original. No soy sauce, gochujang or other hidden allergen sources are present. Profile forbidden items: the checker passed and I found none.",
+    "Outside repair: steps[4], the 5-minute re-simmer in steps[7] has no timer. This is a minor point and fine as written. The 2 lb chicken substitute note says to cook 15 minutes longer, but the temperature check governs doneness, so it is not a problem."
+  ]
+}

@@ -1,0 +1,6 @@
+# Incidents
+
+| Detected (KST) | Where | What failed | Cause | Recovery | Verified |
+|---|---|---|---|---|---|
+| 2026-12-09 16:22 | `ops/monitor.py` run by the orchestrator before the first scheduled run | `FAIL (13: audio aehobak-bokkeum-intro: HTTP 503)`: 13 of 400 audio HEAD requests answered 503 | S3 throttled 16 parallel HEAD requests on the bucket created the same hour | `http_fetch` retries 5xx up to 4 times with 0.5, 1, 2 s backoff; default workers 16 to 8 (`RetryTest` in `ops/test_publish.py`) | Rerun at 16:22: `OK \| staging 2026-12-09T071810Z-1d979e: 55 recipes, 400 audio \| heartbeat ok` |
+| 2026-12-09 17:16 | iPhone 15, staging build | Release `2026-12-09T081457Z-41be2b` (12 approved recipes) never activated: `Library/Application Support/yumyum/release/` stayed empty 3 minutes after launch | The publisher wrote `minimumAppVersion` from `pubspec.yaml` (1.0.1), but the app reports `YUM_APP_VERSION` with the default `1.0.0`, so `ReleaseUpdater` rejected the manifest (`needs app 1.0.1, this build is 1.0.0`) | `ops/publish.py` now writes `MINIMUM_APP_VERSION = "1.0.0"`, the first app version with content schema 1, instead of the current build version; republished as `2026-12-09T082012Z-a6a56b` | The phone wrote `active.json` = `2026-12-09T082012Z-a6a56b` 107 s after a relaunch; screenshots show Dakgalbi and Janchi-guksu |

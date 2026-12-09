@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'kare-raiseu' already exists in the seed bundle"
+    }
+  ]
+}

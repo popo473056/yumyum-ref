@@ -1,0 +1,42 @@
+{
+  "id": "kimchi-jeon",
+  "mode": "add",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "running",
+  "startedAt": "2026-12-09T08:30:15Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T08:30:15Z",
+      "end": "2026-12-09T08:30:55Z",
+      "seconds": 40.2,
+      "model": "sonnet",
+      "total_cost_usd": 0.14350630000000003,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 6720,
+        "cache_creation_input_tokens": 18220,
+        "cache_read_input_tokens": 34143
+      },
+      "num_turns": 5,
+      "is_error": false,
+      "permission_denials": [],
+      "result": "The final check returned ok: true, with no errors or warnings. The draft is at `ops/queue/kimchi-jeon/candidate.json`.\n- **Allergens:** I listed Fish and Shellfish because many kimchi brands contain fish sauce or salted shrimp, and a `safetyNotes` line tells the cook to check the label. Please confirm that's how you want it handled.\n- **Doneness:** The recipe has no egg, meat or seafood, so no doneness temperature applies.\n- **Quantities:** Please check the flour-to-water ratio (4.5 oz flour to 2/3 cup water) and the 3-minute-per-side timing. Nobody has cook-tested them.\n- **Substitutes:** The kimchi substitute note says there is no honest swap. The kimchi juice and rice vinegar notes are my own suggestions."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T08:30:55Z",
+      "end": "2026-12-09T08:30:55Z",
+      "seconds": 0.1,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "catches": [],
+  "dish": "Kimchi-jeon (김치전, kimchi pancake)",
+  "checkSha256": "0f75aea620de03e4b0439918c3f2adc2f90789c8ce5b4d927206f2b29afac71b"
+}

@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "audio.id",
+      "path": "introSpeech.audioId",
+      "message": "audio id must be 'kongnamul-guk-intro', got 'kng-intro'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "ingredientSpeech.audioId",
+      "message": "audio id must be 'kongnamul-guk-ingredients', got 'kng-ingredients'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[0].audioId",
+      "message": "audio id must be 'kongnamul-guk-step-1', got 'kng-step-1'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[1].audioId",
+      "message": "audio id must be 'kongnamul-guk-step-2', got 'kng-step-2'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[2].audioId",
+      "message": "audio id must be 'kongnamul-guk-step-3', got 'kng-step-3'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[3].audioId",
+      "message": "audio id must be 'kongnamul-guk-step-4', got 'kng-step-4'"
+    },
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'kongnamul-guk' already exists in the seed bundle"
+    }
+  ]
+}

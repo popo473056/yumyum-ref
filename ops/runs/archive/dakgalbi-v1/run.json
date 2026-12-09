@@ -1,0 +1,82 @@
+{
+  "id": "dakgalbi",
+  "mode": "add",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "ready_for_human",
+  "startedAt": "2026-12-09T07:18:56Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T07:18:56Z",
+      "end": "2026-12-09T07:21:29Z",
+      "seconds": 153.5,
+      "model": "sonnet",
+      "total_cost_usd": 0.5225909,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 30745,
+        "cache_creation_input_tokens": 49740,
+        "cache_read_input_tokens": 160087
+      },
+      "num_turns": 12,
+      "is_error": false,
+      "permission_denials": 1,
+      "result": "The last check (run 4 of 4) returned ok: true, with no errors or warnings. The draft is at `ops/queue/dakgalbi/candidate.json`.\n\nFor the human editor to double-check:\n- **Quantities and timing:** The sauce amounts, the 30-minute marinade and the 25-minute cook time are untested. Sweet potato and rice cake doneness may need adjusting.\n- **Ingredient speech:** `ingredientSpeech` had to fit 200 characters. It gives the chicken amount only, and the other ingredients are listed by name without amounts.\n- **Step 5 wording:** I added \"Chicken is safe at 165°F (74°C)\" to the heat-and-add step because the checker flagged it. It reads a little oddly.\n- **Substitutes:** Tteok has no close substitute, and gochujang has none either. The perilla swaps (shiso or basil) and the chicken breast swap are suggestions to confirm.\n- **Allergens:** Soy, Wheat and Sesame are listed. A safety note tells cooks to check labels on gochujang and soy sauce."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T07:21:29Z",
+      "end": "2026-12-09T07:21:29Z",
+      "seconds": 0.1,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T07:21:29Z",
+      "end": "2026-12-09T07:21:50Z",
+      "seconds": 20.6,
+      "model": "sonnet",
+      "total_cost_usd": 0.09487229999999999,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 2532,
+        "cache_creation_input_tokens": 16736,
+        "cache_read_input_tokens": 24602
+      },
+      "num_turns": 7,
+      "is_error": false,
+      "permission_denials": 0,
+      "output": {
+        "verdict": "approve",
+        "issues": [],
+        "checked": [
+          "Chart not fetched: fsis.usda.gov and foodsafety.gov both returned HTTP 403. Used known values (poultry 165°F). The profile agrees (poultryF 165).",
+          "Food safety: the chicken finishes in the skillet. Steps 5, 6 and 8 give 165°F (74°C). Step 8 says to probe the thickest piece, which is practical for 1 1/2 inch pieces. No rest is needed for poultry. Step 8 says not to rely on color.",
+          "The chicken breast substitute has the same 165°F target.",
+          "Cross-contamination and hot-oil warnings are present (step 1 safetyNote, step 3 hand washing, step 5 safetyNote, safetyNotes).",
+          "Allergens: Soy, Wheat and Sesame are correct. Soy sauce and gochujang give soy and wheat. Toasted sesame oil gives sesame. The label warning is present. No substitute adds an allergen (mirin, sherry, basil, brown sugar).",
+          "Names: 닭갈비 is the usual dish name. RR gives dakgalbi, which matches. The ingredient Korean names are correct (닭다리살, 고구마, 양배추, 양파, 떡볶이떡, 깻잎, 대파, 식용유, 고추장, 고춧가루, 진간장, 설탕, 다진 마늘, 생강, 맛술, 후추, 참기름).",
+          "Plausibility: quantities suit 4 servings. Metric conversions are correct (680 g, 225 g, 60 ml, 4 cm, 5 cm). 50 + 25 = 75 minutes. Every ingredient is used in a step. The order is sensible, with marinating before cooking.",
+          "Substitutes: gochugaru and gochujang are not swapped for each other. The jin-ganjang and guk-ganjang note is correct.",
+          "Speech: speechText matches displayText with numbers in words. Timers are only on waiting steps (marinate, cover, vegetables).",
+          "Profile: no forbidden ingredients.",
+          "Contract fields: audio ids, status draft, rightsStatus pending, source type original and cookTestedAt null are all correct. The checker passed with no errors or warnings."
+        ]
+      },
+      "result": " finishes in the skillet. Steps 5, 6 and 8 give 165°F (74°C). Step 8 says to probe the thickest piece, which is practical for 1 1/2 inch pieces. No rest is needed for poultry. Step 8 says not to rely on color.\",\"The chicken breast substitute has the same 165°F target.\",\"Cross-contamination and hot-oil warnings are present (step 1 safetyNote, step 3 hand washing, step 5 safetyNote, safetyNotes).\",\"Allergens: Soy, Wheat and Sesame are correct. Soy sauce and gochujang give soy and wheat. Toasted sesame oil gives sesame. The label warning is present. No substitute adds an allergen (mirin, sherry, basil, brown sugar).\",\"Names: 닭갈비 is the usual dish name. RR gives dakgalbi, which matches. The ingredient Korean names are correct (닭다리살, 고구마, 양배추, 양파, 떡볶이떡, 깻잎, 대파, 식용유, 고추장, 고춧가루, 진간장, 설탕, 다진 마늘, 생강, 맛술, 후추, 참기름).\",\"Plausibility: quantities suit 4 servings. Metric conversions are correct (680 g, 225 g, 60 ml, 4 cm, 5 cm). 50 + 25 = 75 minutes. Every ingredient is used in a step. The order is sensible, with marinating before cooking.\",\"Substitutes: gochugaru and gochujang are not swapped for each other. The jin-ganjang and guk-ganjang note is correct.\",\"Speech: speechText matches displayText with numbers in words. Timers are only on waiting steps (marinate, cover, vegetables).\",\"Profile: no forbidden ingredients.\",\"Contract fields: audio ids, status draft, rightsStatus pending, source type original and cookTestedAt null are all correct. The checker passed with no errors or warnings.\"]}"
+    }
+  ],
+  "catches": [],
+  "dish": "Dakgalbi",
+  "checkSha256": "e8c265e65c7bc6d931768c2fbefc5503a3909ed85f46a8b7cff14794aea1b73e",
+  "reason": "",
+  "finishedAt": "2026-12-09T07:21:50Z",
+  "totalSeconds": 175,
+  "totalCostUsd": 0.6175
+}

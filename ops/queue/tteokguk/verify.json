@@ -1,0 +1,16 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Chart: USDA FSIS and foodsafety.gov returned 403; https://www.cdc.gov/food-safety/prevention/index.html worked (whole beef 145°F with 3 min rest, ground meat 160°F). Egg dish 160°F is from domain knowledge.",
+    "safetyNotes[1] has no color/juices cue, which fixes the doneness.visual-note finding.",
+    "safetyNotes[1] gives 145°F (63°C) with a 3 minute rest for slices and 160°F (71°C) for the ground beef substitute.",
+    "safetyNotes[2] says where to probe (a pile of slices or one thick piece) and gives 160°F (71°C) for the egg ribbons. Its wording is practical for thin slices and egg.",
+    "safetyNotes[3] covers cross-contamination from raw beef and egg.",
+    "Changed paths are only revision, safetyNotes and updatedAt, which matches the pipeline list. No speechText changed, so no audio id change is needed.",
+    "Allergens Egg, Soy, Wheat, Sesame are still correct for guk-ganjang, sesame oil and egg. The repair didn't touch them.",
+    "outside repair: steps[1].displayText still says 'until no pink remains', which is a color-only cue. Queue a separate repair to point to the safety note temperature.",
+    "outside repair: steps[4] has no doneness cue or temperature for the egg (checker warning doneness.egg). Add 'cook until the egg is set, about 1 minute' and reference 160°F.",
+    "outside repair: status is 'published', which is expected for a repair of a live recipe. The id.exists warning is expected."
+  ]
+}

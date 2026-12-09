@@ -1,0 +1,217 @@
+{
+  "id": "kongnamul-guk",
+  "schemaVersion": 1,
+  "revision": 2,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Kongnamul-guk",
+  "koreanTitle": "콩나물국",
+  "romanizedTitle": "Kongnamul-guk",
+  "summary": "A clear, refreshing Korean soup made with soybean sprouts.",
+  "categories": [
+    "stew"
+  ],
+  "servings": 2,
+  "prepMinutes": 5,
+  "cookMinutes": 13,
+  "totalMinutes": 18,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "sprouts",
+          "name": "Soybean sprouts",
+          "amount": {
+            "value": 7,
+            "unit": "oz",
+            "display": "7 oz (200 g)"
+          },
+          "prep": "Rinse well",
+          "optional": false,
+          "substituteNote": "Mung bean sprouts, but they are thinner and cook faster",
+          "koreanName": "콩나물",
+          "description": "Soybean sprouts with a crunchy stem and nutty head, larger than mung bean sprouts."
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 4,
+            "unit": "cups",
+            "display": "4 cups (960 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water, the base of the broth."
+        },
+        {
+          "id": "soup-soy",
+          "name": "Guk-ganjang (soup soy sauce)",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Regular soy sauce, though the broth turns darker",
+          "koreanName": "국간장",
+          "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 0.5,
+            "unit": "tsp",
+            "display": "1/2 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 0.5,
+            "unit": "stalk",
+            "display": "1/2 stalk"
+          },
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": "1 to 2 regular scallions or the white part of 1/4 leek",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, thicker than a regular scallion and sweet once cooked."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {
+            "value": null,
+            "unit": null,
+            "display": "To taste"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt for seasoning."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "wash",
+      "order": 1,
+      "displayText": "Rinse the sprouts under running water and remove any loose skins.",
+      "speechText": "Rinse the sprouts under running water, and remove any loose skins.",
+      "ingredientIds": [
+        "sprouts"
+      ],
+      "audioId": "kng-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "boil",
+      "order": 2,
+      "displayText": "Put 4 cups water and the sprouts in a pot, cover, and boil for 7 minutes.",
+      "speechText": "Put four cups of water and the sprouts in a pot, cover, and boil for seven minutes.",
+      "ingredientIds": [
+        "water",
+        "sprouts"
+      ],
+      "audioId": "kng-step-2",
+      "durationSeconds": 420,
+      "timerRecommended": true,
+      "temperature": "High heat",
+      "safetyNote": "If it boils over, lower the heat. Lift the lid away from your face to avoid hot steam.",
+      "media": null
+    },
+    {
+      "id": "season",
+      "order": 3,
+      "displayText": "Add 1 tbsp guk-ganjang and 1/2 tsp garlic, and boil for 3 more minutes.",
+      "speechText": "Add one tablespoon of guk-ganjang and half a teaspoon of garlic, and boil for three more minutes.",
+      "ingredientIds": [
+        "soup-soy",
+        "garlic"
+      ],
+      "audioId": "kng-step-3",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 4,
+      "displayText": "Add the scallion and season with salt to taste.",
+      "speechText": "Add the scallion and season with salt to taste.",
+      "ingredientIds": [
+        "scallion",
+        "salt"
+      ],
+      "audioId": "kng-step-4",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook kongnamul-guk, a Korean soybean sprout soup. Check your ingredients first.",
+    "speechText": "Let's cook kongnamul-guk, a Korean soybean sprout soup. Check your ingredients first.",
+    "audioId": "kng-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 7 oz soybean sprouts, 4 cups water, 1 tbsp guk-ganjang, 1/2 tsp minced garlic, 1/2 scallion, and salt to taste.",
+    "speechText": "You need seven ounces of soybean sprouts, four cups of water, one tablespoon of guk-ganjang, which is soup soy sauce, half a teaspoon of minced garlic, half a scallion, and salt to taste.",
+    "audioId": "kng-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Soy",
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "Lift the lid away from your face to avoid burns from hot steam."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/kongnamul-guk",
+      "videoId": null,
+      "titleAtReview": "Kongnamul-guk",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-10-27",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written from the YumYum Korean seed on 2026-10-27. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum content team",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-09-13T00:00:00Z",
+  "updatedAt": "2026-12-09T07:40:15Z",
+  "publishedAt": "2026-10-27T00:00:00Z",
+  "audioReviewedAt": null
+}

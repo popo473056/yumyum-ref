@@ -1,0 +1,291 @@
+{
+  "id": "gochujang-jjigae",
+  "schemaVersion": 1,
+  "revision": 2,
+  "locale": "en-US",
+  "status": "published",
+  "title": "Gochujang Jjigae",
+  "koreanTitle": "고추장찌개",
+  "romanizedTitle": "Gochujang-jjigae",
+  "summary": "A thick, sweet-spicy stew of pork, potato and tofu in a chili paste broth.",
+  "categories": [
+    "stew"
+  ],
+  "servings": 2,
+  "prepMinutes": 15,
+  "cookMinutes": 25,
+  "totalMinutes": 40,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "pork",
+          "name": "Pork belly or shoulder",
+          "amount": {
+            "value": 5,
+            "unit": "oz",
+            "display": "5 oz (140 g)"
+          },
+          "prep": "Slice into bite-size pieces",
+          "optional": false,
+          "substituteNote": "Bacon, ham, or extra tofu for a meatless version",
+          "koreanName": "돼지고기",
+          "description": "Pork with some fat, which gives the stew its richness."
+        },
+        {
+          "id": "potato",
+          "name": "Potato",
+          "amount": {
+            "value": 1,
+            "unit": "medium",
+            "display": "1 medium"
+          },
+          "prep": "Peel and cut into 3/4 inch chunks",
+          "optional": false,
+          "substituteNote": "Sweet potato, though it is sweeter",
+          "koreanName": "감자",
+          "description": "A starchy potato that turns soft and thickens the broth."
+        },
+        {
+          "id": "zucchini",
+          "name": "Zucchini",
+          "amount": {
+            "value": 0.5,
+            "unit": "medium",
+            "display": "1/2 medium"
+          },
+          "prep": "Cut into half moons",
+          "optional": false,
+          "substituteNote": "Korean zucchini (aehobak)",
+          "koreanName": "애호박",
+          "description": "Mild summer squash that cooks soft and slightly sweet."
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "amount": {
+            "value": 0.5,
+            "unit": "medium",
+            "display": "1/2 medium"
+          },
+          "prep": "Cut into wedges",
+          "optional": false,
+          "substituteNote": "Yellow or white onion",
+          "koreanName": "양파",
+          "description": "A sweet, mellow onion once it is cooked."
+        },
+        {
+          "id": "tofu",
+          "name": "Firm tofu",
+          "amount": {
+            "value": 7,
+            "unit": "oz",
+            "display": "7 oz (200 g)"
+          },
+          "prep": "Cut into 3/4 inch cubes",
+          "optional": false,
+          "substituteNote": "Medium-firm tofu",
+          "koreanName": "두부",
+          "description": "Soy curd with a soft, neutral taste that soaks up the broth."
+        },
+        {
+          "id": "gochujang",
+          "name": "Gochujang",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "고추장",
+          "description": "Korean chili paste that is spicy, sweet and savory."
+        },
+        {
+          "id": "gochugaru",
+          "name": "Gochugaru",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Mild paprika",
+          "koreanName": "고춧가루",
+          "description": "Korean chili flakes, smoky and moderately hot."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 2.5,
+            "unit": "cups",
+            "display": "2 1/2 cups (600 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Unsalted anchovy broth",
+          "koreanName": "물",
+          "description": "Plain water, the base of the broth."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 1,
+            "unit": "stalk",
+            "display": "1 stalk"
+          },
+          "prep": "Slice diagonally",
+          "optional": false,
+          "substituteNote": "Regular scallions",
+          "koreanName": "대파",
+          "description": "A large Korean green onion, sweet once cooked."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "pork",
+      "order": 1,
+      "displayText": "Cook the pork in a dry pot over medium-high heat for 3 minutes, until it turns white.",
+      "speechText": "Cook the pork in a dry pot over medium high heat for three minutes, until it turns white.",
+      "ingredientIds": [
+        "pork"
+      ],
+      "audioId": "gochujang-jjigae-step-1",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "paste",
+      "order": 2,
+      "displayText": "Stir in the gochujang, gochugaru and garlic. Fry for 1 minute.",
+      "speechText": "Stir in the gochujang, gochugaru and garlic. Fry for one minute.",
+      "ingredientIds": [
+        "gochujang",
+        "gochugaru",
+        "garlic"
+      ],
+      "audioId": "gochujang-jjigae-step-2",
+      "durationSeconds": 60,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "simmer",
+      "order": 3,
+      "displayText": "Add 2 1/2 cups water, the potato and the onion. Boil, then simmer 10 minutes, until the potato is soft.",
+      "speechText": "Add two and a half cups of water, the potato and the onion. Bring to a boil, then simmer for ten minutes, until the potato is soft.",
+      "ingredientIds": [
+        "water",
+        "potato",
+        "onion"
+      ],
+      "audioId": "gochujang-jjigae-step-3",
+      "durationSeconds": 600,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "tofu",
+      "order": 4,
+      "displayText": "Add the zucchini and tofu. Simmer 5 minutes.",
+      "speechText": "Add the zucchini and tofu. Simmer for five minutes.",
+      "ingredientIds": [
+        "zucchini",
+        "tofu"
+      ],
+      "audioId": "gochujang-jjigae-step-4",
+      "durationSeconds": 300,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 5,
+      "displayText": "Add the scallion and cook 1 minute. The broth should be thick and red.",
+      "speechText": "Add the scallion and cook for one minute. The broth should be thick and red.",
+      "ingredientIds": [
+        "scallion"
+      ],
+      "audioId": "gochujang-jjigae-step-5",
+      "durationSeconds": 60,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook gochujang jjigae, a stew with chili paste. Check your ingredients first.",
+    "speechText": "Let's cook gochujang jjigae, a stew with chili paste. Check your ingredients first.",
+    "audioId": "gochujang-jjigae-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 5 oz pork, 1 potato, 1/2 zucchini, 1/2 onion, 7 oz tofu, 2 tbsp gochujang, 1 tsp gochugaru, 1 tsp garlic, 2 1/2 cups water, and 1 scallion.",
+    "speechText": "You need five ounces of pork, a potato, half a zucchini, half an onion, seven ounces of tofu, two tablespoons of gochujang chili paste, gochugaru, garlic, two and a half cups of water, scallion.",
+    "audioId": "gochujang-jjigae-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Soy",
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "Fatty pork can splatter while it cooks. Stand back and use a pot with a lid nearby.",
+    "Once simmered, take the pot off the heat. Check the largest pork piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes. Wash hands, board and knife in hot soapy water after raw pork."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/gochujang-jjigae",
+      "videoId": null,
+      "titleAtReview": "Gochujang Jjigae",
+      "creatorAtReview": "YumYum content team",
+      "watchedAt": "2026-11-02",
+      "usage": "original",
+      "rightsStatus": "approved",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "popo473056",
+  "cookTestedAt": null,
+  "rightsStatus": "approved",
+  "createdAt": "2026-11-02T00:00:00Z",
+  "updatedAt": "2026-12-09T07:46:38Z",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "audioReviewedAt": null
+}

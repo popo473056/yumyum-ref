@@ -1,0 +1,25 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "safetyNotes[1]",
+      "problem": "\"Check the largest pork piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes.\" This is correct and fixes the finding. It doesn't say where to probe, which my earlier fix asked for (center of the piece). It also doesn't say to rest before eating. These are minor wording gaps.",
+      "fix": "Optional: \"...Check that the center of the largest pork piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes before eating.\"",
+      "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+    }
+  ],
+  "checked": [
+    "Chart: the FSIS and foodsafety.gov URLs returned 403. https://www.cdc.gov/food-safety/prevention/index.html worked: whole pork cuts 145°F with a 3 minute rest, ground pork 160°F.",
+    "Previous issue: safetyNotes[1] now states the 145°F (63°C) target, says to measure after the stew has simmered with the pot off the heat, and gives the 3 minute rest. It also covers washing hands, the board and the knife. The color/juices cue is gone. Fixed.",
+    "Changed paths match the pipeline list exactly: revision (1 to 2), safetyNotes[1], updatedAt. Every other field is identical to the original.",
+    "Re-ran the checker output: ok true, only the expected id.exists warning.",
+    "The 145°F reading is taken after more than 18 minutes of simmering, so it is true when the cook reads it. Bite-size pieces are practical to probe if the cook picks the largest one.",
+    "Allergens Soy and Wheat are correct for gochujang and tofu (the repair did not touch them).",
+    "outside repair: steps[0].displayText says \"until it turns white\". This is a color cue, but it is only a browning step, not the finish, and the thermometer note covers doneness. Queue a separate wording repair if wanted.",
+    "outside repair: ingredientGroups[0].ingredients[8].substituteNote \"Unsalted anchovy broth\" adds Fish, and fish is not in allergens.",
+    "outside repair: ingredientGroups[0].ingredients[0].substituteNote lists \"Bacon, ham\". These are cured pork and the recipe doesn't explain the doneness or salt difference.",
+    "outside repair: steps[0].temperature says \"Medium heat\" while the displayText says medium-high.",
+    "outside repair: ingredientSpeech.speechText omits the amounts for gochugaru, garlic and scallion, and the displayText has them.",
+    "outside repair: the source url is a yumyum.example URL, and the sources review note says the recipe is not cook-tested."
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "id": "janchi-guksu",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "draft",
+  "title": "Janchi-guksu (Banquet Noodles)",
+  "koreanTitle": "잔치국수",
+  "romanizedTitle": "Janchi-guksu",
+  "summary": "Thin wheat noodles in a clear kelp and shiitake broth, topped with sauteed zucchini and carrot, seaweed and sesame.",
+  "categories": ["stew", "snack"],
+  "servings": 2,
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "totalMinutes": 50,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "broth",
+      "order": 1,
+      "title": "Broth",
+      "ingredients": [
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {"value": 5, "unit": "cups", "display": "5 cups (1200 ml)"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water for the broth. Classic janchi-guksu often uses anchovy stock; this version uses kelp and shiitake instead so it is fully vegan."
+        },
+        {
+          "id": "kelp",
+          "name": "Dried kelp (dasima)",
+          "amount": {"value": 1, "unit": "piece", "display": "1 piece (4 inch / 10 cm square)"},
+          "prep": "Wipe with a damp cloth, do not wash off the white powder",
+          "optional": false,
+          "substituteNote": "Kombu, the Japanese dried kelp, is a close match and is sold in most US supermarkets. The broth tastes almost the same.",
+          "koreanName": "다시마",
+          "description": "Thick dried sea kelp that gives the broth a clean, savory depth. It is lifted out before it turns bitter."
+        },
+        {
+          "id": "shiitake",
+          "name": "Dried shiitake mushrooms",
+          "amount": {"value": 3, "unit": "pieces", "display": "3 pieces"},
+          "prep": "Rinse quickly",
+          "optional": false,
+          "substituteNote": "Fresh shiitake work for the topping, but the broth will be milder and less savory.",
+          "koreanName": "건표고버섯",
+          "description": "Dried mushrooms that flavor the broth with a deep, meaty taste and are then sliced as a topping."
+        }
+      ]
+    },
+    {
+      "id": "toppings",
+      "order": 2,
+      "title": "Noodles and toppings",
+      "ingredients": [
+        {
+          "id": "noodle-water",
+          "name": "Water for the noodles",
+          "amount": {"value": 8, "unit": "cups", "display": "8 cups (1920 ml)"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water for boiling the noodles in a separate pot so the broth stays clear."
+        },
+        {
+          "id": "somyeon",
+          "name": "Somyeon (thin wheat noodles)",
+          "amount": {"value": 8, "unit": "oz", "display": "8 oz (225 g)"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Japanese somen are nearly identical. Angel hair pasta also works but is thicker and chewier.",
+          "koreanName": "소면",
+          "description": "Very thin, dried wheat noodles that cook in a few minutes and turn soft and slippery."
+        },
+        {
+          "id": "zucchini",
+          "name": "Zucchini",
+          "amount": {"value": 1, "unit": "small", "display": "1 small"},
+          "prep": "Cut into thin matchsticks",
+          "optional": false,
+          "substituteNote": "Korean zucchini (aehobak) is sweeter and firmer. Regular zucchini is fine.",
+          "koreanName": "애호박",
+          "description": "Mild, tender summer squash that is lightly sauteed for the topping."
+        },
+        {
+          "id": "carrot",
+          "name": "Carrot",
+          "amount": {"value": 1, "unit": "small", "display": "1 small"},
+          "prep": "Peel and cut into thin matchsticks",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "당근",
+          "description": "A sweet orange root vegetable that adds color and crunch."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {"value": 2, "unit": "stalks", "display": "2 stalks"},
+          "prep": "Slice thinly",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "대파",
+          "description": "Green onion that adds a fresh, mild bite as a garnish."
+        },
+        {
+          "id": "gim",
+          "name": "Roasted seaweed (gim)",
+          "amount": {"value": 1, "unit": "sheet", "display": "1 sheet"},
+          "prep": "Crumble or cut into thin strips",
+          "optional": false,
+          "substituteNote": "Plain roasted nori sheets work. Choose unseasoned nori if you can.",
+          "koreanName": "김",
+          "description": "Thin roasted seaweed sheet that adds a toasty, salty ocean flavor on top."
+        }
+      ]
+    },
+    {
+      "id": "seasoning",
+      "order": 3,
+      "title": "Seasoning",
+      "ingredients": [
+        {
+          "id": "soup-soy",
+          "name": "Guk-ganjang (soup soy sauce)",
+          "amount": {"value": 1, "unit": "tbsp", "display": "1 tbsp"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Regular soy sauce (jin-ganjang) is darker and sweeter. Use 2 tsp, taste the broth, and add a pinch of salt if it needs more. Expect a browner broth.",
+          "koreanName": "국간장",
+          "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups. It is the main seasoning of the broth."
+        },
+        {
+          "id": "salt",
+          "name": "Salt",
+          "amount": {"value": 0.5, "unit": "tsp", "display": "1/2 tsp"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Kosher salt or sea salt",
+          "koreanName": "소금",
+          "description": "Plain salt that rounds out the broth and the vegetables."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {"value": 1, "unit": "tsp", "display": "1 tsp"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic that adds a gentle sharp note to the broth."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {"value": 1, "unit": "tbsp", "display": "1 tbsp"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds, used to saute the vegetables."
+        },
+        {
+          "id": "sesame",
+          "name": "Toasted sesame seeds",
+          "amount": {"value": 1, "unit": "tsp", "display": "1 tsp"},
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "통깨",
+          "description": "Whole sesame seeds with a nutty taste, sprinkled on top."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "start-broth",
+      "order": 1,
+      "displayText": "Put 5 cups water, the kelp and the dried shiitake in a pot. Bring to a boil over medium-high heat.",
+      "speechText": "Put five cups of water, the kelp and the dried shiitake in a pot. Bring to a boil over medium-high heat.",
+      "ingredientIds": ["water", "kelp", "shiitake"],
+      "audioId": "janchi-guksu-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Medium-high heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "simmer-kelp",
+      "order": 2,
+      "displayText": "Lower the heat to medium-low and simmer 10 minutes so the kelp and mushrooms flavor the water.",
+      "speechText": "Lower the heat to medium-low and simmer for ten minutes, so the kelp and mushrooms flavor the water.",
+      "ingredientIds": ["kelp", "shiitake"],
+      "audioId": "janchi-guksu-step-2",
+      "durationSeconds": 600,
+      "timerRecommended": true,
+      "temperature": "Medium-low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "remove-kelp",
+      "order": 3,
+      "displayText": "Lift out the kelp with tongs, then simmer the mushrooms 10 more minutes.",
+      "speechText": "Lift out the kelp with tongs, then simmer the mushrooms for ten more minutes.",
+      "ingredientIds": ["kelp", "shiitake"],
+      "audioId": "janchi-guksu-step-3",
+      "durationSeconds": 600,
+      "timerRecommended": true,
+      "temperature": "Medium-low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "season-broth",
+      "order": 4,
+      "displayText": "Remove the mushrooms and squeeze them dry. Stir 1 tbsp guk-ganjang, 1/2 tsp salt and 1 tsp garlic into the broth. Keep it warm on low.",
+      "speechText": "Remove the mushrooms and squeeze them dry. Stir one tablespoon of guk-ganjang, half a teaspoon of salt and one teaspoon of garlic into the broth. Keep it warm on low.",
+      "ingredientIds": ["shiitake", "soup-soy", "salt", "garlic"],
+      "audioId": "janchi-guksu-step-4",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Low heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "cut",
+      "order": 5,
+      "displayText": "Cut the mushroom caps into thin strips and discard the tough stems. Slice the scallions.",
+      "speechText": "Cut the mushroom caps into thin strips and discard the tough stems. Slice the scallions.",
+      "ingredientIds": ["shiitake", "scallion"],
+      "audioId": "janchi-guksu-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "saute",
+      "order": 6,
+      "displayText": "Heat 1 tbsp sesame oil in a pan. Stir the zucchini, carrot and mushrooms for 3 minutes until just tender.",
+      "speechText": "Heat one tablespoon of sesame oil in a pan. Stir the zucchini, carrot and mushrooms for three minutes, until just tender.",
+      "ingredientIds": ["sesame-oil", "zucchini", "carrot", "shiitake"],
+      "audioId": "janchi-guksu-step-6",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "boil-noodles",
+      "order": 7,
+      "displayText": "Boil 8 cups water in a second pot. Add the noodles and cook 4 minutes, stirring once or twice.",
+      "speechText": "Boil eight cups of water in a second pot. Add the noodles and cook for four minutes, stirring once or twice.",
+      "ingredientIds": ["noodle-water", "somyeon"],
+      "audioId": "janchi-guksu-step-7",
+      "durationSeconds": 240,
+      "timerRecommended": true,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "rinse",
+      "order": 8,
+      "displayText": "Drain the noodles and rinse in cold water, rubbing gently, until they feel cool and no longer slippery. Drain well.",
+      "speechText": "Drain the noodles and rinse them in cold water, rubbing gently, until they feel cool and no longer slippery. Drain well.",
+      "ingredientIds": ["somyeon"],
+      "audioId": "janchi-guksu-step-8",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "assemble",
+      "order": 9,
+      "displayText": "Divide the noodles between 2 bowls. Top with the vegetables, then ladle in the hot broth.",
+      "speechText": "Divide the noodles between two bowls. Top with the vegetables, then ladle in the hot broth.",
+      "ingredientIds": ["somyeon", "zucchini", "carrot", "shiitake"],
+      "audioId": "janchi-guksu-step-9",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "garnish",
+      "order": 10,
+      "displayText": "Finish with the seaweed, scallions and sesame seeds. Serve right away.",
+      "speechText": "Finish with the seaweed, scallions and sesame seeds. Serve right away.",
+      "ingredientIds": ["gim", "scallion", "sesame"],
+      "audioId": "janchi-guksu-step-10",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook janchi-guksu, a Korean banquet noodle soup. Check your ingredients first.",
+    "speechText": "Let's cook janchi-guksu, a Korean banquet noodle soup. Check your ingredients first.",
+    "audioId": "janchi-guksu-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need water, kelp, dried shiitake, somyeon noodles, zucchini, carrot, scallions, seaweed, guk-ganjang, salt, garlic, sesame oil, and sesame seeds.",
+    "speechText": "You need water, kelp, dried shiitake, somyeon noodles, zucchini, carrot, scallions, seaweed, guk-ganjang, which is soup soy sauce, salt, garlic, sesame oil, and sesame seeds.",
+    "audioId": "janchi-guksu-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": ["Soy", "Wheat", "Sesame"],
+  "safetyNotes": [
+    "Boiling broth and noodle water can scald. Lower food in slowly and drain away from your body.",
+    "Soy sauce and noodles contain wheat. Check the labels of the soy sauce and noodles to confirm they are vegan."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/janchi-guksu",
+      "videoId": null,
+      "titleAtReview": "Janchi-guksu (Banquet Noodles)",
+      "creatorAtReview": "YumYum recipe agent",
+      "watchedAt": "2026-12-09",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "Drafted by the YumYum recipe agent on 2026-12-09. Not cook-tested; quantities, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum recipe agent",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-12-09T07:47:44Z",
+  "updatedAt": "2026-12-09T07:49:36Z",
+  "publishedAt": null,
+  "audioReviewedAt": null
+}

@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "audio.id",
+      "path": "steps[4].audioId",
+      "message": "audio id must be 'samgyetang-step-5', got 'samgyetang-r2-step-5'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[5].audioId",
+      "message": "audio id must be 'samgyetang-step-6', got 'samgyetang-r2-step-6'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[6].audioId",
+      "message": "audio id must be 'samgyetang-step-7', got 'samgyetang-r2-step-7'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[7].audioId",
+      "message": "audio id must be 'samgyetang-step-8', got 'samgyetang-r2-step-8'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[8].audioId",
+      "message": "audio id must be 'samgyetang-step-9', got 'samgyetang-step-6'"
+    },
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'samgyetang' already exists in the seed bundle"
+    }
+  ]
+}

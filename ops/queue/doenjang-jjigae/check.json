@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "allergens.note-mismatch",
+      "path": "safetyNotes",
+      "message": "safetyNotes mention wheat but allergens does not list Wheat"
+    },
+    {
+      "rule": "audio.id",
+      "path": "introSpeech.audioId",
+      "message": "audio id must be 'doenjang-jjigae-intro', got 'djj-intro'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "ingredientSpeech.audioId",
+      "message": "audio id must be 'doenjang-jjigae-ingredients', got 'djj-ingredients'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[0].audioId",
+      "message": "audio id must be 'doenjang-jjigae-step-1', got 'djj-step-1'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[1].audioId",
+      "message": "audio id must be 'doenjang-jjigae-step-2', got 'djj-step-2'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[2].audioId",
+      "message": "audio id must be 'doenjang-jjigae-step-3', got 'djj-step-3'"
+    },
+    {
+      "rule": "audio.id",
+      "path": "steps[3].audioId",
+      "message": "audio id must be 'doenjang-jjigae-step-4', got 'djj-step-4'"
+    },
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'doenjang-jjigae' already exists in the seed bundle"
+    }
+  ]
+}

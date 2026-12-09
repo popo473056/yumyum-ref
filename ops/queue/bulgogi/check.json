@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "audio.id",
+      "path": "steps[3].audioId",
+      "message": "audio id must be 'bulgogi-step-4', got 'bulgogi-r2-step-4'"
+    },
+    {
+      "rule": "id.exists",
+      "path": "id",
+      "message": "id 'bulgogi' already exists in the seed bundle"
+    }
+  ]
+}

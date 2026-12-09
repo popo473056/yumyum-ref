@@ -6,7 +6,7 @@
   "status": "draft",
   "title": "Kimchi-jeon (Kimchi Pancake)",
   "koreanTitle": "김치전",
-  "romanizedTitle": "Kimchi-jeon",
+  "romanizedTitle": "Gimchi-jeon",
   "summary": "Crisp pan-fried pancakes made from a flour batter, sour kimchi and scallions, served with a soy vinegar dipping sauce.",
   "categories": [
     "snack",
@@ -32,7 +32,7 @@
             "unit": "oz",
             "display": "8 oz (224 g)"
           },
-          "prep": "Squeeze lightly and chop into 1/2 inch (1 cm) pieces",
+          "prep": "Squeeze lightly after measuring the juice, then chop into 1/2 inch (1 cm) pieces",
           "optional": false,
           "substituteNote": "No honest substitute. Well-fermented, store-bought kimchi works best; fresh kimchi tastes less tangy and the pancake will be milder.",
           "koreanName": "김치",
@@ -46,7 +46,7 @@
             "unit": "cup",
             "display": "1/4 cup (60 ml)"
           },
-          "prep": "Take from the kimchi jar",
+          "prep": "Measure from the kimchi jar before squeezing the kimchi",
           "optional": false,
           "substituteNote": "Extra water plus 1/2 tsp rice vinegar; the pancake will be paler and less spicy.",
           "koreanName": "김칫국물",
@@ -62,7 +62,7 @@
           },
           "prep": null,
           "optional": false,
-          "substituteNote": "Korean pancake mix (buchimgaru) works one for one and is a little crispier.",
+          "substituteNote": "Korean pancake mix (buchimgaru) works one for one and is a little crispier. It is already seasoned, and some brands contain egg or soy, so check the label.",
           "koreanName": "밀가루",
           "description": "Plain wheat flour that holds the pancake together."
         },
@@ -105,16 +105,16 @@
           "prep": "Cut into 1 inch (2.5 cm) pieces",
           "optional": false,
           "substituteNote": null,
-          "koreanName": "대파",
+          "koreanName": "쪽파",
           "description": "Mild green onions that add freshness and sweetness."
         },
         {
           "id": "oil",
           "name": "Neutral cooking oil",
           "amount": {
-            "value": 3,
+            "value": 4,
             "unit": "tbsp",
-            "display": "3 tbsp"
+            "display": "4 tbsp"
           },
           "prep": null,
           "optional": false,
@@ -176,13 +176,13 @@
   ],
   "steps": [
     {
-      "id": "chop",
+      "id": "kimchi-prep",
       "order": 1,
-      "displayText": "Chop the kimchi into small pieces and cut the scallions into 1 inch (2.5 cm) lengths.",
-      "speechText": "Chop the kimchi into small pieces and cut the scallions into one inch lengths.",
+      "displayText": "Measure 1/4 cup (60 ml) kimchi juice from the jar. Squeeze the kimchi lightly, then chop it into 1/2 inch (1 cm) pieces.",
+      "speechText": "Measure a quarter cup of kimchi juice from the jar. Squeeze the kimchi lightly, then chop it into half inch pieces.",
       "ingredientIds": [
         "kimchi",
-        "scallion"
+        "kimchi-juice"
       ],
       "audioId": "kimchi-jeon-step-1",
       "durationSeconds": null,
@@ -192,14 +192,12 @@
       "media": null
     },
     {
-      "id": "dip",
+      "id": "chop",
       "order": 2,
-      "displayText": "Stir the soy sauce, rice vinegar and sesame oil in a small bowl. Set it aside.",
-      "speechText": "Stir the soy sauce, rice vinegar and sesame oil in a small bowl. Set it aside.",
+      "displayText": "Cut the scallions into 1 inch (2.5 cm) lengths.",
+      "speechText": "Cut the scallions into one inch lengths.",
       "ingredientIds": [
-        "soy-sauce",
-        "vinegar",
-        "sesame-oil"
+        "scallion"
       ],
       "audioId": "kimchi-jeon-step-2",
       "durationSeconds": null,
@@ -209,15 +207,14 @@
       "media": null
     },
     {
-      "id": "batter",
+      "id": "dip",
       "order": 3,
-      "displayText": "Whisk the flour, cold water, kimchi juice and sugar until smooth and thin, like heavy cream.",
-      "speechText": "Whisk the flour, cold water, kimchi juice and sugar until smooth and thin, like heavy cream.",
+      "displayText": "Stir the soy sauce, rice vinegar and sesame oil in a small bowl. Set it aside.",
+      "speechText": "Stir the soy sauce, rice vinegar and sesame oil in a small bowl. Set it aside.",
       "ingredientIds": [
-        "flour",
-        "water",
-        "kimchi-juice",
-        "sugar"
+        "soy-sauce",
+        "vinegar",
+        "sesame-oil"
       ],
       "audioId": "kimchi-jeon-step-3",
       "durationSeconds": null,
@@ -227,13 +224,15 @@
       "media": null
     },
     {
-      "id": "fold",
+      "id": "batter",
       "order": 4,
-      "displayText": "Fold the chopped kimchi and scallions into the batter. Do not overmix.",
-      "speechText": "Fold the chopped kimchi and scallions into the batter. Do not overmix.",
+      "displayText": "Whisk the flour, cold water, kimchi juice and sugar until smooth and thin, like heavy cream.",
+      "speechText": "Whisk the flour, cold water, kimchi juice and sugar until smooth and thin, like heavy cream.",
       "ingredientIds": [
-        "kimchi",
-        "scallion"
+        "flour",
+        "water",
+        "kimchi-juice",
+        "sugar"
       ],
       "audioId": "kimchi-jeon-step-4",
       "durationSeconds": null,
@@ -243,70 +242,114 @@
       "media": null
     },
     {
-      "id": "heat",
+      "id": "fold",
       "order": 5,
+      "displayText": "Fold the chopped kimchi and scallions into the batter. Do not overmix.",
+      "speechText": "Fold the chopped kimchi and scallions into the batter. Do not overmix.",
+      "ingredientIds": [
+        "kimchi",
+        "scallion"
+      ],
+      "audioId": "kimchi-jeon-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "heat",
+      "order": 6,
       "displayText": "Heat 1 tbsp oil in a 10 inch (25 cm) nonstick skillet until it shimmers.",
       "speechText": "Heat one tablespoon of oil in a ten inch nonstick skillet until it shimmers.",
       "ingredientIds": [
         "oil"
       ],
-      "audioId": "kimchi-jeon-step-5",
+      "audioId": "kimchi-jeon-step-6",
       "durationSeconds": null,
       "timerRecommended": false,
-      "temperature": "Medium-high heat",
-      "safetyNote": "Hot oil can splatter. Pour the batter in away from you.",
+      "temperature": "Medium heat",
+      "safetyNote": "Hot oil can splatter. Keep water droplets out of the pan.",
       "media": null
     },
     {
       "id": "fry-first-side",
-      "order": 6,
-      "displayText": "Pour in half the batter and spread it thin. Cook without moving it for 3 minutes, until the edges are crisp.",
-      "speechText": "Pour in half the batter and spread it thin. Cook without moving it for three minutes, until the edges are crisp.",
+      "order": 7,
+      "displayText": "Pour in half the batter and spread it thin. Cook untouched for 3 minutes until golden and crisp. Lower the heat if it browns faster.",
+      "speechText": "Pour in half the batter and spread it thin. Cook untouched for three minutes until golden and crisp. Lower the heat if it browns faster.",
       "ingredientIds": [],
-      "audioId": "kimchi-jeon-step-6",
+      "audioId": "kimchi-jeon-step-7",
       "durationSeconds": 180,
       "timerRecommended": true,
-      "temperature": "Medium-high heat",
-      "safetyNote": null,
+      "temperature": "Medium to medium-high heat",
+      "safetyNote": "Pour the batter in toward the far side of the pan, away from you, so the oil does not splatter.",
       "media": null
     },
     {
       "id": "flip",
-      "order": 7,
-      "displayText": "Drizzle 1 tbsp oil around the edge, flip the pancake and cook the second side for 3 minutes until golden.",
-      "speechText": "Drizzle one tablespoon of oil around the edge, flip the pancake and cook the second side for three minutes until golden.",
+      "order": 8,
+      "displayText": "Drizzle 1 tbsp oil around the edge, flip the pancake and cook the second side for 3 minutes until golden and crisp.",
+      "speechText": "Drizzle one tablespoon of oil around the edge, flip the pancake and cook the second side for three minutes until golden and crisp.",
       "ingredientIds": [
         "oil"
       ],
-      "audioId": "kimchi-jeon-step-7",
+      "audioId": "kimchi-jeon-step-8",
       "durationSeconds": 180,
       "timerRecommended": true,
-      "temperature": "Medium-high heat",
+      "temperature": "Medium to medium-high heat",
       "safetyNote": "Flip with a wide spatula, keeping your hand back from the oil.",
       "media": null
     },
     {
       "id": "second",
-      "order": 8,
-      "displayText": "Cook the rest of the batter the same way with the last 1 tbsp oil. Cut into wedges.",
-      "speechText": "Cook the rest of the batter the same way with the last tablespoon of oil. Cut into wedges.",
+      "order": 9,
+      "displayText": "Move the first pancake to a plate. Wipe the pan, heat 1 tbsp oil on medium heat and pour in the rest of the batter.",
+      "speechText": "Move the first pancake to a plate. Wipe the pan, heat one tablespoon of oil on medium heat and pour in the rest of the batter.",
       "ingredientIds": [
         "oil"
       ],
-      "audioId": "kimchi-jeon-step-8",
+      "audioId": "kimchi-jeon-step-9",
       "durationSeconds": null,
       "timerRecommended": false,
-      "temperature": "Medium-high heat",
+      "temperature": "Medium heat",
+      "safetyNote": "Hot oil can splatter. Pour the batter in toward the far side of the pan, away from you.",
+      "media": null
+    },
+    {
+      "id": "second-first-side",
+      "order": 10,
+      "displayText": "Cook the second pancake untouched for 3 minutes until golden and crisp. Lower the heat if it browns faster.",
+      "speechText": "Cook the second pancake untouched for three minutes until golden and crisp. Lower the heat if it browns faster.",
+      "ingredientIds": [],
+      "audioId": "kimchi-jeon-step-10",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium to medium-high heat",
       "safetyNote": null,
       "media": null
     },
     {
+      "id": "second-flip",
+      "order": 11,
+      "displayText": "Drizzle 1 tbsp oil around the edge, flip the pancake and cook the second side for 3 minutes until golden and crisp.",
+      "speechText": "Drizzle one tablespoon of oil around the edge, flip the pancake and cook the second side for three minutes until golden and crisp.",
+      "ingredientIds": [
+        "oil"
+      ],
+      "audioId": "kimchi-jeon-step-11",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "Medium to medium-high heat",
+      "safetyNote": "Flip with a wide spatula, keeping your hand back from the oil.",
+      "media": null
+    },
+    {
       "id": "serve",
-      "order": 9,
-      "displayText": "Serve hot with the dipping sauce.",
-      "speechText": "Serve hot with the dipping sauce.",
+      "order": 12,
+      "displayText": "Cut both pancakes into wedges and serve hot with the dipping sauce.",
+      "speechText": "Cut both pancakes into wedges and serve hot with the dipping sauce.",
       "ingredientIds": [],
-      "audioId": "kimchi-jeon-step-9",
+      "audioId": "kimchi-jeon-step-12",
       "durationSeconds": null,
       "timerRecommended": false,
       "temperature": null,
@@ -315,8 +358,8 @@
     }
   ],
   "introSpeech": {
-    "displayText": "Let's cook kimchi-jeon, a Korean kimchi pancake. Check your ingredients first.",
-    "speechText": "Let's cook kimchi-jeon, a Korean kimchi pancake. Check your ingredients first.",
+    "displayText": "Let's cook gimchi-jeon, a Korean kimchi pancake. Check your ingredients first.",
+    "speechText": "Let's cook gimchi-jeon, a Korean kimchi pancake. Check your ingredients first.",
     "audioId": "kimchi-jeon-intro"
   },
   "ingredientSpeech": {
@@ -355,7 +398,7 @@
   "cookTestedAt": null,
   "rightsStatus": "pending",
   "createdAt": "2026-12-09T08:30:15Z",
-  "updatedAt": "2026-12-09T08:30:15Z",
+  "updatedAt": "2026-12-09T08:31:33Z",
   "publishedAt": null,
   "audioReviewedAt": null
 }

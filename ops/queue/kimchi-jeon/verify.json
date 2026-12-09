@@ -1,0 +1,26 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "steps[3].displayText",
+      "problem": "\"smooth and thin, like heavy cream\": 4.5 oz (126 g) flour in about 1/2 cup (120 ml) of water and kimchi juice makes a batter thicker than heavy cream. It is closer to thin crepe or pancake batter. This is a minor wording note, not a blocker.",
+      "fix": "Reword to \"smooth and pourable, like thin pancake batter\" and update speechText to match. Or keep it as is and let the cook test cook it.",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Food safety chart: foodsafety.gov and fsis.usda.gov returned 403. cdc.gov loaded but has no egg-dish line, so I used chart values from memory (chart not fetched). The recipe has no meat, fish or egg, so no doneness temperature is needed.",
+    "Checker re-read: ok true, no errors or warnings.",
+    "Previous issue romanizedTitle: now Gimchi-jeon, and introSpeech uses gimchi-jeon. Fixed.",
+    "Previous issue scallion koreanName: now 쪽파. Fixed.",
+    "Previous issue oil: now 4 tbsp, with 1 tbsp to heat and 1 tbsp to drizzle for each pancake. Step 9 wipes the pan and reheats 1 tbsp. Totals add up. Fixed.",
+    "Previous issue splatter warning: step 6 says \"Hot oil can splatter. Keep water droplets out of the pan.\" and step 7 has the pour-away warning. Fixed.",
+    "Previous issue kimchi prep: step 1 now measures the juice, squeezes and chops, and the speechText matches. Fixed.",
+    "Previous issue heat levels: medium heat to heat the oil, medium to medium-high for frying, \"lower the heat if it browns faster\", and \"golden and crisp\". Fixed.",
+    "Previous issue buchimgaru substituteNote: now says it is already seasoned and that some brands contain egg or soy, so check the label. Fixed.",
+    "Allergens: Wheat (flour, soy sauce), Soy, Sesame (sesame oil), Fish and Shellfish (kimchi label warning). I found no missing entries. The buchimgaru egg risk is covered by the label warning in substituteNote.",
+    "Names: 김치전 romanizes to gimchi-jeon under Revised Romanization. Ingredient Korean names are correct: 김치, 김칫국물, 밀가루, 찬물, 설탕, 쪽파, 식용유, 간장, 식초, 참기름.",
+    "Plausibility: 126 g flour is about 4.5 oz and 160 ml is about 2/3 cup. Prep 10 plus cook 15 equals total 25. Four oil tbsp are used across steps 6, 8, 9 and 11. Every ingredient is used, the step order is sensible, and timers sit only on the waiting steps.",
+    "Speech text matches display text with numbers in words. Contract fields are correct: draft status, pending rights, original source, cookTestedAt null, audio ids in the new-recipe pattern. The default profile has no forbidden ingredients."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Food safety chart: the CDC page https://www.cdc.gov/food-safety/prevention/index.html worked and gives 145°F for fish. The FSIS and foodsafety.gov URLs both returned HTTP 403.",
+    "Previous issue, steps[0] cut size: ingredient prep and step 1 now both say 4 pieces about 2 inches (5 cm) wide, bones in. speechText matches. Fixed.",
+    "Previous issue, doneness step: the simmer is step 6 and the thermometer check is its own step 7. It says to probe the thickest part of the thickest piece, away from bone. It gives 145°F (63°C) and says to simmer covered 2 more minutes if low. speechText matches. Fixed. Fish has no rest time on the chart, so none is needed.",
+    "Previous issue, step 1 safetyNote: it now carries the separate board and knife and hand-washing wording. The step 5 note is kept. Fixed.",
+    "Previous issue, chili substituteNote: it now reads 'Serrano is the closest in heat. Jalapeno is milder.' Fixed.",
+    "Step 5 only adds raw fish and gives no doneness claim. The 145°F reading sits on step 7, where the fish can be measured.",
+    "The step 6 splatter warning and the cross-contamination notes are present. Color and juices are not relied on anywhere.",
+    "Allergens Fish, Soy and Wheat are correct. Soy sauce and gochujang give soy and wheat. The label warning for brand-dependent allergens is present. The sriracha-and-miso substitute adds soy, which is already listed.",
+    "Romanization: 고등어조림 gives go-deung-eo-jo-rim, so godeungeo-jorim matches. Korean ingredient names (고등어, 무, 양파, 대파, 청양고추, 고춧가루, 고추장, 진간장, 설탕, 다진 마늘, 생강, 맛술, 물) are correct.",
+    "Quantities for 4 servings are plausible (1 lb fish, 2 tbsp gochugaru, 3 tbsp soy sauce, 1 tbsp sugar, 1 1/2 cups water). Metric conversions are present. 15 + 35 = 50 minutes. Step times (10, 15, 2, plus boil and check) fit within cook time.",
+    "Step order is sensible and every ingredient is used. Timers appear only on waiting steps (4, 6, 8). speechText matches displayText.",
+    "Profile has no forbidden ingredients. Contract fields are correct: status draft, rightsStatus pending, source type original, cookTestedAt null, audio ids in the new-recipe format. The checker re-run was not needed because check.json is ok with no warnings."
+  ]
+}

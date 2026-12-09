@@ -89,6 +89,8 @@ def main():
     if len(sys.argv) not in (2, 4) or (len(sys.argv) == 4 and sys.argv[2] != "--note"):
         raise SystemExit('usage: python3.13 ops/approve.py <recipe-id> [--note "how the decision reached this terminal"]')
     rid = sys.argv[1]
+    if not sys.stdin.isatty():
+        raise SystemExit("approval needs a person typing at a terminal; piped or scripted input is refused")
     approver = subprocess.run(["git", "config", "user.name"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if not approver:
         raise SystemExit("set git config user.name first; it is recorded as the approver")

@@ -3,7 +3,7 @@
   "mode": "add",
   "profile": "ops/profiles/default.json",
   "model": "sonnet",
-  "status": "running",
+  "status": "ready_for_human",
   "startedAt": "2026-12-09T08:30:15Z",
   "stages": [
     {
@@ -34,9 +34,216 @@
       "ok": true,
       "errors": 0,
       "warnings": 0
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T08:30:55Z",
+      "end": "2026-12-09T08:31:33Z",
+      "seconds": 38.0,
+      "model": "sonnet",
+      "total_cost_usd": 0.0883553,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 4593,
+        "cache_creation_input_tokens": 9575,
+        "cache_read_input_tokens": 29460
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "path": "romanizedTitle",
+            "problem": "\"Kimchi-jeon\" is not Revised Romanization of 김치전. RR writes ㄱ as g before a vowel and ㅊ as ch, so 김치 is \"gimchi\". The checker doesn't catch this.",
+            "fix": "Set romanizedTitle to \"Gimchi-jeon\". Also use \"gimchi-jeon\" in introSpeech.displayText and speechText, or keep \"kimchi\" only as the English loanword and say so. Keep \"Kimchi-jeon (Kimchi Pancake)\" as the English title if the editor wants the familiar spelling.",
+            "source": "Revised Romanization of Korean"
+          },
+          {
+            "path": "ingredientGroups[0].ingredients[5].koreanName",
+            "problem": "Scallions are given as \"대파\", which is the large Korean leek-like green onion. The recipe says \"Scallions\" and describes mild green onions cut into 1 inch pieces. That fits 쪽파, not 대파.",
+            "fix": "Change koreanName to \"쪽파\". Or rename the ingredient \"Korean large green onion (daepa) or scallions\" and keep 대파, adjusting the amount to 1 stalk.",
+            "source": "domain knowledge"
+          },
+          {
+            "path": "steps[7].displayText",
+            "problem": "\"Cook the rest of the batter the same way with the last 1 tbsp oil.\" The first pancake used 1 tbsp to heat the pan and 1 tbsp to drizzle at the flip. \"The same way\" with only 1 tbsp left for the whole second pancake is contradictory, and the 3 tbsp total is short for two pancakes.",
+            "fix": "Either raise the oil to 4 tbsp (1 tbsp heat and 1 tbsp drizzle for each pancake) and reword step 8 to \"Wipe the pan, heat 1 tbsp oil and cook the rest of the batter the same way, drizzling 1 tbsp oil at the flip.\" Or use 2 tbsp total with 1/2 tbsp each time. Update the amounts, ingredient speech and speechText to match.",
+            "source": "domain knowledge"
+          },
+          {
+            "path": "steps[4].safetyNote",
+            "problem": "\"Pour the batter in away from you.\" Step 5 only heats the oil. The batter is poured in step 6, so the warning shows up a step early and step 6 has no splatter warning.",
+            "fix": "Move the batter-pouring warning to steps[5].safetyNote: \"Pour the batter in toward the far side of the pan, away from you, so the oil does not splatter.\" Keep steps[4].safetyNote to something true while heating: \"Hot oil can splatter. Keep water droplets out of the pan.\"",
+            "source": "domain knowledge"
+          },
+          {
+            "path": "steps[0].displayText",
+            "problem": "The ingredient prep says \"Squeeze lightly and chop\" the kimchi, but step 1 only says \"Chop the kimchi\". A cook following the steps skips the squeeze, and the batter may come out too wet.",
+            "fix": "Reword step 1 and its speechText: \"Squeeze the kimchi lightly, then chop it into 1/2 inch (1 cm) pieces. Cut the scallions into 1 inch (2.5 cm) lengths.\" The kimchi juice comes from the jar, so say to measure it before squeezing.",
+            "source": "domain knowledge"
+          },
+          {
+            "path": "steps[4].temperature",
+            "problem": "Heating an empty nonstick skillet with a little oil on medium-high is hard on nonstick coatings, and the sugar and kimchi brown quickly. This may burn the pancake before the 3 minutes are up.",
+            "fix": "Use \"Medium heat\" for the pan heating, then \"Medium to medium-high\" for the frying steps. Change step 6 and 7 to say \"until golden and crisp\" and add \"lower the heat if it browns faster than 3 minutes\".",
+            "source": "domain knowledge"
+          },
+          {
+            "path": "ingredientGroups[0].ingredients[2].substituteNote",
+            "problem": "\"Korean pancake mix (buchimgaru) works one for one\". Buchimgaru is pre-seasoned and sometimes contains egg, soy or other allergens. The note adds a possible allergen and extra salt without saying so.",
+            "fix": "Reword: \"Korean pancake mix (buchimgaru) works one for one and is a little crispier. It is already seasoned, and some brands contain egg or soy, so check the label.\"",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Food-safety chart: the USDA FSIS and foodsafety.gov URLs returned 403. The CDC page https://www.cdc.gov/food-safety/prevention/index.html worked: pork 145°F, ground meat 160°F, poultry 165°F, fish 145°F.",
+          "The dish has no raw meat, poultry, fish or egg, so no doneness temperature is needed. Nothing relies on color or juices for safety.",
+          "Hot-oil splatter and flipping warnings are present, but the batter-pouring warning sits on the wrong step (see issues).",
+          "Allergens: Wheat (flour, soy sauce), Soy, Sesame, plus Fish and Shellfish from kimchi. The label warning is in safetyNotes. The list is correct and complete.",
+          "Profile default: no forbidden ingredients, and the doneness rules don't apply to this dish.",
+          "Romanization: 김치전 is RR \"gimchi-jeon\" and the draft has \"Kimchi-jeon\". Other Korean names checked: 김치, 김칫국물, 밀가루, 찬물, 설탕, 간장, 식초, 참기름, 식용유 are correct. 대파 is questionable for scallions.",
+          "Plausibility: batter ratio (126 g flour to about 220 ml liquid), 1 tbsp soy and 1 tbsp vinegar for 2 servings, and the metric conversions are fine. prepMinutes + cookMinutes = totalMinutes (10 + 15 = 25). The oil total doesn't cover step 8 (see issues).",
+          "Contract fields: audio ids follow the pattern, status draft, rightsStatus pending, source type original, cookTestedAt null. The checker passed with no errors or warnings.",
+          "speechText matches displayText with units in words. The only differences are small wording changes in the ingredient speech, which is fine. Timers appear only on the waiting steps 6 and 7."
+        ]
+      },
+      "result": "FSIS and foodsafety.gov URLs returned 403. The CDC page https://www.cdc.gov/food-safety/prevention/index.html worked: pork 145°F, ground meat 160°F, poultry 165°F, fish 145°F.\",\"The dish has no raw meat, poultry, fish or egg, so no doneness temperature is needed. Nothing relies on color or juices for safety.\",\"Hot-oil splatter and flipping warnings are present, but the batter-pouring warning sits on the wrong step (see issues).\",\"Allergens: Wheat (flour, soy sauce), Soy, Sesame, plus Fish and Shellfish from kimchi. The label warning is in safetyNotes. The list is correct and complete.\",\"Profile default: no forbidden ingredients, and the doneness rules don't apply to this dish.\",\"Romanization: 김치전 is RR \\\"gimchi-jeon\\\" and the draft has \\\"Kimchi-jeon\\\". Other Korean names checked: 김치, 김칫국물, 밀가루, 찬물, 설탕, 간장, 식초, 참기름, 식용유 are correct. 대파 is questionable for scallions.\",\"Plausibility: batter ratio (126 g flour to about 220 ml liquid), 1 tbsp soy and 1 tbsp vinegar for 2 servings, and the metric conversions are fine. prepMinutes + cookMinutes = totalMinutes (10 + 15 = 25). The oil total doesn't cover step 8 (see issues).\",\"Contract fields: audio ids follow the pattern, status draft, rightsStatus pending, source type original, cookTestedAt null. The checker passed with no errors or warnings.\",\"speechText matches displayText with units in words. The only differences are small wording changes in the ingredient speech, which is fine. Timers appear only on the waiting steps 6 and 7.\"]}"
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "start": "2026-12-09T08:31:33Z",
+      "end": "2026-12-09T08:32:22Z",
+      "seconds": 49.1,
+      "model": "sonnet",
+      "total_cost_usd": 0.1777987,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 9457,
+        "cache_creation_input_tokens": 19453,
+        "cache_read_input_tokens": 54007
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"python3.13 -I - <<'EOF'\\nimport json\\np='ops/queue/kimchi-jeon/candidate.json'\\nd=json.load(open(p))\\nd['romanizedTitle']='Gimchi-jeon'\\nI={i['id']"
+      ],
+      "result": "The last check returned ok: true, with no errors or warnings. I fixed all seven items in the candidate file.\n\n- **Steps:** the oil is now 4 tbsp, and the recipe runs 12 steps instead of 9. I split the second pancake into three steps so each step has one action and its own timer. Please check that the longer step list suits the app.\n- **Fixes:** `romanizedTitle` is now \"Gimchi-jeon\", and so is the intro speech. The English title stays \"Kimchi-jeon (Kimchi Pancake)\". The scallions are 쪽파. The batter splatter warning sits on the pouring steps, and the heating step has its own hot-oil note. The pan heats on medium and the frying steps use medium to medium-high. The buchimgaru note now mentions the pre-seasoning and the label check.\n- **For the editor:** the batter ratio (4.5 oz flour to 2/3 cup water plus 1/4 cup kimchi juice), the oil amounts and the 3-minute timings are untested. Brand-dependent allergens (Fish and Shellfish in kimchi, egg or soy in pancake mix) are covered only by safety notes."
+    },
+    {
+      "stage": "check",
+      "round": 2,
+      "start": "2026-12-09T08:32:22Z",
+      "end": "2026-12-09T08:32:23Z",
+      "seconds": 0.1,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "verify",
+      "round": 2,
+      "start": "2026-12-09T08:32:23Z",
+      "end": "2026-12-09T08:32:48Z",
+      "seconds": 25.8,
+      "model": "sonnet",
+      "total_cost_usd": 0.0843497,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2645,
+        "cache_creation_input_tokens": 12856,
+        "cache_read_input_tokens": 52150
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "path": "steps[3].displayText",
+            "problem": "\"smooth and thin, like heavy cream\": 4.5 oz (126 g) flour in about 1/2 cup (120 ml) of water and kimchi juice makes a batter thicker than heavy cream. It is closer to thin crepe or pancake batter. This is a minor wording note, not a blocker.",
+            "fix": "Reword to \"smooth and pourable, like thin pancake batter\" and update speechText to match. Or keep it as is and let the cook test cook it.",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Food safety chart: foodsafety.gov and fsis.usda.gov returned 403. cdc.gov loaded but has no egg-dish line, so I used chart values from memory (chart not fetched). The recipe has no meat, fish or egg, so no doneness temperature is needed.",
+          "Checker re-read: ok true, no errors or warnings.",
+          "Previous issue romanizedTitle: now Gimchi-jeon, and introSpeech uses gimchi-jeon. Fixed.",
+          "Previous issue scallion koreanName: now 쪽파. Fixed.",
+          "Previous issue oil: now 4 tbsp, with 1 tbsp to heat and 1 tbsp to drizzle for each pancake. Step 9 wipes the pan and reheats 1 tbsp. Totals add up. Fixed.",
+          "Previous issue splatter warning: step 6 says \"Hot oil can splatter. Keep water droplets out of the pan.\" and step 7 has the pour-away warning. Fixed.",
+          "Previous issue kimchi prep: step 1 now measures the juice, squeezes and chops, and the speechText matches. Fixed.",
+          "Previous issue heat levels: medium heat to heat the oil, medium to medium-high for frying, \"lower the heat if it browns faster\", and \"golden and crisp\". Fixed.",
+          "Previous issue buchimgaru substituteNote: now says it is already seasoned and that some brands contain egg or soy, so check the label. Fixed.",
+          "Allergens: Wheat (flour, soy sauce), Soy, Sesame (sesame oil), Fish and Shellfish (kimchi label warning). I found no missing entries. The buchimgaru egg risk is covered by the label warning in substituteNote.",
+          "Names: 김치전 romanizes to gimchi-jeon under Revised Romanization. Ingredient Korean names are correct: 김치, 김칫국물, 밀가루, 찬물, 설탕, 쪽파, 식용유, 간장, 식초, 참기름.",
+          "Plausibility: 126 g flour is about 4.5 oz and 160 ml is about 2/3 cup. Prep 10 plus cook 15 equals total 25. Four oil tbsp are used across steps 6, 8, 9 and 11. Every ingredient is used, the step order is sensible, and timers sit only on the waiting steps.",
+          "Speech text matches display text with numbers in words. Contract fields are correct: draft status, pending rights, original source, cookTestedAt null, audio ids in the new-recipe pattern. The default profile has no forbidden ingredients."
+        ]
+      },
+      "result": "p 9 wipes the pan and reheats 1 tbsp. Totals add up. Fixed.\",\"Previous issue splatter warning: step 6 says \\\"Hot oil can splatter. Keep water droplets out of the pan.\\\" and step 7 has the pour-away warning. Fixed.\",\"Previous issue kimchi prep: step 1 now measures the juice, squeezes and chops, and the speechText matches. Fixed.\",\"Previous issue heat levels: medium heat to heat the oil, medium to medium-high for frying, \\\"lower the heat if it browns faster\\\", and \\\"golden and crisp\\\". Fixed.\",\"Previous issue buchimgaru substituteNote: now says it is already seasoned and that some brands contain egg or soy, so check the label. Fixed.\",\"Allergens: Wheat (flour, soy sauce), Soy, Sesame (sesame oil), Fish and Shellfish (kimchi label warning). I found no missing entries. The buchimgaru egg risk is covered by the label warning in substituteNote.\",\"Names: 김치전 romanizes to gimchi-jeon under Revised Romanization. Ingredient Korean names are correct: 김치, 김칫국물, 밀가루, 찬물, 설탕, 쪽파, 식용유, 간장, 식초, 참기름.\",\"Plausibility: 126 g flour is about 4.5 oz and 160 ml is about 2/3 cup. Prep 10 plus cook 15 equals total 25. Four oil tbsp are used across steps 6, 8, 9 and 11. Every ingredient is used, the step order is sensible, and timers sit only on the waiting steps.\",\"Speech text matches display text with numbers in words. Contract fields are correct: draft status, pending rights, original source, cookTestedAt null, audio ids in the new-recipe pattern. The default profile has no forbidden ingredients.\"]}"
     }
   ],
-  "catches": [],
+  "catches": [
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "romanizedTitle",
+      "problem": "\"Kimchi-jeon\" is not Revised Romanization of 김치전. RR writes ㄱ as g before a vowel and ㅊ as ch, so 김치 is \"gimchi\". The checker doesn't catch this.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "ingredientGroups[0].ingredients[5].koreanName",
+      "problem": "Scallions are given as \"대파\", which is the large Korean leek-like green onion. The recipe says \"Scallions\" and describes mild green onions cut into 1 inch pieces. That fits 쪽파, not 대파.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[7].displayText",
+      "problem": "\"Cook the rest of the batter the same way with the last 1 tbsp oil.\" The first pancake used 1 tbsp to heat the pan and 1 tbsp to drizzle at the flip. \"The same way\" with only 1 tbsp left for the whole second pancake is contradictory, and the 3 tbsp total is short for two pancakes.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[4].safetyNote",
+      "problem": "\"Pour the batter in away from you.\" Step 5 only heats the oil. The batter is poured in step 6, so the warning shows up a step early and step 6 has no splatter warning.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[0].displayText",
+      "problem": "The ingredient prep says \"Squeeze lightly and chop\" the kimchi, but step 1 only says \"Chop the kimchi\". A cook following the steps skips the squeeze, and the batter may come out too wet.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "steps[4].temperature",
+      "problem": "Heating an empty nonstick skillet with a little oil on medium-high is hard on nonstick coatings, and the sugar and kimchi brown quickly. This may burn the pancake before the 3 minutes are up.",
+      "fixed": true
+    },
+    {
+      "by": "verify",
+      "round": 1,
+      "key": "ingredientGroups[0].ingredients[2].substituteNote",
+      "problem": "\"Korean pancake mix (buchimgaru) works one for one\". Buchimgaru is pre-seasoned and sometimes contains egg, soy or other allergens. The note adds a possible allergen and extra salt without saying so.",
+      "fixed": true
+    }
+  ],
   "dish": "Kimchi-jeon (김치전, kimchi pancake)",
-  "checkSha256": "0f75aea620de03e4b0439918c3f2adc2f90789c8ce5b4d927206f2b29afac71b"
+  "checkSha256": "45de0c44ac416e349a3c8481c84c766a9077cf3a54f8cc19726563af94ae042f",
+  "reason": "",
+  "finishedAt": "2026-12-09T08:32:48Z",
+  "totalSeconds": 154,
+  "totalCostUsd": 0.494
 }

@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -103,6 +104,11 @@ class ApproveTest(unittest.TestCase):
         self.assertEqual(record["checkSha256"], self.run_data["checkSha256"])
         self.assertEqual(record["verifyVerdict"], "approve")
         self.assertEqual(pipeline.load(self.qdir / "run.json")["status"], "approved")
+
+    def test_main_refuses_piped_input(self):
+        result = subprocess.run([sys.executable, str(Path(__file__).with_name("approve.py")), "dakgalbi"], input="approve dakgalbi\n", capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("piped or scripted input is refused", result.stderr)
 
     def test_reject_records_reason(self):
         approve.reject("dakgalbi", "Tester", "too salty", self.queue)

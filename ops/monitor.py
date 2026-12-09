@@ -12,7 +12,7 @@ REQUIRED_FIELDS = ("channel", "releaseId", "publishedAt", "schemaVersion", "mini
 REQUEST_TIMEOUT = 20
 
 
-def http_fetch(url, method="GET"):
+def fetch_once(url, method="GET"):
     request = urllib.request.Request(url, method=method, headers={"User-Agent": "yum-monitor"})
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
@@ -20,6 +20,14 @@ def http_fetch(url, method="GET"):
             return response.status, headers, response.read()
     except urllib.error.HTTPError as error:
         return error.code, {key.lower(): value for key, value in error.headers.items()}, b""
+
+
+def http_fetch(url, method="GET", attempts=4, sleep=time.sleep):
+    for attempt in range(attempts):
+        status, headers, body = fetch_once(url, method)
+        if status < 500 or attempt == attempts - 1:
+            return status, headers, body
+        sleep(0.5 * 2**attempt)
 
 
 def cache_busted(url):
@@ -46,7 +54,7 @@ def audio_errors(asset, fetch):
     return errors
 
 
-def check_manifest(url, fetch=http_fetch, expect_recipes=None, workers=16, timeout=120):
+def check_manifest(url, fetch=http_fetch, expect_recipes=None, workers=8, timeout=120):
     deadline = time.monotonic() + timeout
     failures = []
     report = {"url": url, "failures": failures}
@@ -178,7 +186,7 @@ def main(argv=None):
     parser.add_argument("--heartbeat")
     parser.add_argument("--max-heartbeat-age-hours", type=float, default=26)
     parser.add_argument("--expect-recipes", type=int)
-    parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--timeout", type=float, default=120)
     args = parser.parse_args(argv)
     if not args.manifest and not args.heartbeat:

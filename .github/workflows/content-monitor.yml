@@ -1,0 +1,29 @@
+name: content-monitor
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live recipe channel and the ops agent heartbeat
+        run: |
+          python3 ops/monitor.py \
+            --manifest https://yum-content-apne2.s3.ap-northeast-2.amazonaws.com/staging/manifest.json \
+            --heartbeat https://yum-content-apne2.s3.ap-northeast-2.amazonaws.com/staging/heartbeat.json \
+            --max-heartbeat-age-hours 26 > monitor.json
+      - name: Report
+        if: always()
+        run: |
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat monitor.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 1 monitor.json

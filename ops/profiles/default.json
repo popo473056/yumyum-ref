@@ -1,0 +1,16 @@
+{
+  "id": "default",
+  "label": "Foreign home cooks",
+  "locale": "en-US",
+  "audience": "English-speaking home cooks outside Korea who cook Korean food with US kitchen tools and need metric and US units, safe doneness guidance and allergen labels.",
+  "forbiddenIngredients": [],
+  "forbiddenExceptions": [],
+  "doneness": {
+    "poultryF": 165,
+    "groundF": 160,
+    "wholeF": 145,
+    "fishF": 145,
+    "restMinutes": 3,
+    "longSimmerSeconds": 300
+  }
+}

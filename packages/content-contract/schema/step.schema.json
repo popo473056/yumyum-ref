@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "step.schema.json",
+  "title": "Step",
+  "type": "object",
+  "required": ["id", "order", "displayText", "speechText", "ingredientIds", "audioId"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "order": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "displayText": { "$ref": "common.schema.json#/$defs/displayLine" },
+    "speechText": { "$ref": "common.schema.json#/$defs/displayLine" },
+    "ingredientIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/id" }
+    },
+    "audioId": { "$ref": "common.schema.json#/$defs/id" },
+    "durationSeconds": { "type": ["integer", "null"], "minimum": 0, "maximum": 86400 },
+    "timerRecommended": { "type": "boolean" },
+    "temperature": { "type": ["string", "null"], "maxLength": 40 },
+    "safetyNote": { "type": ["string", "null"], "maxLength": 200 },
+    "media": { "type": ["string", "null"] }
+  }
+}

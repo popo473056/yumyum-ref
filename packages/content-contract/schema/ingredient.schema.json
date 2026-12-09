@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ingredient.schema.json",
+  "title": "Ingredient",
+  "type": "object",
+  "required": ["id", "name", "amount"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "amount": {
+      "type": "object",
+      "required": ["display"],
+      "properties": {
+        "value": { "type": ["number", "null"], "minimum": 0 },
+        "unit": { "type": ["string", "null"], "maxLength": 16 },
+        "display": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "prep": { "type": ["string", "null"], "maxLength": 120 },
+    "optional": { "type": "boolean" },
+    "substituteNote": { "type": ["string", "null"], "maxLength": 200 },
+    "koreanName": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 200 }
+  }
+}

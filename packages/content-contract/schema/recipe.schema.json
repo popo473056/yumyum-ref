@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recipe.schema.json",
+  "title": "Recipe",
+  "type": "object",
+  "required": [
+    "id",
+    "schemaVersion",
+    "revision",
+    "locale",
+    "status",
+    "title",
+    "categories",
+    "servings",
+    "difficulty",
+    "ingredientGroups",
+    "steps",
+    "introSpeech",
+    "ingredientSpeech",
+    "voiceVersion",
+    "sources",
+    "editor",
+    "rightsStatus",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "revision": { "$ref": "common.schema.json#/$defs/revision" },
+    "locale": { "$ref": "common.schema.json#/$defs/locale" },
+    "status": { "enum": ["draft", "staged", "published"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "koreanTitle": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "romanizedTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "summary": { "type": ["string", "null"], "maxLength": 200 },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/id" }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/id" }
+    },
+    "servings": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "prepMinutes": { "type": ["integer", "null"], "minimum": 0, "maximum": 1440 },
+    "cookMinutes": { "type": ["integer", "null"], "minimum": 0, "maximum": 1440 },
+    "totalMinutes": { "type": ["integer", "null"], "minimum": 0, "maximum": 1440 },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "heroIllustration": {
+      "type": ["object", "null"],
+      "required": ["assetId", "alt"],
+      "properties": {
+        "assetId": { "$ref": "common.schema.json#/$defs/id" },
+        "alt": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "ingredientGroups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "order", "ingredients"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 99 },
+          "title": { "type": ["string", "null"], "maxLength": 40 },
+          "ingredients": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "ingredient.schema.json" }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "step.schema.json" }
+    },
+    "introSpeech": { "$ref": "#/$defs/speechUnit" },
+    "ingredientSpeech": { "$ref": "#/$defs/speechUnit" },
+    "voiceVersion": { "$ref": "common.schema.json#/$defs/voiceVersion" },
+    "allergens": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+    },
+    "safetyNotes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "source.schema.json" }
+    },
+    "editor": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "cookTestedAt": { "$ref": "common.schema.json#/$defs/nullableTimestamp" },
+    "rightsStatus": { "enum": ["pending", "approved", "rejected"] },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "updatedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "publishedAt": { "$ref": "common.schema.json#/$defs/nullableTimestamp" },
+    "audioReviewedAt": { "$ref": "common.schema.json#/$defs/nullableTimestamp" }
+  },
+  "$defs": {
+    "speechUnit": {
+      "type": "object",
+      "required": ["displayText", "speechText", "audioId"],
+      "properties": {
+        "displayText": { "$ref": "common.schema.json#/$defs/displayLine" },
+        "speechText": { "$ref": "common.schema.json#/$defs/displayLine" },
+        "audioId": { "$ref": "common.schema.json#/$defs/id" }
+      }
+    }
+  }
+}

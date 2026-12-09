@@ -1,0 +1,3442 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "sample",
+  "locale": "en-US",
+  "publishedAt": "2026-11-02T00:00:00Z",
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "categories": [
+    {
+      "id": "rice",
+      "locale": "en-US",
+      "title": "Rice",
+      "shortDescription": "One-bowl meals",
+      "illustration": null,
+      "order": 10,
+      "visible": true,
+      "recipeIds": [
+        "kimchi-bokkeumbap",
+        "bibimbap",
+        "jeyuk-deopbap",
+        "chamchi-mayo-deopbap",
+        "ganjang-gyeranbap",
+        "omeuraiseu",
+        "kare-raiseu",
+        "kongnamul-bap",
+        "yubu-chobap",
+        "jumeokbap",
+        "ojingeo-deopbap",
+        "jeonbok-juk",
+        "hobak-juk"
+      ]
+    },
+    {
+      "id": "stew",
+      "locale": "en-US",
+      "title": "Soups and Stews",
+      "shortDescription": "Warm, comforting bowls",
+      "illustration": null,
+      "order": 20,
+      "visible": true,
+      "recipeIds": [
+        "doenjang-jjigae",
+        "kongnamul-guk",
+        "kimchi-jjigae",
+        "sundubu-jjigae",
+        "budae-jjigae",
+        "miyeok-guk",
+        "gyeran-guk",
+        "sogogi-mu-guk",
+        "bugeo-guk",
+        "galbitang",
+        "samgyetang",
+        "yukgaejang",
+        "seolleongtang",
+        "gamjatang",
+        "dongtae-jjigae",
+        "cheonggukjang-jjigae",
+        "eomuk-tang",
+        "tteokguk",
+        "mandu-guk",
+        "gochujang-jjigae",
+        "haemul-tang"
+      ]
+    },
+    {
+      "id": "meat",
+      "locale": "en-US",
+      "title": "Meat",
+      "shortDescription": "Grilled and braised mains",
+      "illustration": null,
+      "order": 25,
+      "visible": true,
+      "recipeIds": [
+        "bulgogi",
+        "samgyeopsal-gui",
+        "galbi-gui",
+        "galbi-jjim"
+      ]
+    },
+    {
+      "id": "snack",
+      "locale": "en-US",
+      "title": "Snacks",
+      "shortDescription": "Street-food favorites",
+      "illustration": null,
+      "order": 40,
+      "visible": true,
+      "recipeIds": [
+        "tteokbokki",
+        "gimbap"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "bulgogi",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Bulgogi",
+      "koreanTitle": "불고기",
+      "romanizedTitle": "Bulgogi",
+      "summary": "Thin slices of beef marinated in a sweet soy sauce and quickly pan-fried.",
+      "categories": [
+        "meat"
+      ],
+      "servings": 2,
+      "prepMinutes": 40,
+      "cookMinutes": 10,
+      "totalMinutes": 50,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "beef",
+              "name": "Thinly sliced beef",
+              "amount": {
+                "value": 10,
+                "unit": "oz",
+                "display": "10 oz (300 g)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Shaved ribeye or sirloin from any butcher or hot pot meat",
+              "koreanName": "소고기",
+              "description": "Paper-thin slices of ribeye or sirloin, sold as bulgogi cut in Korean markets."
+            },
+            {
+              "id": "onion",
+              "name": "Onion",
+              "amount": {
+                "value": 0.5,
+                "unit": "onion",
+                "display": "1/2 onion"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "양파",
+              "description": "A common onion that turns sweet when cooked."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 2,
+                "unit": "stalks",
+                "display": "2 stalks"
+              },
+              "prep": "Cut into 2 inch (5 cm) pieces",
+              "optional": false,
+              "substituteNote": "4 regular scallions",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, mild and sweet once cooked."
+            },
+            {
+              "id": "cooking-oil",
+              "name": "Cooking oil",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Any neutral oil",
+              "koreanName": "식용유",
+              "description": "A neutral oil for the pan."
+            },
+            {
+              "id": "sesame",
+              "name": "Toasted sesame seeds",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": true,
+              "substituteNote": null,
+              "koreanName": "깨",
+              "description": "Small nutty seeds sprinkled on top for flavor."
+            }
+          ]
+        },
+        {
+          "id": "sauce",
+          "order": 2,
+          "title": "Sauce",
+          "ingredients": [
+            {
+              "id": "soy-sauce",
+              "name": "Soy sauce",
+              "amount": {
+                "value": 3,
+                "unit": "tbsp",
+                "display": "3 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Any regular soy sauce",
+              "koreanName": "간장",
+              "description": "Salty fermented soybean sauce, the base of the marinade."
+            },
+            {
+              "id": "sugar",
+              "name": "Sugar",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Brown sugar",
+              "koreanName": "설탕",
+              "description": "Plain sugar that caramelizes on the beef."
+            },
+            {
+              "id": "pear",
+              "name": "Grated Korean pear",
+              "amount": {
+                "value": 3,
+                "unit": "tbsp",
+                "display": "3 tbsp"
+              },
+              "prep": "Peel and grate",
+              "optional": false,
+              "substituteNote": "Grated apple or a ripe Bartlett pear",
+              "koreanName": "배",
+              "description": "Juicy, crisp pear that sweetens the marinade and softens the meat."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic."
+            },
+            {
+              "id": "sesame-oil",
+              "name": "Toasted sesame oil",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "참기름",
+              "description": "Dark, nutty oil pressed from toasted sesame seeds."
+            },
+            {
+              "id": "rice-wine",
+              "name": "Rice wine",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Mirin or dry sherry",
+              "koreanName": "맛술",
+              "description": "Sweet cooking wine that removes any gamey smell from meat."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "sauce",
+          "order": 1,
+          "displayText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, and rice wine until the sugar dissolves.",
+          "speechText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, and rice wine together until the sugar dissolves.",
+          "ingredientIds": [
+            "soy-sauce",
+            "sugar",
+            "pear",
+            "garlic",
+            "sesame-oil",
+            "rice-wine"
+          ],
+          "audioId": "bulgogi-step-1",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "marinate",
+          "order": 2,
+          "displayText": "Toss in the beef and onion. Cover and rest in the fridge for 30 minutes.",
+          "speechText": "Toss in the beef and the onion. Cover, and rest in the fridge for thirty minutes.",
+          "ingredientIds": [
+            "beef",
+            "onion"
+          ],
+          "audioId": "bulgogi-step-2",
+          "durationSeconds": 1800,
+          "timerRecommended": true,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "heat",
+          "order": 3,
+          "displayText": "Heat the oil in a wide pan over high heat. Spread in the beef and all of the marinade.",
+          "speechText": "Heat the oil in a wide pan over high heat. Spread in the beef and all of the marinade.",
+          "ingredientIds": [
+            "cooking-oil",
+            "beef"
+          ],
+          "audioId": "bulgogi-step-3",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "High heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "cook",
+          "order": 4,
+          "displayText": "Lower the heat to medium. Cook 4 to 5 minutes, stirring. Pile the beef up and push a food thermometer in sideways. Cook until it reads 145°F (63°C). Turn off the heat; rest 3 minutes.",
+          "speechText": "Turn the heat to medium. Cook four to five minutes, stirring. Pile the beef, push a thermometer in sideways. Cook to one hundred forty-five degrees Fahrenheit, sixty-three Celsius. Rest three minutes.",
+          "ingredientIds": [
+            "beef"
+          ],
+          "audioId": "bulgogi-r2-step-4",
+          "durationSeconds": 300,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "finish",
+          "order": 5,
+          "displayText": "Stir in the scallions and sprinkle with sesame seeds. Serve with rice.",
+          "speechText": "Stir in the scallions, and sprinkle with sesame seeds. Serve with rice.",
+          "ingredientIds": [
+            "scallion",
+            "sesame"
+          ],
+          "audioId": "bulgogi-step-5",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook bulgogi, Korean marinated beef. Check your ingredients first.",
+        "speechText": "Let's cook bulgogi, Korean marinated beef. Check your ingredients first.",
+        "audioId": "bulgogi-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 10 oz sliced beef, onion, scallions, oil, and sesame seeds. Sauce: soy sauce, sugar, pear, garlic, sesame oil, rice wine.",
+        "speechText": "You need ten ounces of sliced beef, onion, scallions, oil, and sesame seeds. For the sauce: soy sauce, sugar, grated pear, garlic, sesame oil, and rice wine.",
+        "audioId": "bulgogi-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Sesame",
+        "Soy",
+        "Wheat"
+      ],
+      "safetyNotes": [
+        "Raw beef juices carry bacteria. Wash your hands, bowl, and utensils after handling the marinade.",
+        "The sugary marinade can spit in a hot pan. Keep your face back and stir with a long spoon."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/bulgogi",
+          "videoId": null,
+          "titleAtReview": "Bulgogi",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:33:23Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "doenjang-jjigae",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Doenjang Jjigae",
+      "koreanTitle": "된장찌개",
+      "romanizedTitle": "Doenjang-jjigae",
+      "summary": "A hearty Korean soybean paste stew with tofu and vegetables.",
+      "categories": [
+        "stew"
+      ],
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "totalMinutes": 25,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "water",
+              "name": "Water",
+              "amount": {
+                "value": 3,
+                "unit": "cups",
+                "display": "3 cups (720 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "물",
+              "description": "Plain water, the base of the broth."
+            },
+            {
+              "id": "doenjang",
+              "name": "Doenjang",
+              "amount": {
+                "value": 2,
+                "unit": "tbsp",
+                "display": "2 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Red miso, using a little less",
+              "koreanName": "된장",
+              "description": "Fermented soybean paste, saltier and funkier than Japanese miso."
+            },
+            {
+              "id": "tofu",
+              "name": "Firm tofu",
+              "amount": {
+                "value": 0.5,
+                "unit": "block",
+                "display": "1/2 block (7 oz / 196 g)"
+              },
+              "prep": "Cut into bite-size pieces",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "두부",
+              "description": "Soybean curd; firm tofu holds its shape in a hot stew."
+            },
+            {
+              "id": "zucchini",
+              "name": "Zucchini",
+              "amount": {
+                "value": 0.5,
+                "unit": "small",
+                "display": "1/2 small"
+              },
+              "prep": "Cut into bite-size pieces",
+              "optional": false,
+              "substituteNote": "Regular zucchini",
+              "koreanName": "애호박",
+              "description": "A mild, tender Korean squash, smaller and sweeter than regular zucchini, with thin skin."
+            },
+            {
+              "id": "onion",
+              "name": "Onion",
+              "amount": {
+                "value": 0.5,
+                "unit": "medium",
+                "display": "1/2 medium"
+              },
+              "prep": "Cut into bite-size pieces",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "양파",
+              "description": "A common yellow onion that sweetens the broth as it simmers."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 1,
+                "unit": "stalk",
+                "display": "1 stalk"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": "2 to 3 regular scallions or the white part of 1/2 leek",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, thicker than a regular scallion and sweet once cooked."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "boil-broth",
+          "order": 1,
+          "displayText": "Pour 3 cups water into a pot, stir in 2 tbsp doenjang, and simmer for 5 minutes.",
+          "speechText": "Pour three cups of water into a pot, stir in two tablespoons of doenjang, and simmer for five minutes.",
+          "ingredientIds": [
+            "water",
+            "doenjang"
+          ],
+          "audioId": "djj-step-1",
+          "durationSeconds": 300,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "add-vegetables",
+          "order": 2,
+          "displayText": "Add the tofu, zucchini, and onion, and simmer for 5 minutes.",
+          "speechText": "Add the tofu, zucchini, and onion, and simmer for five minutes.",
+          "ingredientIds": [
+            "tofu",
+            "zucchini",
+            "onion"
+          ],
+          "audioId": "djj-step-2",
+          "durationSeconds": 300,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": "Boiling broth can splash, so add the vegetables slowly.",
+          "media": null
+        },
+        {
+          "id": "add-garlic-scallion",
+          "order": 3,
+          "displayText": "Add 1 tsp garlic and the scallion, and simmer for 2 more minutes.",
+          "speechText": "Add one teaspoon of garlic and the scallion, and simmer for two more minutes.",
+          "ingredientIds": [
+            "garlic",
+            "scallion"
+          ],
+          "audioId": "djj-step-3",
+          "durationSeconds": 120,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "serve",
+          "order": 4,
+          "displayText": "Turn off the heat and ladle the stew into bowls.",
+          "speechText": "Turn off the heat and ladle the stew into bowls.",
+          "ingredientIds": [],
+          "audioId": "djj-step-4",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": "Use a pot holder on the hot pot handle.",
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook doenjang jjigae, a Korean soybean paste stew. Check your ingredients first.",
+        "speechText": "Let's cook doenjang jjigae, a Korean soybean paste stew. Check your ingredients first.",
+        "audioId": "djj-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 3 cups water, 2 tbsp doenjang, 1/2 block firm tofu, 1/2 small zucchini, 1/2 medium onion, 1 scallion, and 1 tsp minced garlic.",
+        "speechText": "You need three cups of water, two tablespoons of doenjang, half a block of firm tofu, half a small zucchini, half a medium onion, one scallion, and one teaspoon of minced garlic.",
+        "audioId": "djj-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Soy"
+      ],
+      "safetyNotes": [
+        "Boiling broth can burn, so handle the pot with care.",
+        "Some doenjang brands contain wheat, so check the label."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/doenjang-jjigae",
+          "videoId": null,
+          "titleAtReview": "Doenjang Jjigae",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-10-27",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written from the YumYum Korean seed on 2026-10-27. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-08-28T01:00:00Z",
+      "updatedAt": "2026-12-09T07:41:18Z",
+      "publishedAt": "2026-10-27T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "galbi-gui",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Galbi-gui (Marinated Short Ribs)",
+      "koreanTitle": "갈비구이",
+      "romanizedTitle": "Galbi-gui",
+      "summary": "LA-style beef short ribs marinated overnight in sweet soy sauce, then seared in a pan.",
+      "categories": [
+        "meat"
+      ],
+      "servings": 2,
+      "prepMinutes": 280,
+      "cookMinutes": 12,
+      "totalMinutes": 292,
+      "difficulty": "medium",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "beef",
+              "name": "Flanken-cut beef short ribs",
+              "amount": {
+                "value": 1.5,
+                "unit": "lb",
+                "display": "1 1/2 lb (700 g)"
+              },
+              "prep": "Rinse and pat dry after soaking",
+              "optional": false,
+              "substituteNote": "Boneless beef short rib or thin ribeye, with a shorter marinade",
+              "koreanName": "갈비",
+              "description": "Beef short ribs cut across the bone into thin strips, about 1/2 inch (1.2 cm) thick."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 2,
+                "unit": "stalks",
+                "display": "2 stalks"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": "4 regular scallions",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, mild and fresh."
+            },
+            {
+              "id": "sesame",
+              "name": "Toasted sesame seeds",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": true,
+              "substituteNote": null,
+              "koreanName": "깨",
+              "description": "Small nutty seeds sprinkled on top."
+            },
+            {
+              "id": "cooking-oil",
+              "name": "Cooking oil",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Any neutral oil",
+              "koreanName": "식용유",
+              "description": "A neutral oil for the pan."
+            }
+          ]
+        },
+        {
+          "id": "sauce",
+          "order": 2,
+          "title": "Marinade",
+          "ingredients": [
+            {
+              "id": "soy-sauce",
+              "name": "Soy sauce",
+              "amount": {
+                "value": 0.25,
+                "unit": "cup",
+                "display": "1/4 cup (60 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Any regular soy sauce",
+              "koreanName": "간장",
+              "description": "Salty fermented soybean sauce, the base of the marinade."
+            },
+            {
+              "id": "sugar",
+              "name": "Sugar",
+              "amount": {
+                "value": 2,
+                "unit": "tbsp",
+                "display": "2 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Brown sugar",
+              "koreanName": "설탕",
+              "description": "Plain sugar that caramelizes on the meat."
+            },
+            {
+              "id": "pear",
+              "name": "Grated Korean pear",
+              "amount": {
+                "value": 0.25,
+                "unit": "cup",
+                "display": "1/4 cup (60 ml)"
+              },
+              "prep": "Peel and grate",
+              "optional": false,
+              "substituteNote": "Grated apple or ripe Bartlett pear",
+              "koreanName": "배",
+              "description": "Juicy, crisp pear that sweetens the marinade and softens the meat."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic."
+            },
+            {
+              "id": "sesame-oil",
+              "name": "Toasted sesame oil",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "참기름",
+              "description": "Dark, nutty oil pressed from toasted sesame seeds."
+            },
+            {
+              "id": "rice-wine",
+              "name": "Rice wine",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Mirin or dry sherry",
+              "koreanName": "맛술",
+              "description": "Sweet cooking wine that removes any gamey smell from meat."
+            },
+            {
+              "id": "pepper",
+              "name": "Black pepper",
+              "amount": {
+                "value": 0.25,
+                "unit": "tsp",
+                "display": "1/4 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "후추",
+              "description": "Ground black pepper with a sharp, warm bite."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "soak",
+          "order": 1,
+          "displayText": "Soak the ribs in cold water for 30 minutes, then drain and pat dry with paper towels.",
+          "speechText": "Soak the ribs in cold water for thirty minutes, then drain them and pat them dry with paper towels.",
+          "ingredientIds": [
+            "beef"
+          ],
+          "audioId": "galbi-gui-step-1",
+          "durationSeconds": 1800,
+          "timerRecommended": true,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "marinade",
+          "order": 2,
+          "displayText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, rice wine, and pepper until the sugar dissolves.",
+          "speechText": "Stir the soy sauce, sugar, pear, garlic, sesame oil, rice wine, and pepper until the sugar dissolves.",
+          "ingredientIds": [
+            "soy-sauce",
+            "sugar",
+            "pear",
+            "garlic",
+            "sesame-oil",
+            "rice-wine",
+            "pepper"
+          ],
+          "audioId": "galbi-gui-step-2",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "marinate",
+          "order": 3,
+          "displayText": "Coat the ribs in the marinade, cover, and chill at least 4 hours. Overnight tastes better.",
+          "speechText": "Coat the ribs in the marinade, cover, and chill for at least four hours. Overnight tastes better.",
+          "ingredientIds": [
+            "beef"
+          ],
+          "audioId": "galbi-gui-step-3",
+          "durationSeconds": 14400,
+          "timerRecommended": true,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "heat",
+          "order": 4,
+          "displayText": "Heat the oil in a heavy pan over high heat. For the oven, heat the broiler on high instead.",
+          "speechText": "Heat the oil in a heavy pan over high heat. For the oven, heat the broiler on high instead.",
+          "ingredientIds": [
+            "cooking-oil"
+          ],
+          "audioId": "galbi-gui-step-4",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "High heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "sear",
+          "order": 5,
+          "displayText": "Lay in the ribs without crowding and sear 3 minutes, or broil 4 minutes, until deeply browned. They are not done yet.",
+          "speechText": "Lay in the ribs without crowding and sear for three minutes, or broil for four minutes, until deeply browned. They are not done yet.",
+          "ingredientIds": [
+            "beef"
+          ],
+          "audioId": "galbi-gui-r2-step-5",
+          "durationSeconds": 180,
+          "timerRecommended": true,
+          "temperature": "High heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "flip",
+          "order": 6,
+          "displayText": "Flip and cook 3 more minutes until caramelized. Check that the thickest piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes.",
+          "speechText": "Flip, and cook three more minutes until caramelized. Check that the thickest piece reaches one hundred forty-five degrees Fahrenheit on a food thermometer, then rest for three minutes.",
+          "ingredientIds": [
+            "beef"
+          ],
+          "audioId": "galbi-gui-r2-step-6",
+          "durationSeconds": 180,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "finish",
+          "order": 7,
+          "displayText": "Sprinkle with scallion and sesame seeds. Serve with rice and lettuce.",
+          "speechText": "Sprinkle with scallion and sesame seeds. Serve with rice and lettuce.",
+          "ingredientIds": [
+            "scallion",
+            "sesame"
+          ],
+          "audioId": "galbi-gui-step-7",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook galbi-gui, Korean marinated grilled short ribs. Check your ingredients first.",
+        "speechText": "Let's cook galbi-gui, Korean marinated grilled short ribs. Check your ingredients first.",
+        "audioId": "galbi-gui-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 1 1/2 lb short ribs, scallions, sesame seeds, and oil. Marinade: soy sauce, sugar, pear, garlic, sesame oil, rice wine, pepper.",
+        "speechText": "You need one and a half pounds of short ribs, scallions, sesame seeds, and oil. For the marinade: soy sauce, sugar, grated pear, garlic, sesame oil, rice wine, and pepper.",
+        "audioId": "galbi-gui-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Sesame",
+        "Soy",
+        "Wheat"
+      ],
+      "safetyNotes": [
+        "The sugary marinade smokes in a hot pan. Turn on the vent fan and keep your face back.",
+        "Raw beef juices carry bacteria. Wash your hands and dishes after handling the ribs and marinade."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/galbi-gui",
+          "videoId": null,
+          "titleAtReview": "Galbi-gui (Marinated Short Ribs)",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:37:19Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "gochujang-jjigae",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Gochujang Jjigae",
+      "koreanTitle": "고추장찌개",
+      "romanizedTitle": "Gochujang-jjigae",
+      "summary": "A thick, sweet-spicy stew of pork, potato and tofu in a chili paste broth.",
+      "categories": [
+        "stew"
+      ],
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "totalMinutes": 40,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "pork",
+              "name": "Pork belly or shoulder",
+              "amount": {
+                "value": 5,
+                "unit": "oz",
+                "display": "5 oz (140 g)"
+              },
+              "prep": "Slice into bite-size pieces",
+              "optional": false,
+              "substituteNote": "Bacon, ham, or extra tofu for a meatless version",
+              "koreanName": "돼지고기",
+              "description": "Pork with some fat, which gives the stew its richness."
+            },
+            {
+              "id": "potato",
+              "name": "Potato",
+              "amount": {
+                "value": 1,
+                "unit": "medium",
+                "display": "1 medium"
+              },
+              "prep": "Peel and cut into 3/4 inch chunks",
+              "optional": false,
+              "substituteNote": "Sweet potato, though it is sweeter",
+              "koreanName": "감자",
+              "description": "A starchy potato that turns soft and thickens the broth."
+            },
+            {
+              "id": "zucchini",
+              "name": "Zucchini",
+              "amount": {
+                "value": 0.5,
+                "unit": "medium",
+                "display": "1/2 medium"
+              },
+              "prep": "Cut into half moons",
+              "optional": false,
+              "substituteNote": "Korean zucchini (aehobak)",
+              "koreanName": "애호박",
+              "description": "Mild summer squash that cooks soft and slightly sweet."
+            },
+            {
+              "id": "onion",
+              "name": "Onion",
+              "amount": {
+                "value": 0.5,
+                "unit": "medium",
+                "display": "1/2 medium"
+              },
+              "prep": "Cut into wedges",
+              "optional": false,
+              "substituteNote": "Yellow or white onion",
+              "koreanName": "양파",
+              "description": "A sweet, mellow onion once it is cooked."
+            },
+            {
+              "id": "tofu",
+              "name": "Firm tofu",
+              "amount": {
+                "value": 7,
+                "unit": "oz",
+                "display": "7 oz (200 g)"
+              },
+              "prep": "Cut into 3/4 inch cubes",
+              "optional": false,
+              "substituteNote": "Medium-firm tofu",
+              "koreanName": "두부",
+              "description": "Soy curd with a soft, neutral taste that soaks up the broth."
+            },
+            {
+              "id": "gochujang",
+              "name": "Gochujang",
+              "amount": {
+                "value": 2,
+                "unit": "tbsp",
+                "display": "2 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "고추장",
+              "description": "Korean chili paste that is spicy, sweet and savory."
+            },
+            {
+              "id": "gochugaru",
+              "name": "Gochugaru",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Mild paprika",
+              "koreanName": "고춧가루",
+              "description": "Korean chili flakes, smoky and moderately hot."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic."
+            },
+            {
+              "id": "water",
+              "name": "Water",
+              "amount": {
+                "value": 2.5,
+                "unit": "cups",
+                "display": "2 1/2 cups (600 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Unsalted anchovy broth",
+              "koreanName": "물",
+              "description": "Plain water, the base of the broth."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 1,
+                "unit": "stalk",
+                "display": "1 stalk"
+              },
+              "prep": "Slice diagonally",
+              "optional": false,
+              "substituteNote": "Regular scallions",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, sweet once cooked."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "pork",
+          "order": 1,
+          "displayText": "Cook the pork in a dry pot over medium-high heat for 3 minutes, until it turns white.",
+          "speechText": "Cook the pork in a dry pot over medium high heat for three minutes, until it turns white.",
+          "ingredientIds": [
+            "pork"
+          ],
+          "audioId": "gochujang-jjigae-step-1",
+          "durationSeconds": 180,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "paste",
+          "order": 2,
+          "displayText": "Stir in the gochujang, gochugaru and garlic. Fry for 1 minute.",
+          "speechText": "Stir in the gochujang, gochugaru and garlic. Fry for one minute.",
+          "ingredientIds": [
+            "gochujang",
+            "gochugaru",
+            "garlic"
+          ],
+          "audioId": "gochujang-jjigae-step-2",
+          "durationSeconds": 60,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "simmer",
+          "order": 3,
+          "displayText": "Add 2 1/2 cups water, the potato and the onion. Boil, then simmer 10 minutes, until the potato is soft.",
+          "speechText": "Add two and a half cups of water, the potato and the onion. Bring to a boil, then simmer for ten minutes, until the potato is soft.",
+          "ingredientIds": [
+            "water",
+            "potato",
+            "onion"
+          ],
+          "audioId": "gochujang-jjigae-step-3",
+          "durationSeconds": 600,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "tofu",
+          "order": 4,
+          "displayText": "Add the zucchini and tofu. Simmer 5 minutes.",
+          "speechText": "Add the zucchini and tofu. Simmer for five minutes.",
+          "ingredientIds": [
+            "zucchini",
+            "tofu"
+          ],
+          "audioId": "gochujang-jjigae-step-4",
+          "durationSeconds": 300,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "finish",
+          "order": 5,
+          "displayText": "Add the scallion and cook 1 minute. The broth should be thick and red.",
+          "speechText": "Add the scallion and cook for one minute. The broth should be thick and red.",
+          "ingredientIds": [
+            "scallion"
+          ],
+          "audioId": "gochujang-jjigae-step-5",
+          "durationSeconds": 60,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook gochujang jjigae, a stew with chili paste. Check your ingredients first.",
+        "speechText": "Let's cook gochujang jjigae, a stew with chili paste. Check your ingredients first.",
+        "audioId": "gochujang-jjigae-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 5 oz pork, 1 potato, 1/2 zucchini, 1/2 onion, 7 oz tofu, 2 tbsp gochujang, 1 tsp gochugaru, 1 tsp garlic, 2 1/2 cups water, and 1 scallion.",
+        "speechText": "You need five ounces of pork, a potato, half a zucchini, half an onion, seven ounces of tofu, two tablespoons of gochujang chili paste, gochugaru, garlic, two and a half cups of water, scallion.",
+        "audioId": "gochujang-jjigae-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Soy",
+        "Wheat"
+      ],
+      "safetyNotes": [
+        "Fatty pork can splatter while it cooks. Stand back and use a pot with a lid nearby.",
+        "Once simmered, take the pot off the heat. Check the largest pork piece reaches 145°F (63°C) on a food thermometer, then rest 3 minutes. Wash hands, board and knife in hot soapy water after raw pork."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/gochujang-jjigae",
+          "videoId": null,
+          "titleAtReview": "Gochujang Jjigae",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:46:38Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "janchi-guksu",
+      "schemaVersion": 1,
+      "revision": 1,
+      "locale": "en-US",
+      "status": "draft",
+      "title": "Janchi-guksu (Banquet Noodles)",
+      "koreanTitle": "잔치국수",
+      "romanizedTitle": "Janchi-guksu",
+      "summary": "Thin wheat noodles in a clear kelp and shiitake broth, topped with sauteed zucchini and carrot, seaweed and sesame.",
+      "categories": [
+        "stew",
+        "snack"
+      ],
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "totalMinutes": 50,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "broth",
+          "order": 1,
+          "title": "Broth",
+          "ingredients": [
+            {
+              "id": "water",
+              "name": "Water",
+              "amount": {
+                "value": 5,
+                "unit": "cups",
+                "display": "5 cups (1200 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "물",
+              "description": "Plain water for the broth. Classic janchi-guksu often uses anchovy stock; this version uses kelp and shiitake instead so it is fully vegan."
+            },
+            {
+              "id": "kelp",
+              "name": "Dried kelp (dasima)",
+              "amount": {
+                "value": 1,
+                "unit": "piece",
+                "display": "1 piece (4 inch / 10 cm square)"
+              },
+              "prep": "Wipe with a damp cloth, do not wash off the white powder",
+              "optional": false,
+              "substituteNote": "Kombu, the Japanese dried kelp, is a close match and is sold in most US supermarkets. The broth tastes almost the same.",
+              "koreanName": "다시마",
+              "description": "Thick dried sea kelp that gives the broth a clean, savory depth. It is lifted out before it turns bitter."
+            },
+            {
+              "id": "shiitake",
+              "name": "Dried shiitake mushrooms",
+              "amount": {
+                "value": 3,
+                "unit": "pieces",
+                "display": "3 pieces"
+              },
+              "prep": "Rinse quickly",
+              "optional": false,
+              "substituteNote": "Fresh shiitake work for the topping, but the broth will be milder and less savory.",
+              "koreanName": "건표고버섯",
+              "description": "Dried mushrooms that flavor the broth with a deep, meaty taste and are then sliced as a topping."
+            }
+          ]
+        },
+        {
+          "id": "toppings",
+          "order": 2,
+          "title": "Noodles and toppings",
+          "ingredients": [
+            {
+              "id": "noodle-water",
+              "name": "Water for the noodles",
+              "amount": {
+                "value": 8,
+                "unit": "cups",
+                "display": "8 cups (1920 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "물",
+              "description": "Plain water for boiling the noodles in a separate pot so the broth stays clear."
+            },
+            {
+              "id": "somyeon",
+              "name": "Somyeon (thin wheat noodles)",
+              "amount": {
+                "value": 8,
+                "unit": "oz",
+                "display": "8 oz (225 g)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Japanese somen are nearly identical. Angel hair pasta also works but is thicker and chewier.",
+              "koreanName": "소면",
+              "description": "Very thin, dried wheat noodles that cook in a few minutes and turn soft and slippery."
+            },
+            {
+              "id": "zucchini",
+              "name": "Zucchini",
+              "amount": {
+                "value": 1,
+                "unit": "small",
+                "display": "1 small"
+              },
+              "prep": "Cut into thin matchsticks",
+              "optional": false,
+              "substituteNote": "Korean zucchini (aehobak) is sweeter and firmer. Regular zucchini is fine.",
+              "koreanName": "애호박",
+              "description": "Mild, tender summer squash that is lightly sauteed for the topping."
+            },
+            {
+              "id": "carrot",
+              "name": "Carrot",
+              "amount": {
+                "value": 1,
+                "unit": "small",
+                "display": "1 small"
+              },
+              "prep": "Peel and cut into thin matchsticks",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "당근",
+              "description": "A sweet orange root vegetable that adds color and crunch."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 2,
+                "unit": "stalks",
+                "display": "2 stalks"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "대파",
+              "description": "Green onion that adds a fresh, mild bite as a garnish."
+            },
+            {
+              "id": "gim",
+              "name": "Roasted seaweed (gim)",
+              "amount": {
+                "value": 1,
+                "unit": "sheet",
+                "display": "1 sheet"
+              },
+              "prep": "Crumble or cut into thin strips",
+              "optional": false,
+              "substituteNote": "Plain roasted nori sheets work. Choose unseasoned nori if you can.",
+              "koreanName": "김",
+              "description": "Thin roasted seaweed sheet that adds a toasty, salty ocean flavor on top."
+            }
+          ]
+        },
+        {
+          "id": "seasoning",
+          "order": 3,
+          "title": "Seasoning",
+          "ingredients": [
+            {
+              "id": "soup-soy",
+              "name": "Guk-ganjang (soup soy sauce)",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Regular soy sauce (jin-ganjang) is darker and sweeter. Use 2 tsp, taste the broth, and add a pinch of salt if it needs more. Expect a browner broth.",
+              "koreanName": "국간장",
+              "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups. It is the main seasoning of the broth."
+            },
+            {
+              "id": "salt",
+              "name": "Salt",
+              "amount": {
+                "value": 0.5,
+                "unit": "tsp",
+                "display": "1/2 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Kosher salt or sea salt",
+              "koreanName": "소금",
+              "description": "Plain salt that rounds out the broth and the vegetables."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic that adds a gentle sharp note to the broth."
+            },
+            {
+              "id": "sesame-oil",
+              "name": "Toasted sesame oil",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "참기름",
+              "description": "Dark, nutty oil pressed from toasted sesame seeds, used to saute the vegetables."
+            },
+            {
+              "id": "sesame",
+              "name": "Toasted sesame seeds",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "통깨",
+              "description": "Whole sesame seeds with a nutty taste, sprinkled on top."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "start-broth",
+          "order": 1,
+          "displayText": "Put 5 cups water, the kelp and the dried shiitake in a pot. Bring to a boil over medium-high heat.",
+          "speechText": "Put five cups of water, the kelp and the dried shiitake in a pot. Bring to a boil over medium-high heat.",
+          "ingredientIds": [
+            "water",
+            "kelp",
+            "shiitake"
+          ],
+          "audioId": "janchi-guksu-step-1",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "Medium-high heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "simmer-kelp",
+          "order": 2,
+          "displayText": "Lower the heat to medium-low and simmer 10 minutes so the kelp and mushrooms flavor the water.",
+          "speechText": "Lower the heat to medium-low and simmer for ten minutes, so the kelp and mushrooms flavor the water.",
+          "ingredientIds": [
+            "kelp",
+            "shiitake"
+          ],
+          "audioId": "janchi-guksu-step-2",
+          "durationSeconds": 600,
+          "timerRecommended": true,
+          "temperature": "Medium-low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "remove-kelp",
+          "order": 3,
+          "displayText": "Lift out the kelp with tongs, then simmer the mushrooms 10 more minutes.",
+          "speechText": "Lift out the kelp with tongs, then simmer the mushrooms for ten more minutes.",
+          "ingredientIds": [
+            "kelp",
+            "shiitake"
+          ],
+          "audioId": "janchi-guksu-step-3",
+          "durationSeconds": 600,
+          "timerRecommended": true,
+          "temperature": "Medium-low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "season-broth",
+          "order": 4,
+          "displayText": "Remove the mushrooms and squeeze them dry. Stir 1 tbsp guk-ganjang, 1/2 tsp salt and 1 tsp garlic into the broth. Keep it warm on low.",
+          "speechText": "Remove the mushrooms and squeeze them dry. Stir one tablespoon of guk-ganjang, half a teaspoon of salt and one teaspoon of garlic into the broth. Keep it warm on low.",
+          "ingredientIds": [
+            "shiitake",
+            "soup-soy",
+            "salt",
+            "garlic"
+          ],
+          "audioId": "janchi-guksu-step-4",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "Low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "cut",
+          "order": 5,
+          "displayText": "Cut the mushroom caps into thin strips and discard the tough stems. Slice the scallions.",
+          "speechText": "Cut the mushroom caps into thin strips and discard the tough stems. Slice the scallions.",
+          "ingredientIds": [
+            "shiitake",
+            "scallion"
+          ],
+          "audioId": "janchi-guksu-step-5",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "saute",
+          "order": 6,
+          "displayText": "Heat 1 tbsp sesame oil in a pan. Stir the zucchini, carrot and mushrooms for 3 minutes until just tender.",
+          "speechText": "Heat one tablespoon of sesame oil in a pan. Stir the zucchini, carrot and mushrooms for three minutes, until just tender.",
+          "ingredientIds": [
+            "sesame-oil",
+            "zucchini",
+            "carrot",
+            "shiitake"
+          ],
+          "audioId": "janchi-guksu-step-6",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "boil-noodles",
+          "order": 7,
+          "displayText": "Boil 8 cups water in a second pot. Add the noodles and cook 4 minutes, stirring once or twice.",
+          "speechText": "Boil eight cups of water in a second pot. Add the noodles and cook for four minutes, stirring once or twice.",
+          "ingredientIds": [
+            "noodle-water",
+            "somyeon"
+          ],
+          "audioId": "janchi-guksu-step-7",
+          "durationSeconds": 240,
+          "timerRecommended": true,
+          "temperature": "High heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "rinse",
+          "order": 8,
+          "displayText": "Drain the noodles and rinse in cold water, rubbing gently, until they feel cool and no longer slippery. Drain well.",
+          "speechText": "Drain the noodles and rinse them in cold water, rubbing gently, until they feel cool and no longer slippery. Drain well.",
+          "ingredientIds": [
+            "somyeon"
+          ],
+          "audioId": "janchi-guksu-step-8",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "assemble",
+          "order": 9,
+          "displayText": "Divide the noodles between 2 bowls. Top with the vegetables, then ladle in the hot broth.",
+          "speechText": "Divide the noodles between two bowls. Top with the vegetables, then ladle in the hot broth.",
+          "ingredientIds": [
+            "somyeon",
+            "zucchini",
+            "carrot",
+            "shiitake"
+          ],
+          "audioId": "janchi-guksu-step-9",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "garnish",
+          "order": 10,
+          "displayText": "Finish with the seaweed, scallions and sesame seeds. Serve right away.",
+          "speechText": "Finish with the seaweed, scallions and sesame seeds. Serve right away.",
+          "ingredientIds": [
+            "gim",
+            "scallion",
+            "sesame"
+          ],
+          "audioId": "janchi-guksu-step-10",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook janchi-guksu, a Korean banquet noodle soup. Check your ingredients first.",
+        "speechText": "Let's cook janchi-guksu, a Korean banquet noodle soup. Check your ingredients first.",
+        "audioId": "janchi-guksu-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need water, kelp, dried shiitake, somyeon noodles, zucchini, carrot, scallions, seaweed, guk-ganjang, salt, garlic, sesame oil, and sesame seeds.",
+        "speechText": "You need water, kelp, dried shiitake, somyeon noodles, zucchini, carrot, scallions, seaweed, guk-ganjang, which is soup soy sauce, salt, garlic, sesame oil, and sesame seeds.",
+        "audioId": "janchi-guksu-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Soy",
+        "Wheat",
+        "Sesame"
+      ],
+      "safetyNotes": [
+        "Boiling broth and noodle water can scald. Lower food in slowly and drain away from your body.",
+        "Soy sauce and noodles contain wheat. Check the labels of the soy sauce and noodles to confirm they are vegan."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/janchi-guksu",
+          "videoId": null,
+          "titleAtReview": "Janchi-guksu (Banquet Noodles)",
+          "creatorAtReview": "YumYum recipe agent",
+          "watchedAt": "2026-12-09",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "Drafted by the YumYum recipe agent on 2026-12-09. Not cook-tested; quantities, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-12-09T07:47:44Z",
+      "updatedAt": "2026-12-09T07:49:36Z",
+      "publishedAt": null,
+      "audioReviewedAt": null
+    },
+    {
+      "id": "kare-raiseu",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Kare Raiseu (Korean Curry Rice)",
+      "koreanTitle": "카레라이스",
+      "romanizedTitle": "Kare-raiseu",
+      "summary": "Mild, yellow Korean curry with pork, potato, and carrot over rice.",
+      "categories": [
+        "rice"
+      ],
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "totalMinutes": 45,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "rice",
+              "name": "Warm cooked rice",
+              "amount": {
+                "value": 2,
+                "unit": "bowls",
+                "display": "2 bowls (about 2 cups, 400 g)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Any cooked white rice, reheated until hot",
+              "koreanName": "따뜻한 밥",
+              "description": "Freshly cooked short-grain rice, soft and slightly sticky."
+            },
+            {
+              "id": "pork",
+              "name": "Pork shoulder",
+              "amount": {
+                "value": 5,
+                "unit": "oz",
+                "display": "5 oz (150 g)"
+              },
+              "prep": "Cut into bite-size cubes",
+              "optional": false,
+              "substituteNote": "Chicken thigh or beef",
+              "koreanName": "돼지고기",
+              "description": "A tender, slightly fatty cut of pork that stays soft when simmered."
+            },
+            {
+              "id": "onion",
+              "name": "Onion",
+              "amount": {
+                "value": 0.5,
+                "unit": "piece",
+                "display": "1/2 medium"
+              },
+              "prep": "Cut into 1/2 inch (1.5 cm) pieces",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "양파",
+              "description": "A round onion that turns sweet and soft when cooked."
+            },
+            {
+              "id": "potato",
+              "name": "Potato",
+              "amount": {
+                "value": 1,
+                "unit": "piece",
+                "display": "1 medium"
+              },
+              "prep": "Peel and cut into 1/2 inch (1.5 cm) cubes",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "감자",
+              "description": "A starchy potato that softens and thickens the curry."
+            },
+            {
+              "id": "carrot",
+              "name": "Carrot",
+              "amount": {
+                "value": 0.5,
+                "unit": "piece",
+                "display": "1/2 medium"
+              },
+              "prep": "Cut into 1/2 inch (1.5 cm) cubes",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "당근",
+              "description": "A sweet orange root vegetable."
+            },
+            {
+              "id": "cooking-oil",
+              "name": "Cooking oil",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Any neutral oil, such as canola or sunflower",
+              "koreanName": "식용유",
+              "description": "Neutral oil for browning the pork."
+            },
+            {
+              "id": "water",
+              "name": "Water",
+              "amount": {
+                "value": 2.25,
+                "unit": "cups",
+                "display": "2 1/4 cups (540 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "물",
+              "description": "Plain water, the base of the curry."
+            },
+            {
+              "id": "curry-powder",
+              "name": "Korean curry powder",
+              "amount": {
+                "value": 3,
+                "unit": "tbsp",
+                "display": "3 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Japanese curry roux: about 1.5 oz (40 g), broken up, with less salt added",
+              "koreanName": "카레가루",
+              "description": "A mild, turmeric-yellow spice mix sold as a powder that thickens as it simmers."
+            },
+            {
+              "id": "salt",
+              "name": "Salt",
+              "amount": {
+                "value": null,
+                "unit": null,
+                "display": "To taste"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Kosher salt or sea salt",
+              "koreanName": "소금",
+              "description": "Plain salt for seasoning."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "cut",
+          "order": 1,
+          "displayText": "Cut the pork, onion, potato, and carrot into bite-size 1/2 inch pieces.",
+          "speechText": "Cut the pork, onion, potato, and carrot into bite-size pieces, about half an inch.",
+          "ingredientIds": [
+            "pork",
+            "onion",
+            "potato",
+            "carrot"
+          ],
+          "audioId": "kare-raiseu-step-1",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "sear",
+          "order": 2,
+          "displayText": "Heat 1 tbsp oil. Cook the pork and onion about 3 minutes, until the pork is no longer pink.",
+          "speechText": "Heat one tablespoon of oil. Cook the pork and onion for about three minutes, until the pork is no longer pink.",
+          "ingredientIds": [
+            "cooking-oil",
+            "pork",
+            "onion"
+          ],
+          "audioId": "kare-raiseu-step-2",
+          "durationSeconds": 180,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "simmer",
+          "order": 3,
+          "displayText": "Add the potato, carrot, and 2 cups water. Boil, then cover and simmer 15 minutes, until the potato is soft.",
+          "speechText": "Add the potato, carrot, and two cups of water. Bring to a boil, then cover and simmer for fifteen minutes, until the potato is soft.",
+          "ingredientIds": [
+            "potato",
+            "carrot",
+            "water"
+          ],
+          "audioId": "kare-raiseu-step-3",
+          "durationSeconds": 900,
+          "timerRecommended": true,
+          "temperature": "Low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "thicken",
+          "order": 4,
+          "displayText": "Stir 3 tbsp curry powder into 1/4 cup water, pour into the pot, and simmer 5 minutes, stirring.",
+          "speechText": "Stir three tablespoons of curry powder into a quarter cup of water, pour it into the pot, and simmer for five minutes, stirring often. The curry is ready when it coats a spoon.",
+          "ingredientIds": [
+            "curry-powder",
+            "water"
+          ],
+          "audioId": "kare-raiseu-step-4",
+          "durationSeconds": 300,
+          "timerRecommended": true,
+          "temperature": "Low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "serve",
+          "order": 5,
+          "displayText": "Add salt to taste. Spoon the curry over the rice.",
+          "speechText": "Add salt to taste. Spoon the curry over the rice.",
+          "ingredientIds": [
+            "salt",
+            "rice"
+          ],
+          "audioId": "kare-raiseu-step-5",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook kare raiseu, Korean curry rice. Check your ingredients first.",
+        "speechText": "Let's cook kare raiseu, Korean curry rice. Check your ingredients first.",
+        "audioId": "kare-raiseu-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 2 bowls warm rice, 5 oz pork, 1/2 onion, 1 potato, 1/2 carrot, 1 tbsp cooking oil, 2 1/4 cups water, 3 tbsp curry powder, and salt to taste.",
+        "speechText": "You need two bowls of rice, five ounces of pork, half an onion, one potato, half a carrot, one tablespoon of oil, two and a quarter cups of water, three tablespoons of curry powder, and salt.",
+        "audioId": "kare-raiseu-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Wheat"
+      ],
+      "safetyNotes": [
+        "Hot curry bubbles and splatters. Stir with the heat low and keep your hands back.",
+        "Wash your hands and the cutting board after handling raw pork. After the curry has simmered, check the largest piece of pork with a food thermometer. It must reach 145°F (63°C), then rest 3 minutes.",
+        "Use a thin-tip probe, or lift out the largest cube and insert the probe sideways into its center. Don't let the tip touch the pot.",
+        "If you use chicken, it must reach 165°F (74°C). Beef pieces need 145°F (63°C) with a 3 minute rest."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/kare-raiseu",
+          "videoId": null,
+          "titleAtReview": "Kare Raiseu (Korean Curry Rice)",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:42:49Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "kongnamul-guk",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Kongnamul-guk",
+      "koreanTitle": "콩나물국",
+      "romanizedTitle": "Kongnamul-guk",
+      "summary": "A clear, refreshing Korean soup made with soybean sprouts.",
+      "categories": [
+        "stew"
+      ],
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 13,
+      "totalMinutes": 18,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "sprouts",
+              "name": "Soybean sprouts",
+              "amount": {
+                "value": 7,
+                "unit": "oz",
+                "display": "7 oz (200 g)"
+              },
+              "prep": "Rinse well",
+              "optional": false,
+              "substituteNote": "Mung bean sprouts, but they are thinner and cook faster",
+              "koreanName": "콩나물",
+              "description": "Soybean sprouts with a crunchy stem and nutty head, larger than mung bean sprouts."
+            },
+            {
+              "id": "water",
+              "name": "Water",
+              "amount": {
+                "value": 4,
+                "unit": "cups",
+                "display": "4 cups (960 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "물",
+              "description": "Plain water, the base of the broth."
+            },
+            {
+              "id": "soup-soy",
+              "name": "Guk-ganjang (soup soy sauce)",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Regular soy sauce, though the broth turns darker",
+              "koreanName": "국간장",
+              "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 0.5,
+                "unit": "tsp",
+                "display": "1/2 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 0.5,
+                "unit": "stalk",
+                "display": "1/2 stalk"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": "1 to 2 regular scallions or the white part of 1/4 leek",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, thicker than a regular scallion and sweet once cooked."
+            },
+            {
+              "id": "salt",
+              "name": "Salt",
+              "amount": {
+                "value": null,
+                "unit": null,
+                "display": "To taste"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Kosher salt or sea salt",
+              "koreanName": "소금",
+              "description": "Plain salt for seasoning."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "wash",
+          "order": 1,
+          "displayText": "Rinse the sprouts under running water and remove any loose skins.",
+          "speechText": "Rinse the sprouts under running water, and remove any loose skins.",
+          "ingredientIds": [
+            "sprouts"
+          ],
+          "audioId": "kng-step-1",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "boil",
+          "order": 2,
+          "displayText": "Put 4 cups water and the sprouts in a pot, cover, and boil for 7 minutes.",
+          "speechText": "Put four cups of water and the sprouts in a pot, cover, and boil for seven minutes.",
+          "ingredientIds": [
+            "water",
+            "sprouts"
+          ],
+          "audioId": "kng-step-2",
+          "durationSeconds": 420,
+          "timerRecommended": true,
+          "temperature": "High heat",
+          "safetyNote": "If it boils over, lower the heat. Lift the lid away from your face to avoid hot steam.",
+          "media": null
+        },
+        {
+          "id": "season",
+          "order": 3,
+          "displayText": "Add 1 tbsp guk-ganjang and 1/2 tsp garlic, and boil for 3 more minutes.",
+          "speechText": "Add one tablespoon of guk-ganjang and half a teaspoon of garlic, and boil for three more minutes.",
+          "ingredientIds": [
+            "soup-soy",
+            "garlic"
+          ],
+          "audioId": "kng-step-3",
+          "durationSeconds": 180,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "finish",
+          "order": 4,
+          "displayText": "Add the scallion and season with salt to taste.",
+          "speechText": "Add the scallion and season with salt to taste.",
+          "ingredientIds": [
+            "scallion",
+            "salt"
+          ],
+          "audioId": "kng-step-4",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook kongnamul-guk, a Korean soybean sprout soup. Check your ingredients first.",
+        "speechText": "Let's cook kongnamul-guk, a Korean soybean sprout soup. Check your ingredients first.",
+        "audioId": "kng-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 7 oz soybean sprouts, 4 cups water, 1 tbsp guk-ganjang, 1/2 tsp minced garlic, 1/2 scallion, and salt to taste.",
+        "speechText": "You need seven ounces of soybean sprouts, four cups of water, one tablespoon of guk-ganjang, which is soup soy sauce, half a teaspoon of minced garlic, half a scallion, and salt to taste.",
+        "audioId": "kng-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Soy",
+        "Wheat"
+      ],
+      "safetyNotes": [
+        "Lift the lid away from your face to avoid burns from hot steam."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/kongnamul-guk",
+          "videoId": null,
+          "titleAtReview": "Kongnamul-guk",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-10-27",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written from the YumYum Korean seed on 2026-10-27. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-09-13T00:00:00Z",
+      "updatedAt": "2026-12-09T07:40:15Z",
+      "publishedAt": "2026-10-27T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "mandu-guk",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Mandu-guk (Dumpling Soup)",
+      "koreanTitle": "만둣국",
+      "romanizedTitle": "Mandu-guk",
+      "summary": "A comforting broth with plump dumplings and ribbons of egg.",
+      "categories": [
+        "stew"
+      ],
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "totalMinutes": 20,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "mandu",
+              "name": "Store-bought mandu (dumplings)",
+              "amount": {
+                "value": 10,
+                "unit": "pieces",
+                "display": "10 pieces (about 9 oz or 250 g)"
+              },
+              "prep": "Use frozen, no need to thaw",
+              "optional": false,
+              "substituteNote": "Potstickers or gyoza, any filling",
+              "koreanName": "만두",
+              "description": "Korean dumplings filled with pork, tofu and vegetables."
+            },
+            {
+              "id": "broth",
+              "name": "Beef or anchovy broth",
+              "amount": {
+                "value": 4,
+                "unit": "cups",
+                "display": "4 cups (960 ml)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Water plus 1 more tsp of guk-ganjang",
+              "koreanName": "육수",
+              "description": "Store-bought or homemade broth, the savory base of the soup."
+            },
+            {
+              "id": "soup-soy",
+              "name": "Guk-ganjang (soup soy sauce)",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Regular soy sauce, though the broth turns darker",
+              "koreanName": "국간장",
+              "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic."
+            },
+            {
+              "id": "egg",
+              "name": "Egg",
+              "amount": {
+                "value": 1,
+                "unit": "large",
+                "display": "1 large"
+              },
+              "prep": "Beat well",
+              "optional": false,
+              "substituteNote": "Skip the egg",
+              "koreanName": "달걀",
+              "description": "A beaten egg that forms soft ribbons in hot soup."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 1,
+                "unit": "stalk",
+                "display": "1 stalk"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": "Regular scallions",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, sweet once cooked."
+            },
+            {
+              "id": "sesame-oil",
+              "name": "Toasted sesame oil",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "참기름",
+              "description": "Dark, nutty oil made from toasted sesame seeds."
+            },
+            {
+              "id": "salt",
+              "name": "Salt",
+              "amount": {
+                "value": null,
+                "unit": null,
+                "display": "To taste"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Kosher salt or sea salt",
+              "koreanName": "소금",
+              "description": "Plain salt for seasoning."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "broth",
+          "order": 1,
+          "displayText": "Bring the broth, guk-ganjang and garlic to a boil.",
+          "speechText": "Bring the broth, guk-ganjang and garlic to a boil.",
+          "ingredientIds": [
+            "broth",
+            "soup-soy",
+            "garlic"
+          ],
+          "audioId": "mandu-guk-step-1",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "High heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "mandu",
+          "order": 2,
+          "displayText": "Add the mandu and boil 6 minutes, until they float. Check the package for exact timing.",
+          "speechText": "Add the mandu and boil for six minutes, until they float. Check the package for exact timing.",
+          "ingredientIds": [
+            "mandu"
+          ],
+          "audioId": "mandu-guk-step-2",
+          "durationSeconds": 360,
+          "timerRecommended": true,
+          "temperature": "High heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "egg",
+          "order": 3,
+          "displayText": "Lower the heat. Pour in the egg in a thin stream and stir once.",
+          "speechText": "Lower the heat. Pour in the egg in a thin stream and stir once.",
+          "ingredientIds": [
+            "egg"
+          ],
+          "audioId": "mandu-guk-step-3",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "Low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "finish",
+          "order": 4,
+          "displayText": "Add the scallion and sesame oil. Season with salt to taste.",
+          "speechText": "Add the scallion and sesame oil. Season with salt to taste.",
+          "ingredientIds": [
+            "scallion",
+            "sesame-oil",
+            "salt"
+          ],
+          "audioId": "mandu-guk-step-4",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook mandu-guk, a Korean dumpling soup. Check your ingredients first.",
+        "speechText": "Let's cook mandu-guk, a Korean dumpling soup. Check your ingredients first.",
+        "audioId": "mandu-guk-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 10 mandu, 4 cups broth, 1 tbsp guk-ganjang, 1 tsp garlic, 1 egg, 1 scallion, 1 tsp sesame oil, and salt to taste.",
+        "speechText": "You need ten mandu, which are dumplings, four cups of broth, one tablespoon of guk-ganjang, which is soup soy sauce, garlic, an egg, a scallion, one teaspoon of sesame oil, and salt.",
+        "audioId": "mandu-guk-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Egg",
+        "Fish",
+        "Soy",
+        "Wheat",
+        "Sesame"
+      ],
+      "safetyNotes": [
+        "Dumpling fillings stay hot. Cut one open and let it cool before eating.",
+        "Cook frozen pork dumplings until hot all the way through.",
+        "Anchovy broth contains fish. Check the label of store-bought broth and dumplings for allergens."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/mandu-guk",
+          "videoId": null,
+          "titleAtReview": "Mandu-guk (Dumpling Soup)",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:40:45Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "samgyeopsal-gui",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Samgyeopsal-gui (Grilled Pork Belly)",
+      "koreanTitle": "삼겹살구이",
+      "romanizedTitle": "Samgyeopsal-gui",
+      "summary": "Thick pork belly slices pan-grilled until crisp, eaten in lettuce wraps with ssamjang.",
+      "categories": [
+        "meat"
+      ],
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "totalMinutes": 27,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "pork",
+              "name": "Pork belly slices",
+              "amount": {
+                "value": 1,
+                "unit": "lb",
+                "display": "1 lb (450 g)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Thick-cut bacon, unsmoked if you can find it",
+              "koreanName": "삼겹살",
+              "description": "Fatty, unseasoned pork belly sliced about 1/4 inch (6 mm) thick, sold fresh or frozen at Asian grocers."
+            },
+            {
+              "id": "lettuce",
+              "name": "Lettuce leaves",
+              "amount": {
+                "value": 10,
+                "unit": "leaves",
+                "display": "10 leaves"
+              },
+              "prep": "Wash and pat dry",
+              "optional": false,
+              "substituteNote": "Perilla leaves, or romaine hearts",
+              "koreanName": "상추",
+              "description": "Soft red leaf or butterhead lettuce used as wraps."
+            },
+            {
+              "id": "garlic",
+              "name": "Garlic cloves",
+              "amount": {
+                "value": 5,
+                "unit": "cloves",
+                "display": "5 cloves"
+              },
+              "prep": "Slice 4 cloves thin, mince 1 clove",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "마늘",
+              "description": "Fresh garlic that grills sweet and soft."
+            },
+            {
+              "id": "kimchi",
+              "name": "Kimchi",
+              "amount": {
+                "value": 1,
+                "unit": "cup",
+                "display": "1 cup (150 g)"
+              },
+              "prep": "Cut into bite-size pieces",
+              "optional": true,
+              "substituteNote": null,
+              "koreanName": "김치",
+              "description": "Spicy, tangy fermented cabbage that crisps up in pork fat."
+            },
+            {
+              "id": "sesame-oil",
+              "name": "Toasted sesame oil",
+              "amount": {
+                "value": 2,
+                "unit": "tsp",
+                "display": "2 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "참기름",
+              "description": "Dark, nutty oil pressed from toasted sesame seeds."
+            },
+            {
+              "id": "salt",
+              "name": "Salt",
+              "amount": {
+                "value": 1,
+                "unit": "pinch",
+                "display": "1 pinch"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Kosher salt or sea salt",
+              "koreanName": "소금",
+              "description": "Plain salt mixed with the sesame oil as a dip."
+            }
+          ]
+        },
+        {
+          "id": "sauce",
+          "order": 2,
+          "title": "Ssamjang",
+          "ingredients": [
+            {
+              "id": "doenjang",
+              "name": "Doenjang",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "White or red miso, though it is milder",
+              "koreanName": "된장",
+              "description": "Salty, earthy Korean fermented soybean paste."
+            },
+            {
+              "id": "gochujang",
+              "name": "Gochujang",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "고추장",
+              "description": "A thick, sweet, spicy Korean red pepper paste."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 1,
+                "unit": "stalk",
+                "display": "1 stalk"
+              },
+              "prep": "Mince",
+              "optional": false,
+              "substituteNote": "2 regular scallions",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, mild and fresh."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "ssamjang",
+          "order": 1,
+          "displayText": "Mix the doenjang, gochujang, minced garlic, scallion, and 1 tsp sesame oil into a paste.",
+          "speechText": "Mix the doenjang, gochujang, minced garlic, scallion, and one teaspoon of sesame oil into a paste.",
+          "ingredientIds": [
+            "doenjang",
+            "gochujang",
+            "garlic",
+            "scallion",
+            "sesame-oil"
+          ],
+          "audioId": "samgyeopsal-gui-step-1",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "dip",
+          "order": 2,
+          "displayText": "Stir 1 tsp sesame oil with a pinch of salt in a small dish for dipping.",
+          "speechText": "Stir one teaspoon of sesame oil with a pinch of salt in a small dish, for dipping.",
+          "ingredientIds": [
+            "sesame-oil",
+            "salt"
+          ],
+          "audioId": "samgyeopsal-gui-step-2",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "prep",
+          "order": 3,
+          "displayText": "Wash and dry the lettuce. Slice 4 garlic cloves thin and put everything on the table.",
+          "speechText": "Wash and dry the lettuce. Slice four garlic cloves thin, and put everything on the table.",
+          "ingredientIds": [
+            "lettuce",
+            "garlic"
+          ],
+          "audioId": "samgyeopsal-gui-step-3",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "sear",
+          "order": 4,
+          "displayText": "Lay the pork in a dry pan over medium heat, without crowding. Cook 4 minutes until golden underneath.",
+          "speechText": "Lay the pork in a dry pan over medium heat, without crowding. Cook for four minutes, until golden underneath.",
+          "ingredientIds": [
+            "pork"
+          ],
+          "audioId": "samgyeopsal-gui-step-4",
+          "durationSeconds": 240,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "flip",
+          "order": 5,
+          "displayText": "Flip, add garlic and kimchi, cook 4 more minutes. Probe the thickest piece sideways. Under 145°F (63°C)? Cook 1 more minute, recheck. Move pork to a plate and rest 3 minutes.",
+          "speechText": "Flip, add garlic and kimchi, cook four more minutes. Probe the thickest piece. If under one hundred forty-five degrees Fahrenheit, cook one more minute. Move pork to a plate, rest three minutes.",
+          "ingredientIds": [
+            "pork",
+            "garlic",
+            "kimchi"
+          ],
+          "audioId": "samgyeopsal-gui-r2-step-5",
+          "durationSeconds": 240,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "cut",
+          "order": 6,
+          "displayText": "Blot the rested pork with a paper towel to remove extra fat. Cut it into bite-size pieces with kitchen scissors.",
+          "speechText": "Blot the rested pork with a paper towel to remove extra fat. Cut it into bite-size pieces with kitchen scissors.",
+          "ingredientIds": [
+            "pork"
+          ],
+          "audioId": "samgyeopsal-gui-r2-step-6",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "wrap",
+          "order": 7,
+          "displayText": "Place pork, a garlic slice, and a dab of ssamjang on a lettuce leaf. Fold it up and eat in one bite.",
+          "speechText": "Place a piece of pork, a garlic slice, and a dab of ssamjang on a lettuce leaf. Fold it up, and eat it in one bite.",
+          "ingredientIds": [
+            "lettuce",
+            "pork",
+            "garlic",
+            "doenjang"
+          ],
+          "audioId": "samgyeopsal-gui-step-7",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook samgyeopsal-gui, Korean grilled pork belly with lettuce wraps. Check your ingredients first.",
+        "speechText": "Let's cook samgyeopsal-gui, Korean grilled pork belly with lettuce wraps. Check your ingredients first.",
+        "audioId": "samgyeopsal-gui-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 1 lb pork belly, lettuce, garlic, kimchi, sesame oil, and salt. For ssamjang: doenjang, gochujang, and scallion.",
+        "speechText": "You need one pound of pork belly, lettuce, garlic, kimchi, sesame oil, and salt. For the ssamjang, which is wrap sauce: doenjang, which is soybean paste, gochujang, and scallion.",
+        "audioId": "samgyeopsal-gui-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Fish",
+        "Sesame",
+        "Shellfish",
+        "Soy",
+        "Wheat"
+      ],
+      "safetyNotes": [
+        "Pork belly releases hot fat that splatters. Use a splatter screen and keep your face back.",
+        "Cook pork to 145°F (63°C) in the thickest piece, then rest 3 minutes. Wash your hands and tools after touching raw pork.",
+        "Most kimchi contains fish sauce or salted shrimp. Check the label if you avoid fish or shellfish."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/samgyeopsal-gui",
+          "videoId": null,
+          "titleAtReview": "Samgyeopsal-gui (Grilled Pork Belly)",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:36:11Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "samgyetang",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Samgyetang (Ginseng Chicken Soup)",
+      "koreanTitle": "삼계탕",
+      "romanizedTitle": "Samgyetang",
+      "summary": "A whole small hen stuffed with sweet rice and simmered until the broth turns rich and milky.",
+      "categories": [
+        "stew"
+      ],
+      "servings": 2,
+      "prepMinutes": 45,
+      "cookMinutes": 65,
+      "totalMinutes": 110,
+      "difficulty": "medium",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "chicken",
+              "name": "Cornish hens",
+              "amount": {
+                "value": 2,
+                "unit": "hens",
+                "display": "2 hens (about 1 lb / 450 g each)"
+              },
+              "prep": "Rinse inside, remove giblets, pat dry",
+              "optional": false,
+              "substituteNote": "1 small chicken, about 2 lb, cooked 15 minutes longer",
+              "koreanName": "영계",
+              "description": "Young small chickens whose tender meat falls off the bone after simmering."
+            },
+            {
+              "id": "rice",
+              "name": "Sweet rice (glutinous rice)",
+              "amount": {
+                "value": 0.5,
+                "unit": "cup",
+                "display": "1/2 cup (100 g)"
+              },
+              "prep": "Rinse and soak 30 minutes, drain",
+              "optional": false,
+              "substituteNote": "Short-grain white rice",
+              "koreanName": "찹쌀",
+              "description": "Sticky short-grain rice that turns soft and chewy inside the hen."
+            },
+            {
+              "id": "garlic",
+              "name": "Garlic cloves",
+              "amount": {
+                "value": 8,
+                "unit": "cloves",
+                "display": "8 cloves"
+              },
+              "prep": "Peel, leave whole",
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "마늘",
+              "description": "Whole garlic that mellows in the broth."
+            },
+            {
+              "id": "jujube",
+              "name": "Dried jujubes",
+              "amount": {
+                "value": 4,
+                "unit": "jujubes",
+                "display": "4 jujubes"
+              },
+              "prep": "Rinse",
+              "optional": false,
+              "substituteNote": "Leave out",
+              "koreanName": "대추",
+              "description": "Small, dried red dates that taste mildly sweet and chewy."
+            },
+            {
+              "id": "ginseng",
+              "name": "Fresh ginseng root",
+              "amount": {
+                "value": 2,
+                "unit": "small roots",
+                "display": "2 small roots"
+              },
+              "prep": "Rinse well",
+              "optional": true,
+              "substituteNote": "Leave out, or use a few slices of ginger",
+              "koreanName": "인삼",
+              "description": "A bitter, earthy root that gives the soup its tonic flavor."
+            },
+            {
+              "id": "ginger",
+              "name": "Ginger",
+              "amount": {
+                "value": 2,
+                "unit": "slices",
+                "display": "2 slices"
+              },
+              "prep": null,
+              "optional": true,
+              "substituteNote": null,
+              "koreanName": "생강",
+              "description": "A spicy, fragrant root that keeps the broth from tasting gamey."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 1,
+                "unit": "stalk",
+                "display": "1 stalk"
+              },
+              "prep": "Slice thinly, for serving",
+              "optional": false,
+              "substituteNote": "1 to 2 regular scallions or the white part of 1/4 leek",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, thicker than a regular scallion and sweet once cooked."
+            },
+            {
+              "id": "water",
+              "name": "Water",
+              "amount": {
+                "value": 7,
+                "unit": "cups",
+                "display": "7 cups (1.7 L)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "물",
+              "description": "Plain water, the base of the broth."
+            },
+            {
+              "id": "salt",
+              "name": "Salt",
+              "amount": {
+                "value": null,
+                "unit": null,
+                "display": "To taste"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Kosher salt or sea salt",
+              "koreanName": "소금",
+              "description": "Plain salt for seasoning."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "soak",
+          "order": 1,
+          "displayText": "Rinse the sweet rice and soak it in cold water for 30 minutes, then drain.",
+          "speechText": "Rinse the sweet rice and soak it in cold water for thirty minutes, then drain.",
+          "ingredientIds": [
+            "rice"
+          ],
+          "audioId": "samgyetang-step-1",
+          "durationSeconds": 1800,
+          "timerRecommended": true,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "stuff",
+          "order": 2,
+          "displayText": "Fill each hen with 1/4 cup rice, 2 garlic cloves, 1 jujube and a ginseng root. Do not overfill.",
+          "speechText": "Fill each hen with a quarter cup of rice, two garlic cloves, one jujube, and a ginseng root. Do not overfill, because the rice swells.",
+          "ingredientIds": [
+            "chicken",
+            "rice",
+            "garlic",
+            "jujube",
+            "ginseng"
+          ],
+          "audioId": "samgyetang-step-2",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "tie",
+          "order": 3,
+          "displayText": "Cross the hen's legs and tie them with kitchen twine so the stuffing stays inside.",
+          "speechText": "Cross the hen's legs and tie them with kitchen twine, so the stuffing stays inside.",
+          "ingredientIds": [
+            "chicken"
+          ],
+          "audioId": "samgyetang-step-3",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "boil",
+          "order": 4,
+          "displayText": "Put the hens in a large pot with 4 garlic cloves, 2 jujubes, ginger and 7 cups water. Boil on high heat.",
+          "speechText": "Put the hens in a large pot with four garlic cloves, two jujubes, the ginger, and seven cups of water. Boil on high heat.",
+          "ingredientIds": [
+            "chicken",
+            "garlic",
+            "jujube",
+            "ginger",
+            "water"
+          ],
+          "audioId": "samgyetang-step-4",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "High heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "simmer",
+          "order": 5,
+          "displayText": "Lower to low, cover and simmer 50 minutes, until the rice is soft.",
+          "speechText": "Lower to low heat, cover, and simmer fifty minutes, until the rice is soft.",
+          "ingredientIds": [],
+          "audioId": "samgyetang-r2-step-5",
+          "durationSeconds": 3000,
+          "timerRecommended": true,
+          "temperature": "Low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "lift",
+          "order": 6,
+          "displayText": "Lift one hen out of the pot onto a plate with tongs.",
+          "speechText": "Lift one hen out of the pot onto a plate with tongs.",
+          "ingredientIds": [],
+          "audioId": "samgyetang-r2-step-6",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "check",
+          "order": 7,
+          "displayText": "Push a food thermometer into the thickest part of the thigh without touching bone, then into the center of the rice. Both must read at least 165°F (74°C).",
+          "speechText": "Push a food thermometer into the thickest part of the thigh, away from bone, then into the center of the rice. Both must reach one hundred sixty-five degrees Fahrenheit, seventy-four Celsius.",
+          "ingredientIds": [],
+          "audioId": "samgyetang-r2-step-7",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "recheck",
+          "order": 8,
+          "displayText": "If either is below 165°F (74°C), return the hen to the pot, cover and simmer 5 more minutes, then check again.",
+          "speechText": "If either is below one hundred sixty-five degrees Fahrenheit, return the hen to the pot, cover, and simmer five more minutes, then check again.",
+          "ingredientIds": [],
+          "audioId": "samgyetang-r2-step-8",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "Low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "serve",
+          "order": 9,
+          "displayText": "Remove the twine. Serve each hen in a bowl with broth, scallion and salt on the side.",
+          "speechText": "Remove the twine. Serve each hen in a bowl with broth, scallion, and salt on the side.",
+          "ingredientIds": [
+            "scallion",
+            "salt"
+          ],
+          "audioId": "samgyetang-step-6",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook samgyetang, a Korean ginseng chicken soup. It takes about two hours. Check your ingredients first.",
+        "speechText": "Let's cook samgyetang, a Korean ginseng chicken soup. It takes about two hours. Check your ingredients first.",
+        "audioId": "samgyetang-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 2 Cornish hens, 1/2 cup sweet rice, 8 garlic cloves, 4 jujubes, 2 ginseng roots, 2 ginger slices, 1 scallion, 7 cups water, salt.",
+        "speechText": "You need two Cornish hens, half a cup of sweet rice, eight garlic cloves, four jujubes, two optional ginseng roots, two ginger slices, one scallion, seven cups of water, and salt.",
+        "audioId": "samgyetang-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [],
+      "safetyNotes": [
+        "Poultry and the rice stuffing must both reach 165°F (74°C). Check the thickest part of the thigh and the center of the stuffing with a food thermometer. Wash hands and tools after raw poultry.",
+        "Let the pot cool a little before lifting the hens, and hold them with tongs."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/samgyetang",
+          "videoId": null,
+          "titleAtReview": "Samgyetang (Ginseng Chicken Soup)",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:25:06Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    },
+    {
+      "id": "tteokguk",
+      "schemaVersion": 1,
+      "revision": 2,
+      "locale": "en-US",
+      "status": "published",
+      "title": "Tteokguk (Rice Cake Soup)",
+      "koreanTitle": "떡국",
+      "romanizedTitle": "Tteokguk",
+      "summary": "A clear beef soup with chewy rice cake slices, eaten for the Korean New Year.",
+      "categories": [
+        "stew"
+      ],
+      "servings": 2,
+      "prepMinutes": 35,
+      "cookMinutes": 30,
+      "totalMinutes": 65,
+      "difficulty": "easy",
+      "heroIllustration": null,
+      "ingredientGroups": [
+        {
+          "id": "main",
+          "order": 1,
+          "title": "Main ingredients",
+          "ingredients": [
+            {
+              "id": "rice-cake",
+              "name": "Sliced rice cake (tteok)",
+              "amount": {
+                "value": 2,
+                "unit": "cups",
+                "display": "2 cups (about 10 oz or 300 g)"
+              },
+              "prep": "Soak in cold water for 30 minutes, then drain",
+              "optional": false,
+              "substituteNote": "Frozen sliced rice cakes, soaked for 1 hour",
+              "koreanName": "떡국떡",
+              "description": "Oval slices of chewy rice cake made for soup, mild and slightly sticky."
+            },
+            {
+              "id": "beef",
+              "name": "Beef brisket or sirloin",
+              "amount": {
+                "value": 4,
+                "unit": "oz",
+                "display": "4 oz (115 g)"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": "Ground beef",
+              "koreanName": "소고기",
+              "description": "Thin slices of beef that flavor the broth."
+            },
+            {
+              "id": "water",
+              "name": "Water",
+              "amount": {
+                "value": 5,
+                "unit": "cups",
+                "display": "5 cups (1.2 L)"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Store-bought beef broth for a deeper flavor",
+              "koreanName": "물",
+              "description": "Plain water, the base of the broth."
+            },
+            {
+              "id": "sesame-oil",
+              "name": "Toasted sesame oil",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": null,
+              "koreanName": "참기름",
+              "description": "Dark, nutty oil made from toasted sesame seeds."
+            },
+            {
+              "id": "garlic",
+              "name": "Minced garlic",
+              "amount": {
+                "value": 1,
+                "unit": "tsp",
+                "display": "1 tsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Jarred minced garlic",
+              "koreanName": "다진 마늘",
+              "description": "Finely chopped fresh garlic."
+            },
+            {
+              "id": "soup-soy",
+              "name": "Guk-ganjang (soup soy sauce)",
+              "amount": {
+                "value": 1,
+                "unit": "tbsp",
+                "display": "1 tbsp"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Regular soy sauce, though the broth turns darker",
+              "koreanName": "국간장",
+              "description": "A saltier, lighter-colored Korean soy sauce made for seasoning soups."
+            },
+            {
+              "id": "egg",
+              "name": "Egg",
+              "amount": {
+                "value": 1,
+                "unit": "large",
+                "display": "1 large"
+              },
+              "prep": "Beat well",
+              "optional": false,
+              "substituteNote": "Skip the egg",
+              "koreanName": "달걀",
+              "description": "A beaten egg that forms soft ribbons in hot soup."
+            },
+            {
+              "id": "scallion",
+              "name": "Scallion",
+              "amount": {
+                "value": 1,
+                "unit": "stalk",
+                "display": "1 stalk"
+              },
+              "prep": "Slice thinly",
+              "optional": false,
+              "substituteNote": "Regular scallions",
+              "koreanName": "대파",
+              "description": "A large Korean green onion, sweet once cooked."
+            },
+            {
+              "id": "salt",
+              "name": "Salt",
+              "amount": {
+                "value": null,
+                "unit": null,
+                "display": "To taste"
+              },
+              "prep": null,
+              "optional": false,
+              "substituteNote": "Kosher salt or sea salt",
+              "koreanName": "소금",
+              "description": "Plain salt for seasoning."
+            },
+            {
+              "id": "gim",
+              "name": "Roasted seaweed (gim)",
+              "amount": {
+                "value": 1,
+                "unit": "sheet",
+                "display": "1 sheet"
+              },
+              "prep": "Crumble or cut into thin strips",
+              "optional": true,
+              "substituteNote": "Skip it",
+              "koreanName": "김",
+              "description": "Thin, crisp sheets of roasted seaweed with a salty, toasty taste."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "soak",
+          "order": 1,
+          "displayText": "Soak the rice cakes in cold water for 30 minutes, then drain.",
+          "speechText": "Soak the rice cakes in cold water for thirty minutes, then drain.",
+          "ingredientIds": [
+            "rice-cake"
+          ],
+          "audioId": "tteokguk-step-1",
+          "durationSeconds": 1800,
+          "timerRecommended": true,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "beef",
+          "order": 2,
+          "displayText": "Stir-fry the beef with the sesame oil and garlic for 3 minutes, until no pink remains.",
+          "speechText": "Stir-fry the beef with the sesame oil and garlic for three minutes, until no pink remains.",
+          "ingredientIds": [
+            "beef",
+            "sesame-oil",
+            "garlic"
+          ],
+          "audioId": "tteokguk-step-2",
+          "durationSeconds": 180,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "broth",
+          "order": 3,
+          "displayText": "Add 5 cups water and simmer for 15 minutes. Skim off the foam.",
+          "speechText": "Add five cups of water and simmer for fifteen minutes. Skim off the foam.",
+          "ingredientIds": [
+            "water"
+          ],
+          "audioId": "tteokguk-step-3",
+          "durationSeconds": 900,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "cake",
+          "order": 4,
+          "displayText": "Add the rice cakes and guk-ganjang. Cook about 5 minutes, until the cakes float and feel soft.",
+          "speechText": "Add the rice cakes and guk-ganjang. Cook about five minutes, until the cakes float and feel soft.",
+          "ingredientIds": [
+            "rice-cake",
+            "soup-soy"
+          ],
+          "audioId": "tteokguk-step-4",
+          "durationSeconds": 300,
+          "timerRecommended": true,
+          "temperature": "Medium heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "egg",
+          "order": 5,
+          "displayText": "Pour the egg in a thin stream and stir once. Add the scallion and salt to taste.",
+          "speechText": "Pour the egg in a thin stream and stir once. Add the scallion and salt to taste.",
+          "ingredientIds": [
+            "egg",
+            "scallion",
+            "salt"
+          ],
+          "audioId": "tteokguk-step-5",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": "Low heat",
+          "safetyNote": null,
+          "media": null
+        },
+        {
+          "id": "finish",
+          "order": 6,
+          "displayText": "Serve topped with crumbled seaweed.",
+          "speechText": "Serve topped with crumbled seaweed.",
+          "ingredientIds": [
+            "gim"
+          ],
+          "audioId": "tteokguk-step-6",
+          "durationSeconds": null,
+          "timerRecommended": false,
+          "temperature": null,
+          "safetyNote": null,
+          "media": null
+        }
+      ],
+      "introSpeech": {
+        "displayText": "Let's cook tteokguk, a Korean rice cake soup. Check your ingredients first.",
+        "speechText": "Let's cook tteokguk, a Korean rice cake soup. Check your ingredients first.",
+        "audioId": "tteokguk-intro"
+      },
+      "ingredientSpeech": {
+        "displayText": "You need 2 cups sliced rice cake, 4 oz beef, 5 cups water, 1 tsp sesame oil, 1 tsp garlic, 1 tbsp guk-ganjang, 1 egg, 1 scallion, salt, and optional seaweed.",
+        "speechText": "You need two cups of rice cake, four ounces of beef, five cups of water, sesame oil, garlic, one tablespoon of guk-ganjang, which is soup soy sauce, an egg, a scallion, salt, and optional seaweed.",
+        "audioId": "tteokguk-ingredients"
+      },
+      "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+      "allergens": [
+        "Egg",
+        "Soy",
+        "Wheat",
+        "Sesame"
+      ],
+      "safetyNotes": [
+        "Rice cakes are sticky and stay very hot inside. Cut them and let them cool before eating.",
+        "Use a food thermometer. Beef slices should reach 145°F (63°C) and rest 3 minutes. If you use ground beef instead, cook it to 160°F (71°C).",
+        "Slices are thin, so pile several in the pot and probe the thickest pile, or pull out a thick piece. With the egg stirred in, the soup should read 160°F (71°C) at the thickest egg ribbons.",
+        "Wash your hands, board and knife after touching raw beef and egg."
+      ],
+      "sources": [
+        {
+          "type": "original",
+          "url": "https://yumyum.example/content/tteokguk",
+          "videoId": null,
+          "titleAtReview": "Tteokguk (Rice Cake Soup)",
+          "creatorAtReview": "YumYum content team",
+          "watchedAt": "2026-11-02",
+          "usage": "original",
+          "rightsStatus": "approved",
+          "attributionText": "YumYum original recipe",
+          "reviewNote": "English draft written by a YumYum agent on 2026-11-02 from general Korean home-cooking knowledge. Not cook-tested; measurements, allergens and safety lines await human review."
+        }
+      ],
+      "editor": "popo473056",
+      "cookTestedAt": null,
+      "rightsStatus": "approved",
+      "createdAt": "2026-11-02T00:00:00Z",
+      "updatedAt": "2026-12-09T07:44:37Z",
+      "publishedAt": "2026-11-02T00:00:00Z",
+      "audioReviewedAt": null
+    }
+  ],
+  "audio": []
+}

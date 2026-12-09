@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "Source",
+  "type": "object",
+  "required": ["type", "url", "titleAtReview", "creatorAtReview", "watchedAt", "usage", "rightsStatus"],
+  "properties": {
+    "type": { "enum": ["youtube_reference", "book", "original"] },
+    "url": { "$ref": "common.schema.json#/$defs/httpsUrl" },
+    "videoId": { "type": ["string", "null"], "maxLength": 32 },
+    "titleAtReview": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "creatorAtReview": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "watchedAt": { "$ref": "common.schema.json#/$defs/date" },
+    "usage": { "enum": ["facts_reference_only", "licensed", "original"] },
+    "rightsStatus": { "enum": ["pending", "approved", "rejected"] },
+    "attributionText": { "type": ["string", "null"], "maxLength": 200 },
+    "reviewNote": { "type": ["string", "null"], "maxLength": 500 }
+  }
+}

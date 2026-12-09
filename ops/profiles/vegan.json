@@ -1,0 +1,32 @@
+{
+  "id": "vegan",
+  "label": "Vegan cooks",
+  "locale": "en-US",
+  "audience": "Vegan home cooks who avoid every animal product, including the hidden ones in Korean pantry staples such as anchovy stock, fish sauce, salted shrimp, oyster sauce and beef stock powder.",
+  "forbiddenExceptions": ["coconut milk", "coconut cream", "soy milk", "oat milk", "almond milk", "rice milk", "peanut butter", "cocoa butter", "butter lettuce", "butternut", "eggplant", "vegan mayo", "vegan butter", "vegan cheese", "plant-based"],
+  "forbiddenIngredients": [
+    {"id": "anchovy", "en": ["anchovy", "anchovies", "dried anchovy", "anchovy stock", "anchovy broth"], "ko": ["멸치", "잔멸치", "멸치육수", "멸치 육수", "멸치액젓"]},
+    {"id": "dried-shrimp", "en": ["dried shrimp"], "ko": ["건새우", "마른 새우"]},
+    {"id": "fish-sauce", "en": ["fish sauce", "anchovy fish sauce", "sand lance sauce"], "ko": ["액젓", "멸치액젓", "까나리액젓"]},
+    {"id": "salted-shrimp", "en": ["salted shrimp", "saeujeot"], "ko": ["새우젓"]},
+    {"id": "jeotgal", "en": ["jeotgal", "salted seafood"], "ko": ["젓갈", "조개젓", "명란젓", "오징어젓"]},
+    {"id": "oyster-sauce", "en": ["oyster sauce"], "ko": ["굴소스"]},
+    {"id": "beef-stock-powder", "en": ["beef stock powder", "beef bouillon", "beef dashida", "dashida", "dasida", "beef broth powder", "beef stock cube"], "ko": ["다시다", "소고기 다시다", "쇠고기 다시다"]},
+    {"id": "dashi", "en": ["dashi", "bonito", "katsuobushi"], "ko": ["가쓰오", "가다랑어"]},
+    {"id": "bone-broth", "en": ["bone broth", "beef broth", "chicken broth", "pork broth", "meat broth", "meat stock", "chicken stock", "beef stock"], "ko": ["사골", "곰탕 육수", "고기 육수", "닭 육수", "소고기 육수"]},
+    {"id": "meat", "en": ["meat", "beef", "pork", "lamb", "ham", "bacon", "sausage", "sausages", "hot dog", "hot dogs", "spam", "luncheon meat", "brisket", "short rib", "short ribs", "ribs", "bulgogi", "samgyeopsal", "lard", "gelatin"], "ko": ["고기", "소고기", "쇠고기", "돼지", "양고기", "햄", "베이컨", "소시지", "스팸", "갈비", "삼겹살", "사태", "양지", "라드", "젤라틴"]},
+    {"id": "poultry", "en": ["chicken", "hen", "hens", "turkey", "duck"], "ko": ["닭", "영계", "오리고기", "칠면조"]},
+    {"id": "seafood", "en": ["fish", "seafood", "tuna", "salmon", "mackerel", "pollock", "cod", "squid", "octopus", "shrimp", "prawn", "clam", "clams", "oyster", "oysters", "mussel", "mussels", "crab", "abalone", "scallop", "fish cake"], "ko": ["생선", "해물", "참치", "연어", "고등어", "동태", "북어", "명태", "오징어", "낙지", "새우", "조개", "바지락", "굴", "홍합", "꽃게", "게살", "전복", "가리비", "어묵"]},
+    {"id": "egg", "en": ["egg", "eggs", "mayo", "mayonnaise"], "ko": ["달걀", "계란", "메추리알", "마요네즈"]},
+    {"id": "dairy", "en": ["milk", "cheese", "butter", "cream", "yogurt", "yoghurt", "ghee", "whey"], "ko": ["우유", "치즈", "버터", "크림", "요거트"]},
+    {"id": "honey", "en": ["honey"], "ko": ["꿀", "벌꿀"]}
+  ],
+  "doneness": {
+    "poultryF": 165,
+    "groundF": 160,
+    "wholeF": 145,
+    "fishF": 145,
+    "restMinutes": 3,
+    "longSimmerSeconds": 300
+  }
+}

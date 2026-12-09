@@ -1,4 +1,101 @@
-# YumYum (냠냠이): MVP result
+# YumYum (냠냠이)
+
+## Final project (2026-12): recipe ops agent team
+
+| | |
+|---|---|
+| Name | 박준혁 (Park Junhyeok) |
+| Class section (분반) | 3학기 |
+| Service | 냠냠이 (YumYum) recipe ops agent team |
+| App Store | https://apps.apple.com/us/app/yumyume/id6829632671 |
+| Site | https://popo473056.github.io/yumyum-app/ |
+| Repository | https://github.com/popo473056/yumyum-ref |
+| Monitor | GitHub Actions workflow `content-monitor` (every 3 hours) |
+| Final slides | [`slides/yumyum-final.html`](slides/yumyum-final.html) |
+
+### Problem
+
+The app teaches Korean cooking in English, and its recipes ship inside the app binary. Adding a dish or fixing a safety error meant an App Store update. Recipes written by a model also drift: a draft can say "cook until the chicken looks done" and omit the 165°F (74°C) temperature, which is a food-safety defect. The ops team adds and repairs recipes in the live app without an update, and a deterministic checker plus a human stand between a model draft and a user.
+
+### Roles
+
+| Step | Who | Output |
+|---|---|---|
+| Draft | drafter agent (`claude -p`, `ops/agents/drafter.md`) | `ops/queue/<id>/candidate.json` |
+| Code gate | `ops/check.py`: JSON Schema plus domain rules (`ops/rules.py`, `ops/profiles/`) | `check.json` |
+| Verify | verifier agent (`ops/agents/verifier.md`) | `verify.json`: approve, revise or reject |
+| Approve | a person, `ops/approve.py <id>` | `ops/content/approved/<id>.json` |
+| Publish | `ops/publish.py` | channel manifest, `ops/releases.jsonl` |
+| Watch | `ops/monitor.py` in Actions, `ops/daily.py` at 09:05 (`ops/launchd/`) | heartbeat, email on failure |
+
+Details and measured limits are in [`ops/README.md`](ops/README.md). Run records of the agents are in `ops/queue/`, the approved recipes in `ops/content/approved/`, incidents in `ops/runs/incidents.md`.
+
+### Quick start
+
+Tested with Python 3.13.12 on macOS. Check and monitor use only the standard library and need no keys.
+
+1. Run the checker on a clean agent-made recipe, then on the broken sample (dakgalbi with the chicken temperature removed):
+
+```sh
+python3 ops/check.py ops/content/approved/dakgalbi.json
+python3 ops/check.py samples/broken-dakgalbi.json
+```
+
+Output for the clean recipe (exit code 0):
+
+```json
+{
+  "ok": true,
+  "errors": [],
+  "warnings": []
+}
+```
+
+Output for the broken sample (exit code 1):
+
+```json
+{
+  "ok": false,
+  "errors": [
+    {
+      "rule": "doneness.visual-only",
+      "path": "steps[7]",
+      "message": "step cooks poultry without a temperature or safe-doneness cue (color or juices alone is not accepted)"
+    }
+  ],
+  "warnings": []
+}
+```
+
+2. Run the monitor against the live staging channel (exit code 0 when the manifest, the bundle hash and every audio file check out):
+
+```sh
+python3 ops/monitor.py --manifest https://yum-content-apne2.s3.ap-northeast-2.amazonaws.com/staging/manifest.json
+```
+
+3. Unit tests that need no private files:
+
+```sh
+python3 -m unittest ops/test_rules.py ops/test_pipeline.py ops/test_daily.py
+```
+
+4. The full pipeline (`ops/pipeline.py`) calls the `claude` CLI, so it needs Claude Code logged in. Publishing (`ops/publish.py`) needs `boto3`, AWS keys for the `yum-` resources, and the private app's Dart contract validator. Variable names are in [`.env.example`](.env.example).
+
+`apps/mobile/assets/seed/en-US.json` here is a small sample seed built only from the agent-made recipes, so the checker's cross-recipe rules run. The real seed has 55 recipes and stays private.
+
+### What stays private and why
+
+| Private | Why |
+|---|---|
+| Flutter app source, iOS adapter, app tests | The author decided to keep the app source closed |
+| The 55-recipe seed and its 400 audio files | Same decision; the recipes the agents made are public in `ops/content/` |
+| AWS keys, `.env` | Secrets |
+
+### Final slides
+
+[`slides/yumyum-final.html`](slides/yumyum-final.html)
+
+## Midterm MVP (2026-11)
 
 Midterm MVP submission for KMU AI에이전트실무 2026.
 
@@ -12,9 +109,9 @@ Midterm MVP submission for KMU AI에이전트실무 2026.
 | Site, privacy policy, photo credits | https://popo473056.github.io/yumyum-app/ |
 | Slides | [`slides/yumyum-mvp-result.html`](slides/yumyum-mvp-result.html) (22 slides, the file submitted to the classroom) |
 
-## What this repository contains, and what it leaves out
+### What this repository contains, and what it leaves out
 
-This repository is a public reference for the midterm review. It holds the slides, the demo link, the verification evidence, and the agent work log.
+This repository is a public reference for the midterm review. It holds the slides, the demo link, the verification evidence, and the agent work log. The final project tooling (`ops/`) is described above.
 
 The app source code is not in this repository and is not public. The author decided to keep it private. The app ships as a binary through the US App Store, so you can run it without the source.
 
@@ -27,7 +124,7 @@ The app source code is not in this repository and is not public. The author deci
 
 Because the source stays private, you cannot rebuild the app from this repository. The commands and file paths cited below refer to the private repository so that the evidence stays traceable. This repository contains no keys, tokens, or personal data of other people.
 
-## Rubric map
+### Rubric map
 
 | Rubric item | Where to find it |
 |---|---|
@@ -37,7 +134,7 @@ Because the source stays private, you cannot rebuild the app from this repositor
 | 4. 공개와 재현 | This README, [`LICENSE`](LICENSE), [`.gitignore`](.gitignore), [`.env.example`](.env.example), [What this repository contains](#what-this-repository-contains-and-what-it-leaves-out) |
 | 5. 에이전트 작업 기록 | [Agent work log](#agent-work-log) |
 
-## Problem
+### Problem
 
 Picture an English speaker who cannot read Korean and wants to cook doenjang-jjigae for the first time. Three things get in the way:
 
@@ -49,7 +146,7 @@ YumYum answers each one. Every dish shows its Hangul name large with the officia
 
 This problem statement is a hypothesis. No target user has tested it yet (see V1 and V2 below).
 
-## Demo
+### Demo
 
 - Video, 1 minute: https://drive.google.com/file/d/1yIAQTaCCPLN8-uF-fGDIpBfJZtncOKxi/view?usp=sharing
 - The same video is embedded in slide 6 of [`slides/yumyum-mvp-result.html`](slides/yumyum-mvp-result.html).
@@ -57,7 +154,7 @@ This problem statement is a hypothesis. No target user has tested it yet (see V1
 
 The video is an edited simulator recording. The timer wait is cut, and the Korean narration is synthetic speech (Qwen3-TTS, preset voice) added for the intro. It is not a recording of the app's own voice guide or alarm sound. Verification 3 covers voice commands on a real iPhone.
 
-## How to run
+### How to run
 
 1. Use the app: on an iPhone with a US App Store account, install YumYum from https://apps.apple.com/us/app/yumyume/id6829632671 . It needs no login and no network after install. The app is listed only in the US storefront; without a US account, steps 2 and 3 show the same flows.
 2. Watch the demo: open the Google Drive link above. Anyone with the link can view it.
@@ -65,7 +162,7 @@ The video is an edited simulator recording. The timer wait is cut, and the Korea
 
 No environment variables or secrets are needed for any of these steps. [`.env.example`](.env.example) says so.
 
-## What the MVP does
+### What the MVP does
 
 - 55 Korean recipes with 290 cooking steps, 143 of them with timers, and 400 English voice-guide clips.
 - Ingredient glossary: Hangul name, plain English description, substitutes.
@@ -73,7 +170,7 @@ No environment variables or secrets are needed for any of these steps. [`.env.ex
 - English voice commands (72 phrases mapped to 11 actions), parsed on the device by a fixed dictionary. The app calls no LLM and no server at run time.
 - No account, no ads, no data collection. The App Store listing declares "Data Not Collected".
 
-## Changes from the proposal
+### Changes from the proposal
 
 The proposal dates from 2026-10-23. The released version dates from 2026-11-03.
 
@@ -90,7 +187,7 @@ The proposal dates from 2026-10-23. The released version dates from 2026-11-03.
 
 Unchanged: no revenue features, no LLM calls while the app runs, no server, no login.
 
-## Verification
+### Verification
 
 Six checks, each with the command or source, the result, and the date.
 
@@ -105,7 +202,7 @@ Six checks, each with the command or source, the result, and the date.
 
 The 9 voice-command misses: 3 with no result (slower, faster, done), 2 "stop cooking" heard as "Start cooking", 2 "back" heard as "Bad", 1 "next" heard as "No", and 1 "go back" recognized at confidence 0.21 and ignored. Kitchen noise and other voices are untested.
 
-### Proposal checks still open
+#### Proposal checks still open
 
 Checks 1 to 6 show that the app works and shipped. They do not replace the user checks from the proposal.
 
@@ -115,9 +212,9 @@ Checks 1 to 6 show that the app works and shipped. They do not replace the user 
 | V2: understand unknown ingredients through the glossary | 0 missing glossary entries; at least 80% "now I know" answers | Partly done. The glossary coverage test passes; tester understanding is untested |
 | V3: timer alarm | 10 runs on an iPhone, each within ±2 s, 5 of them with the screen off | Partly done. Alarm playback and the end screen checked on an iPhone 15; the 10-run timing test is not done |
 
-## Agent work log
+### Agent work log
 
-### What the agents did
+#### What the agents did
 
 - Main session (Claude Opus): split the work, drafted designs, merged results.
 - Workers (mostly Claude Sonnet): code, recipe drafts, image processing, documents.
@@ -139,7 +236,7 @@ Checks 1 to 6 show that the app works and shipped. They do not replace the user 
 
 Every session read the repository rules (`AGENTS.md`) and the build checklist first. One rule held throughout: no item is marked done until its pass condition is checked. 183 commits over 18 working days (09-02 to 11-03).
 
-### What the author checked or fixed
+#### What the author checked or fixed
 
 - Scope: adjusted the proposal scope, and on 10-28 chose to switch off out-of-scope features instead of deleting them.
 - Device: on 10-29 cooked the rolled-omelette recipe by voice. Yes, Next, Repeat, and Go back all worked (quiet room, one speaker).
@@ -147,7 +244,7 @@ Every session read the repository rules (`AGENTS.md`) and the build checklist fi
 - Rights: set the photo source and license rules and the recipe credit line. All 55 recipes stay at `rightsStatus: pending`; the human content review is not done.
 - Accounts: accepted the Apple developer terms and filled in the privacy answers. On the author's request, an agent submitted the build for review through the API.
 
-### Where it got stuck and how it recovered
+#### Where it got stuck and how it recovered
 
 | Problem | Recovery |
 |---|---|
@@ -160,7 +257,7 @@ Every session read the repository rules (`AGENTS.md`) and the build checklist fi
 | After an account move, agents could not open the original Figma file | Built a new Figma file and recreated the 24 implemented screens (10-30) |
 | App Store export failed with `PLA Update available` | The account owner accepted the updated agreement; rerun gave `VALID` (11-02) |
 
-## Plan to the final
+### Plan to the final
 
 | Priority | Item |
 |---|---|
@@ -175,6 +272,6 @@ Release form and place: iPhone app on the US App Store, free, with the site at h
 
 Source: the app source stays private. This repository is the public record for the course.
 
-## License
+### License
 
 See [`LICENSE`](LICENSE). The slides and this README belong to the author. Third-party material inside the slides keeps its own license: food photos adapted from Wikimedia Commons (CC0, CC BY, CC BY-SA; per-image credits at https://popo473056.github.io/yumyum-app/credits.html) and the Gowun Dodum font (SIL Open Font License 1.1).

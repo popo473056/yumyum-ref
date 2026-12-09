@@ -1,0 +1,82 @@
+{
+  "id": "vegan-sundubu-jjigae",
+  "mode": "add",
+  "profile": "ops/profiles/vegan.json",
+  "model": "sonnet",
+  "status": "ready_for_human",
+  "startedAt": "2026-12-09T09:37:56Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T09:37:56Z",
+      "end": "2026-12-09T09:39:17Z",
+      "seconds": 80.5,
+      "model": "sonnet",
+      "total_cost_usd": 0.26533569999999995,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 14214,
+        "cache_creation_input_tokens": 27715,
+        "cache_read_input_tokens": 120305
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd ops/queue/vegan-sundubu-jjigae && sed -i 's/\\\"Oyster or enoki mushrooms\\\"/\\\"Enoki or king trumpet mushrooms\\\"/' candidate.json && cd ../../.. &&"
+      ],
+      "result": "The last check came back `ok: true` with no errors or warnings. The draft is at `ops/queue/vegan-sundubu-jjigae/candidate.json`. My first check flagged \"oyster\" in a mushroom substitute note, so I replaced it with enoki or king trumpet. That fix was the only change between the two checks.\n\nFor the human editor to double-check:\n- **Title:** I used \"Bigeon Sundubu-jjigae\" as `romanizedTitle` (Revised Romanization of 비건). The title itself uses \"Vegan\".\n- **Quantities:** The broth ratio (2½ cups water to 3 dried shiitake and a 4-inch kelp piece) and the gochugaru amount (1½ tbsp) are estimates. Nothing was cook-tested.\n- **Substitutes:** The cayenne ratio (about a third of the gochugaru amount) and the 2 tsp of regular soy sauce in place of 1 tbsp guk-ganjang are my estimates.\n- **Labels:** The safety notes tell the cook to check soy sauce, gochugaru and kelp seasonings for wheat or animal-derived additives. I left out kimchi and egg, since kimchi often contains fish sauce or salted shrimp."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T09:39:17Z",
+      "end": "2026-12-09T09:39:17Z",
+      "seconds": 0.1,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T09:39:17Z",
+      "end": "2026-12-09T09:39:39Z",
+      "seconds": 22.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.07002639999999999,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 2233,
+        "cache_creation_input_tokens": 11162,
+        "cache_read_input_tokens": 14682
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [],
+        "checked": [
+          "Chart URL https://www.cdc.gov/food-safety/prevention/index.html worked. The recipe has no raw meat, poultry, fish, shellfish or egg, so no doneness temperature or rest time is needed, and none is claimed.",
+          "Vegan profile: no forbidden ingredient in ingredients, substitutes or steps. The broth is kelp plus dried shiitake, with no anchovy, dashida or fish sauce. The safetyNotes warn to check labels for hidden animal-derived ingredients.",
+          "Allergens: Soy (tofu, guk-ganjang), Wheat (soy sauce) and Sesame (toasted sesame oil) are all listed. No other ingredient or substituteNote adds an allergen.",
+          "Names: 비건 순두부찌개 romanizes under Revised Romanization as Bigeon Sundubu-jjigae, which matches romanizedTitle. Every ingredient koreanName is the correct Korean word.",
+          "Plausibility: amounts suit 2 servings (1 tbsp guk-ganjang, 1/2 tsp salt, 1 1/2 tbsp gochugaru, 12 oz tofu, 2 1/2 cups water). Metric conversions are correct (600 ml, 336 g, 84 g). prep 20 + cook 25 = 45 total. Step durations fit within that.",
+          "Step order and ingredient use: soak, simmer, strain, bloom chile in oil, add broth, vegetables, tofu, finish. Every ingredient is used. The hot-oil splatter and chile-burn warnings are present.",
+          "Substitutes: gochugaru is not replaced by gochujang, and the guk-ganjang to jin-ganjang substitute gives a reduced amount. Neither adds an allergen.",
+          "Speech: speechText matches displayText. Timers appear only on the waiting steps (1, 2, 6, 7).",
+          "Contract fields: audio ids are correct, status is draft, rights are pending, source type is original, cookTestedAt is null. I re-read the checker output ({ok: true, no errors or warnings}) and did not re-run the checker."
+        ]
+      },
+      "result": "eded, and none is claimed.\",\"Vegan profile: no forbidden ingredient in ingredients, substitutes or steps. The broth is kelp plus dried shiitake, with no anchovy, dashida or fish sauce. The safetyNotes warn to check labels for hidden animal-derived ingredients.\",\"Allergens: Soy (tofu, guk-ganjang), Wheat (soy sauce) and Sesame (toasted sesame oil) are all listed. No other ingredient or substituteNote adds an allergen.\",\"Names: 비건 순두부찌개 romanizes under Revised Romanization as Bigeon Sundubu-jjigae, which matches romanizedTitle. Every ingredient koreanName is the correct Korean word.\",\"Plausibility: amounts suit 2 servings (1 tbsp guk-ganjang, 1/2 tsp salt, 1 1/2 tbsp gochugaru, 12 oz tofu, 2 1/2 cups water). Metric conversions are correct (600 ml, 336 g, 84 g). prep 20 + cook 25 = 45 total. Step durations fit within that.\",\"Step order and ingredient use: soak, simmer, strain, bloom chile in oil, add broth, vegetables, tofu, finish. Every ingredient is used. The hot-oil splatter and chile-burn warnings are present.\",\"Substitutes: gochugaru is not replaced by gochujang, and the guk-ganjang to jin-ganjang substitute gives a reduced amount. Neither adds an allergen.\",\"Speech: speechText matches displayText. Timers appear only on the waiting steps (1, 2, 6, 7).\",\"Contract fields: audio ids are correct, status is draft, rights are pending, source type is original, cookTestedAt is null. I re-read the checker output ({ok: true, no errors or warnings}) and did not re-run the checker.\"]}"
+    }
+  ],
+  "catches": [],
+  "dish": "Vegan Sundubu-jjigae (비건 순두부찌개, soft tofu stew with no seafood, meat or egg)",
+  "checkSha256": "530860a856fa2b82ea8a5f789c44fa80f5e7e89b146d78bfa348cb415ac23517",
+  "reason": "",
+  "finishedAt": "2026-12-09T09:39:39Z",
+  "totalSeconds": 104,
+  "totalCostUsd": 0.3354
+}

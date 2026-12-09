@@ -1,0 +1,347 @@
+{
+  "id": "ojingeo-bokkeum",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "draft",
+  "title": "Ojingeo-bokkeum (Spicy Stir-fried Squid)",
+  "koreanTitle": "오징어볶음",
+  "romanizedTitle": "Ojingeo-bokkeum",
+  "summary": "Squid and vegetables stir-fried fast in a spicy-sweet red pepper sauce, served with rice.",
+  "categories": [
+    "side"
+  ],
+  "servings": 3,
+  "prepMinutes": 15,
+  "cookMinutes": 10,
+  "totalMinutes": 25,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "squid",
+          "name": "Cleaned squid",
+          "amount": {
+            "value": 1,
+            "unit": "lb",
+            "display": "1 lb (450 g)"
+          },
+          "prep": "Pull out any remaining insides, rinse and pat dry",
+          "optional": false,
+          "substituteNote": "Thawed frozen cleaned squid works well; cuttlefish is chewier and takes about a minute longer",
+          "koreanName": "오징어",
+          "description": "A mild, slightly sweet sea mollusk that turns tender when cooked briefly and rubbery when cooked too long."
+        },
+        {
+          "id": "onion",
+          "name": "Yellow onion",
+          "amount": {
+            "value": 1,
+            "unit": "medium",
+            "display": "1 medium"
+          },
+          "prep": "Slice into 1/2 inch (1 cm) strips",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양파",
+          "description": "A sweet, juicy vegetable that softens in the pan and balances the heat."
+        },
+        {
+          "id": "carrot",
+          "name": "Carrot",
+          "amount": {
+            "value": 0.5,
+            "unit": "medium",
+            "display": "1/2 medium"
+          },
+          "prep": "Peel and slice into thin half-moons",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "당근",
+          "description": "A sweet orange root vegetable that adds color and crunch."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallions",
+          "amount": {
+            "value": 2,
+            "unit": "stalks",
+            "display": "2 stalks"
+          },
+          "prep": "Cut into 2 inch (5 cm) pieces",
+          "optional": false,
+          "substituteNote": "Korean large green onion (daepa), if you can find it, is sweeter",
+          "koreanName": "파",
+          "description": "Mild green onions that add a fresh bite at the end."
+        },
+        {
+          "id": "oil",
+          "name": "Neutral cooking oil",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Canola, avocado or vegetable oil",
+          "koreanName": "식용유",
+          "description": "A flavorless oil for high-heat stir-frying."
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "title": "Sauce",
+      "ingredients": [
+        {
+          "id": "gochugaru",
+          "name": "Gochugaru (Korean red pepper flakes)",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Look for coarse Korean flakes in Asian grocers. Do not swap in gochujang, which is a salty paste. Cayenne is much hotter, so use about half as much and expect less fruity flavor",
+          "koreanName": "고춧가루",
+          "description": "Dried red pepper flakes with a smoky, mildly sweet heat that gives the dish its red color."
+        },
+        {
+          "id": "gochujang",
+          "name": "Gochujang (red pepper paste)",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "No true substitute. Do not use gochugaru in its place; the sauce would lose its body and sweetness. Sriracha mixed with a little extra sugar is a rough stand-in with a sharper, thinner taste",
+          "koreanName": "고추장",
+          "description": "A thick fermented red pepper paste that is spicy, sweet and savory; it thickens the sauce."
+        },
+        {
+          "id": "soy-sauce",
+          "name": "Soy sauce (jin-ganjang)",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any regular soy sauce. Do not use guk-ganjang (soup soy sauce), which is saltier and lighter, unless you cut the amount by about a third",
+          "koreanName": "진간장",
+          "description": "Regular dark Korean soy sauce that seasons the sauce with salty depth."
+        },
+        {
+          "id": "sugar",
+          "name": "Sugar",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Honey or corn syrup gives a glossier sauce",
+          "koreanName": "설탕",
+          "description": "Plain sugar that rounds out the heat."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic for a pungent base flavor."
+        },
+        {
+          "id": "rice-wine",
+          "name": "Rice wine",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Mirin, which is sweeter, or dry sherry",
+          "koreanName": "맛술",
+          "description": "Sweet cooking wine that softens the sea smell of the squid."
+        },
+        {
+          "id": "sesame-oil",
+          "name": "Toasted sesame oil",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "참기름",
+          "description": "Dark, nutty oil pressed from toasted sesame seeds, added at the end for aroma."
+        },
+        {
+          "id": "sesame",
+          "name": "Toasted sesame seeds",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "통깨",
+          "description": "Whole sesame seeds with a nutty taste, used as a garnish."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cut-squid",
+      "order": 1,
+      "displayText": "Cut the squid body into 1/2 inch (1 cm) rings. Cut the tentacles into 2 inch (5 cm) pieces.",
+      "speechText": "Cut the squid body into half inch rings. Cut the tentacles into two inch pieces.",
+      "ingredientIds": [
+        "squid"
+      ],
+      "audioId": "ojingeo-bokkeum-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": "Wash your hands, board and knife after handling raw squid.",
+      "media": null
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "displayText": "Mix the gochugaru, gochujang, soy sauce, sugar, garlic and rice wine in a small bowl.",
+      "speechText": "Mix the gochugaru, gochujang, soy sauce, sugar, garlic and rice wine in a small bowl.",
+      "ingredientIds": [
+        "gochugaru",
+        "gochujang",
+        "soy-sauce",
+        "sugar",
+        "garlic",
+        "rice-wine"
+      ],
+      "audioId": "ojingeo-bokkeum-step-2",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "vegetables",
+      "order": 3,
+      "displayText": "Heat the oil in a large skillet. Stir-fry the onion and carrot for 2 minutes until the onion turns glossy.",
+      "speechText": "Heat the oil in a large skillet. Stir-fry the onion and carrot for two minutes, until the onion turns glossy.",
+      "ingredientIds": [
+        "oil",
+        "onion",
+        "carrot"
+      ],
+      "audioId": "ojingeo-bokkeum-step-3",
+      "durationSeconds": 120,
+      "timerRecommended": true,
+      "temperature": "Medium-high heat",
+      "safetyNote": "Hot oil can splatter. Keep the vegetables dry and stir with a long spoon.",
+      "media": null
+    },
+    {
+      "id": "stir-fry",
+      "order": 4,
+      "displayText": "Add the squid and the sauce. Stir-fry on high 2 to 3 minutes, until the squid is pearly and opaque and curls up. Do not overcook.",
+      "speechText": "Add the squid and the sauce. Stir-fry on high heat for two to three minutes, until the squid is pearly and opaque and curls up. Do not overcook.",
+      "ingredientIds": [
+        "squid"
+      ],
+      "audioId": "ojingeo-bokkeum-step-4",
+      "durationSeconds": 180,
+      "timerRecommended": true,
+      "temperature": "High heat",
+      "safetyNote": "Wet squid can pop and splatter in the hot pan. Stand back and stir carefully.",
+      "media": null
+    },
+    {
+      "id": "finish",
+      "order": 5,
+      "displayText": "Turn off the heat. Stir in the scallions, sesame oil and sesame seeds. Serve hot with rice.",
+      "speechText": "Turn off the heat. Stir in the scallions, sesame oil and sesame seeds. Serve hot with rice.",
+      "ingredientIds": [
+        "scallion",
+        "sesame-oil",
+        "sesame"
+      ],
+      "audioId": "ojingeo-bokkeum-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook ojingeo-bokkeum, a Korean spicy stir-fried squid. Check your ingredients first.",
+    "speechText": "Let's cook ojingeo-bokkeum, a Korean spicy stir-fried squid. Check your ingredients first.",
+    "audioId": "ojingeo-bokkeum-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 1 lb squid, onion, carrot, scallions, oil. Sauce: gochugaru, gochujang, soy sauce, sugar, garlic, rice wine, sesame oil, sesame seeds.",
+    "speechText": "You need one pound of squid, onion, carrot, scallions, and oil. For the sauce: gochugaru, gochujang, soy sauce, sugar, garlic, rice wine, sesame oil, and sesame seeds.",
+    "audioId": "ojingeo-bokkeum-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Shellfish",
+    "Soy",
+    "Wheat",
+    "Sesame"
+  ],
+  "safetyNotes": [
+    "Raw squid juices carry bacteria. Wash your hands, board and tools after handling it, and keep it apart from the cooked dish.",
+    "Hot oil and wet squid can splatter. Pat the squid dry and stir with a long spoon.",
+    "Gochujang and some soy sauces contain wheat, and brands vary. Check the label if you avoid wheat or soy."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/ojingeo-bokkeum",
+      "videoId": null,
+      "titleAtReview": "Ojingeo-bokkeum (Spicy Stir-fried Squid)",
+      "creatorAtReview": "YumYum recipe agent",
+      "watchedAt": "2026-12-09",
+      "usage": "original",
+      "rightsStatus": "pending",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "Drafted by the YumYum recipe agent on 2026-12-09. Not cook-tested; quantities, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "YumYum recipe agent",
+  "cookTestedAt": null,
+  "rightsStatus": "pending",
+  "createdAt": "2026-12-09T09:26:49Z",
+  "updatedAt": "2026-12-09T09:26:49Z",
+  "publishedAt": null,
+  "audioReviewedAt": null
+}

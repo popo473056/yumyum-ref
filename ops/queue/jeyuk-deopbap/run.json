@@ -3,7 +3,7 @@
   "mode": "fix",
   "profile": "ops/profiles/default.json",
   "model": "sonnet",
-  "status": "ready_for_human",
+  "status": "approved",
   "startedAt": "2026-12-09T07:50:50Z",
   "stages": [
     {
@@ -117,5 +117,12 @@
   "reason": "",
   "finishedAt": "2026-12-09T07:52:11Z",
   "totalSeconds": 82,
-  "totalCostUsd": 0.2809
+  "totalCostUsd": 0.2809,
+  "human": {
+    "decision": "approve",
+    "by": "popo473056",
+    "at": "2026-12-09T09:27:46Z",
+    "reviewSeconds": 3.3,
+    "note": "terminal opened by the agent at the operator request; decision typed by the operator"
+  }
 }

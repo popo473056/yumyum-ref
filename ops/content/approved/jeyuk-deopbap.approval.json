@@ -1,0 +1,11 @@
+{
+  "id": "jeyuk-deopbap",
+  "mode": "fix",
+  "revision": 2,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T09:27:46Z",
+  "checkSha256": "eaf76b86908f7eb7d4d00f6269b27f5ac2969a12987ab0855bf761585d81d1d7",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 3.3,
+  "note": "terminal opened by the agent at the operator request; decision typed by the operator"
+}

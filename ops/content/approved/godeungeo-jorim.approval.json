@@ -1,0 +1,11 @@
+{
+  "id": "godeungeo-jorim",
+  "mode": "add",
+  "revision": 1,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T09:27:37Z",
+  "checkSha256": "a3c1dc2d50d937a31c610bde6476f7624a061b53e9ee71858d6080ce7f346320",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 92.8,
+  "note": "terminal opened by the agent at the operator request; decision typed by the operator"
+}

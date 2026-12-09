@@ -1,0 +1,15 @@
+{
+  "verdict": "approve",
+  "issues": [],
+  "checked": [
+    "Chart URL https://www.cdc.gov/food-safety/prevention/index.html worked. The recipe has no raw meat, poultry, fish, shellfish or egg, so no doneness temperature or rest time is needed, and none is claimed.",
+    "Vegan profile: no forbidden ingredient in ingredients, substitutes or steps. The broth is kelp plus dried shiitake, with no anchovy, dashida or fish sauce. The safetyNotes warn to check labels for hidden animal-derived ingredients.",
+    "Allergens: Soy (tofu, guk-ganjang), Wheat (soy sauce) and Sesame (toasted sesame oil) are all listed. No other ingredient or substituteNote adds an allergen.",
+    "Names: 비건 순두부찌개 romanizes under Revised Romanization as Bigeon Sundubu-jjigae, which matches romanizedTitle. Every ingredient koreanName is the correct Korean word.",
+    "Plausibility: amounts suit 2 servings (1 tbsp guk-ganjang, 1/2 tsp salt, 1 1/2 tbsp gochugaru, 12 oz tofu, 2 1/2 cups water). Metric conversions are correct (600 ml, 336 g, 84 g). prep 20 + cook 25 = 45 total. Step durations fit within that.",
+    "Step order and ingredient use: soak, simmer, strain, bloom chile in oil, add broth, vegetables, tofu, finish. Every ingredient is used. The hot-oil splatter and chile-burn warnings are present.",
+    "Substitutes: gochugaru is not replaced by gochujang, and the guk-ganjang to jin-ganjang substitute gives a reduced amount. Neither adds an allergen.",
+    "Speech: speechText matches displayText. Timers appear only on the waiting steps (1, 2, 6, 7).",
+    "Contract fields: audio ids are correct, status is draft, rights are pending, source type is original, cookTestedAt is null. I re-read the checker output ({ok: true, no errors or warnings}) and did not re-run the checker."
+  ]
+}

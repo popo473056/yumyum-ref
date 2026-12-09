@@ -1,0 +1,408 @@
+{
+  "id": "godeungeo-jorim",
+  "schemaVersion": 1,
+  "revision": 1,
+  "locale": "en-US",
+  "status": "draft",
+  "title": "Godeungeo-jorim (Braised Mackerel)",
+  "koreanTitle": "고등어조림",
+  "romanizedTitle": "Godeungeo-jorim",
+  "summary": "Mackerel pieces braised over soft radish and onion in a spicy soy and red pepper sauce, served with rice.",
+  "categories": [
+    "side",
+    "rice"
+  ],
+  "servings": 4,
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "totalMinutes": 50,
+  "difficulty": "easy",
+  "heroIllustration": null,
+  "ingredientGroups": [
+    {
+      "id": "main",
+      "order": 1,
+      "title": "Main ingredients",
+      "ingredients": [
+        {
+          "id": "mackerel",
+          "name": "Mackerel pieces",
+          "amount": {
+            "value": 1,
+            "unit": "lb",
+            "display": "1 lb (450 g)"
+          },
+          "prep": "Rinse, pat dry and cut crosswise into 4 pieces about 2 inches (5 cm) wide, bones in",
+          "optional": false,
+          "substituteNote": "Spanish mackerel or pacific mackerel steaks. Fattier fish like bluefish also work, with a stronger taste.",
+          "koreanName": "고등어",
+          "description": "An oily, rich-tasting fish. The fat holds up to the spicy sauce and keeps the fish moist."
+        },
+        {
+          "id": "radish",
+          "name": "Korean radish",
+          "amount": {
+            "value": 8,
+            "unit": "oz",
+            "display": "8 oz (225 g)"
+          },
+          "prep": "Peel and cut into 1/2 inch (1 cm) thick slices",
+          "optional": false,
+          "substituteNote": "Daikon, which is a close match and slightly milder.",
+          "koreanName": "무",
+          "description": "A thick, crisp white radish that turns soft and sweet in the sauce and forms a bed for the fish."
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "amount": {
+            "value": 1,
+            "unit": "medium",
+            "display": "1 medium"
+          },
+          "prep": "Cut into thick slices",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "양파",
+          "description": "Adds sweetness to the braising liquid."
+        },
+        {
+          "id": "scallion",
+          "name": "Scallion",
+          "amount": {
+            "value": 2,
+            "unit": "stalks",
+            "display": "2 stalks"
+          },
+          "prep": "Cut into 2 inch (5 cm) pieces",
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "대파",
+          "description": "Green onion that adds a fresh, mild bite at the end."
+        },
+        {
+          "id": "chili",
+          "name": "Green chili pepper",
+          "amount": {
+            "value": 1,
+            "unit": "whole",
+            "display": "1 whole"
+          },
+          "prep": "Slice thinly",
+          "optional": true,
+          "substituteNote": "Serrano is the closest in heat. Jalapeno is milder.",
+          "koreanName": "청양고추",
+          "description": "A hot green pepper that adds a sharp, fresh heat. Skip it for a milder dish."
+        },
+        {
+          "id": "water",
+          "name": "Water",
+          "amount": {
+            "value": 1.5,
+            "unit": "cups",
+            "display": "1 1/2 cups (360 ml)"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": null,
+          "koreanName": "물",
+          "description": "Plain water for the braising liquid."
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "title": "Sauce",
+      "ingredients": [
+        {
+          "id": "gochugaru",
+          "name": "Gochugaru (red pepper flakes)",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "No true substitute. Crushed red pepper flakes are hotter and less fruity, so use about half as much. Do not use gochujang in its place.",
+          "koreanName": "고춧가루",
+          "description": "Korean dried red pepper flakes with a fruity, smoky heat. They color the sauce and give it its spice."
+        },
+        {
+          "id": "gochujang",
+          "name": "Gochujang (red pepper paste)",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "No exact substitute. Sriracha mixed with a little miso is sweeter and thinner. Do not use gochugaru in its place.",
+          "koreanName": "고추장",
+          "description": "A thick, fermented red pepper paste that is salty, sweet and spicy. It thickens and deepens the sauce."
+        },
+        {
+          "id": "soy-sauce",
+          "name": "Soy sauce",
+          "amount": {
+            "value": 3,
+            "unit": "tbsp",
+            "display": "3 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Any regular soy sauce (jin-ganjang). Do not use soup soy sauce (guk-ganjang), which is saltier.",
+          "koreanName": "진간장",
+          "description": "Regular fermented soybean sauce that seasons the braise."
+        },
+        {
+          "id": "sugar",
+          "name": "Sugar",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Honey or brown sugar",
+          "koreanName": "설탕",
+          "description": "Plain sugar that balances the salt and heat."
+        },
+        {
+          "id": "garlic",
+          "name": "Minced garlic",
+          "amount": {
+            "value": 1,
+            "unit": "tbsp",
+            "display": "1 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Jarred minced garlic",
+          "koreanName": "다진 마늘",
+          "description": "Finely chopped fresh garlic."
+        },
+        {
+          "id": "ginger",
+          "name": "Grated ginger",
+          "amount": {
+            "value": 1,
+            "unit": "tsp",
+            "display": "1 tsp"
+          },
+          "prep": "Peel and grate",
+          "optional": false,
+          "substituteNote": "Jarred grated ginger",
+          "koreanName": "생강",
+          "description": "Fresh ginger that helps cover the strong smell of the fish."
+        },
+        {
+          "id": "rice-wine",
+          "name": "Rice wine",
+          "amount": {
+            "value": 2,
+            "unit": "tbsp",
+            "display": "2 tbsp"
+          },
+          "prep": null,
+          "optional": false,
+          "substituteNote": "Mirin, which is sweeter, or dry sherry",
+          "koreanName": "맛술",
+          "description": "Sweet cooking wine that softens the fishy smell."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep-fish",
+      "order": 1,
+      "displayText": "Rinse the mackerel under cold water and pat dry with paper towels. Cut crosswise into 4 pieces about 2 inches (5 cm) wide, bones in.",
+      "speechText": "Rinse the mackerel under cold water and pat it dry with paper towels. Cut crosswise into four pieces about two inches wide, bones in.",
+      "ingredientIds": [
+        "mackerel"
+      ],
+      "audioId": "godeungeo-jorim-step-1",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": "Raw fish can carry bacteria. Use a separate board and knife for the fish, or wash them with hot soapy water before using them on anything else. Wash your hands afterward.",
+      "media": null
+    },
+    {
+      "id": "sauce",
+      "order": 2,
+      "displayText": "In a bowl, mix the gochugaru, gochujang, soy sauce, sugar, garlic, ginger and rice wine.",
+      "speechText": "In a bowl, mix the gochugaru, gochujang, soy sauce, sugar, garlic, ginger, and rice wine.",
+      "ingredientIds": [
+        "gochugaru",
+        "gochujang",
+        "soy-sauce",
+        "sugar",
+        "garlic",
+        "ginger",
+        "rice-wine"
+      ],
+      "audioId": "godeungeo-jorim-step-2",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "bed",
+      "order": 3,
+      "displayText": "Spread the radish and onion in a wide, shallow pot. Pour in 1 1/2 cups water and bring to a boil.",
+      "speechText": "Spread the radish and onion in a wide, shallow pot. Pour in one and a half cups of water and bring to a boil.",
+      "ingredientIds": [
+        "radish",
+        "onion",
+        "water"
+      ],
+      "audioId": "godeungeo-jorim-step-3",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "High heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "soften",
+      "order": 4,
+      "displayText": "Cover and cook for 10 minutes, until the radish starts to turn soft.",
+      "speechText": "Cover and cook for ten minutes, until the radish starts to turn soft.",
+      "ingredientIds": [
+        "radish"
+      ],
+      "audioId": "godeungeo-jorim-step-4",
+      "durationSeconds": 600,
+      "timerRecommended": true,
+      "temperature": "Medium-high heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "add-fish",
+      "order": 5,
+      "displayText": "Lay the mackerel on top of the radish, skin side up. Pour the sauce over the fish.",
+      "speechText": "Lay the mackerel on top of the radish, skin side up. Pour the sauce over the fish.",
+      "ingredientIds": [
+        "mackerel"
+      ],
+      "audioId": "godeungeo-jorim-step-5",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Medium heat",
+      "safetyNote": "Wash your hands, board and knife with hot soapy water after touching the raw fish.",
+      "media": null
+    },
+    {
+      "id": "simmer",
+      "order": 6,
+      "displayText": "Cover and simmer 15 minutes, spooning sauce over the fish.",
+      "speechText": "Cover and simmer for fifteen minutes, spooning sauce over the fish.",
+      "ingredientIds": [
+        "mackerel"
+      ],
+      "audioId": "godeungeo-jorim-step-6",
+      "durationSeconds": 900,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": "The sauce can splatter. Lift the lid away from your face and spoon carefully.",
+      "media": null
+    },
+    {
+      "id": "check-temp",
+      "order": 7,
+      "displayText": "Push a food thermometer into the thickest part of the thickest piece, not touching bone. It must read at least 145°F (63°C). If lower, simmer covered 2 more minutes and check again.",
+      "speechText": "Push a thermometer into the thickest piece, away from bone. It must read at least one hundred forty-five degrees Fahrenheit. If lower, simmer covered two more minutes and check again.",
+      "ingredientIds": [
+        "mackerel"
+      ],
+      "audioId": "godeungeo-jorim-step-7",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "finish-pot",
+      "order": 8,
+      "displayText": "Add the scallions and chili. Simmer uncovered for 2 minutes, until the sauce is slightly thick.",
+      "speechText": "Add the scallions and chili. Simmer uncovered for two minutes, until the sauce is slightly thick.",
+      "ingredientIds": [
+        "scallion",
+        "chili"
+      ],
+      "audioId": "godeungeo-jorim-step-8",
+      "durationSeconds": 120,
+      "timerRecommended": true,
+      "temperature": "Medium heat",
+      "safetyNote": null,
+      "media": null
+    },
+    {
+      "id": "serve",
+      "order": 9,
+      "displayText": "Serve hot with steamed rice. Spoon the radish and sauce over the rice. Watch for small bones.",
+      "speechText": "Serve hot with steamed rice. Spoon the radish and sauce over the rice. Watch for small bones.",
+      "ingredientIds": [
+        "radish"
+      ],
+      "audioId": "godeungeo-jorim-step-9",
+      "durationSeconds": null,
+      "timerRecommended": false,
+      "temperature": null,
+      "safetyNote": null,
+      "media": null
+    }
+  ],
+  "introSpeech": {
+    "displayText": "Let's cook godeungeo-jorim, a Korean braised mackerel. Check your ingredients first.",
+    "speechText": "Let's cook godeungeo-jorim, a Korean braised mackerel. Check your ingredients first.",
+    "audioId": "godeungeo-jorim-intro"
+  },
+  "ingredientSpeech": {
+    "displayText": "You need 1 lb mackerel, radish, onion, scallions, chili, water. Sauce: gochugaru, gochujang, soy sauce, sugar, garlic, ginger, rice wine.",
+    "speechText": "You need one pound of mackerel, radish, onion, scallions, chili, and water. For the sauce: gochugaru, gochujang, soy sauce, sugar, garlic, ginger, and rice wine.",
+    "audioId": "godeungeo-jorim-ingredients"
+  },
+  "voiceVersion": "qwen3-tts-12hz-1.7b-customvoice-ryan-2",
+  "allergens": [
+    "Fish",
+    "Soy",
+    "Wheat"
+  ],
+  "safetyNotes": [
+    "Raw fish can carry bacteria. Wash your hands, board and knife after handling the mackerel, and keep it away from ready-to-eat food.",
+    "Hot braising liquid can splatter. Lift the lid away from your face.",
+    "Gochujang and soy sauce usually contain wheat, and some brands add other allergens. Check the labels.",
+    "Mackerel has small bones. Warn children and check each bite."
+  ],
+  "sources": [
+    {
+      "type": "original",
+      "url": "https://yumyum.example/content/godeungeo-jorim",
+      "videoId": null,
+      "titleAtReview": "Godeungeo-jorim (Braised Mackerel)",
+      "creatorAtReview": "YumYum recipe agent",
+      "watchedAt": "2026-12-09",
+      "usage": "original",
+      "rightsStatus": "approved",
+      "attributionText": "YumYum original recipe",
+      "reviewNote": "Drafted by the YumYum recipe agent on 2026-12-09. Not cook-tested; quantities, allergens and safety lines await human review."
+    }
+  ],
+  "editor": "popo473056",
+  "cookTestedAt": null,
+  "rightsStatus": "approved",
+  "createdAt": "2026-12-09T08:40:09Z",
+  "updatedAt": "2026-12-09T08:41:28Z",
+  "publishedAt": null,
+  "audioReviewedAt": null
+}

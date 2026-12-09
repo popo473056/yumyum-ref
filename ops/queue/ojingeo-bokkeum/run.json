@@ -1,0 +1,96 @@
+{
+  "id": "ojingeo-bokkeum",
+  "mode": "add",
+  "profile": "ops/profiles/default.json",
+  "model": "sonnet",
+  "status": "ready_for_human",
+  "startedAt": "2026-12-09T09:26:49Z",
+  "stages": [
+    {
+      "stage": "draft",
+      "round": 1,
+      "start": "2026-12-09T09:26:49Z",
+      "end": "2026-12-09T09:27:58Z",
+      "seconds": 69.3,
+      "model": "sonnet",
+      "total_cost_usd": 0.23572890000000002,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 12773,
+        "cache_creation_input_tokens": 24780,
+        "cache_read_input_tokens": 85718
+      },
+      "num_turns": 8,
+      "is_error": false,
+      "permission_denials": [
+        "Bash {\"command\": \"cd ops/queue/ojingeo-bokkeum && python3.13 - <<'E'\\nimport json\\nd=json.load(open('candidate.json'))\\ns=d['steps']\\na=s[4]\\na['displayText']=\\\"Add "
+      ],
+      "result": "The last check (run 2 of 4) returned ok: true, with no errors or warnings. The candidate is at `ops/queue/ojingeo-bokkeum/candidate.json`.\n- **Squid allergen:** I labeled squid as Shellfish, because the allergen list has no separate mollusk word. Please confirm that is the label you want.\n- **Squid doneness:** The squid cue is \"pearly and opaque\" with no temperature, per the shrimp, crab and squid rule.\n- **Quantities to cook-test:** Sauce quantities (2 tbsp gochugaru, 1 tbsp gochujang) and the 2–3 minute stir-fry time are untested for 1 lb of squid.\n- **Substitutes to review:** I wrote a gochujang substitute note (sriracha with extra sugar, a rough stand-in). I also wrote a note for scallions, which are not a hard-to-find ingredient. Both are worth a look.\n- **Category:** It is filed under `side` only. It is often served as a main with rice, so you could add `rice`."
+    },
+    {
+      "stage": "check",
+      "round": 1,
+      "start": "2026-12-09T09:27:58Z",
+      "end": "2026-12-09T09:27:58Z",
+      "seconds": 0.1,
+      "ok": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "verify",
+      "round": 1,
+      "start": "2026-12-09T09:27:58Z",
+      "end": "2026-12-09T09:28:26Z",
+      "seconds": 27.7,
+      "model": "sonnet",
+      "total_cost_usd": 0.0788151,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 2689,
+        "cache_creation_input_tokens": 12233,
+        "cache_read_input_tokens": 11769
+      },
+      "num_turns": 6,
+      "is_error": false,
+      "permission_denials": [],
+      "output": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "path": "steps[3].displayText",
+            "problem": "Squid doneness relies on appearance (\"pearly and opaque and curls up\"). The chart has no squid entry, and a probe is not practical for 1/2 inch rings, so appearance is the accepted cue. The step also never says the squid is cooked through.",
+            "fix": "Optional wording: \"...until the squid is opaque and white all the way through, the rings curl up and the sauce bubbles. Do not overcook.\" Update speechText to match.",
+            "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+          },
+          {
+            "path": "steps[3].ingredientIds",
+            "problem": "Step 4 adds the mixed sauce but lists only \"squid\". The sauce ingredients appear only in step 2.",
+            "fix": "Leave as is, or add the sauce ingredient ids if the app links ingredients by step.",
+            "source": "domain knowledge"
+          }
+        ],
+        "checked": [
+          "Doneness chart: the CDC page https://www.cdc.gov/food-safety/prevention/index.html worked. It lists 145°F for fin fish and whole cuts, 160°F ground meat, 165°F poultry. It has no squid entry, so opaque and cooked through is the right cue for rings and tentacles.",
+          "Food safety: step 4 is the finishing step. Raw-handling and hand-washing note is in step 1 and safetyNotes. Hot-oil and splatter warnings are in steps 3 and 4.",
+          "Allergens: Soy, Wheat (soy sauce, gochujang), Sesame (oil and seeds) and Shellfish (squid, labeled conservatively) are present. No other hidden allergens found. Brand label warning is present.",
+          "Romanization: 오징어볶음 is o-jing-eo-bok-keum, so ojingeo-bokkeum matches Revised Romanization. The title is the common name of the dish.",
+          "Ingredient Korean names (오징어, 양파, 당근, 파, 식용유, 고춧가루, 고추장, 진간장, 설탕, 다진 마늘, 맛술, 참기름, 통깨) are correct.",
+          "Quantities for 3 servings (2 tbsp gochugaru, 1 tbsp gochujang, 1 tbsp soy, 1 tbsp sugar, 1 lb squid) are plausible. Metric given for lb and inch units.",
+          "Timing: 15 + 10 = 25 total. Step durations (120 s, 180 s) fit the text. Every ingredient is used. Step order is sensible.",
+          "Substitutes: gochugaru and gochujang are not swapped for each other, jin-ganjang and guk-ganjang are distinguished, and no substitute adds an unlabeled allergen. Profile has no forbidden ingredients.",
+          "Speech: speechText matches displayText. Timers are only on waiting steps.",
+          "Contract fields: audio ids, status draft, rightsStatus pending, source type original, cookTestedAt null. Checker re-confirmed ok with no warnings."
+        ]
+      },
+      "result": "vention/index.html worked. It lists 145°F for fin fish and whole cuts, 160°F ground meat, 165°F poultry. It has no squid entry, so opaque and cooked through is the right cue for rings and tentacles.\",\"Food safety: step 4 is the finishing step. Raw-handling and hand-washing note is in step 1 and safetyNotes. Hot-oil and splatter warnings are in steps 3 and 4.\",\"Allergens: Soy, Wheat (soy sauce, gochujang), Sesame (oil and seeds) and Shellfish (squid, labeled conservatively) are present. No other hidden allergens found. Brand label warning is present.\",\"Romanization: 오징어볶음 is o-jing-eo-bok-keum, so ojingeo-bokkeum matches Revised Romanization. The title is the common name of the dish.\",\"Ingredient Korean names (오징어, 양파, 당근, 파, 식용유, 고춧가루, 고추장, 진간장, 설탕, 다진 마늘, 맛술, 참기름, 통깨) are correct.\",\"Quantities for 3 servings (2 tbsp gochugaru, 1 tbsp gochujang, 1 tbsp soy, 1 tbsp sugar, 1 lb squid) are plausible. Metric given for lb and inch units.\",\"Timing: 15 + 10 = 25 total. Step durations (120 s, 180 s) fit the text. Every ingredient is used. Step order is sensible.\",\"Substitutes: gochugaru and gochujang are not swapped for each other, jin-ganjang and guk-ganjang are distinguished, and no substitute adds an unlabeled allergen. Profile has no forbidden ingredients.\",\"Speech: speechText matches displayText. Timers are only on waiting steps.\",\"Contract fields: audio ids, status draft, rightsStatus pending, source type original, cookTestedAt null. Checker re-confirmed ok with no warnings.\"]}"
+    }
+  ],
+  "catches": [],
+  "dish": "Ojingeo-bokkeum (오징어볶음, spicy stir-fried squid)",
+  "checkSha256": "e91445938356d904ff6ef2ef6891d74560857a42c24b66bc79109d6432df6269",
+  "reason": "",
+  "finishedAt": "2026-12-09T09:28:26Z",
+  "totalSeconds": 97,
+  "totalCostUsd": 0.3145
+}

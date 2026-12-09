@@ -1,0 +1,11 @@
+{
+  "id": "kimchi-jeon",
+  "mode": "add",
+  "revision": 1,
+  "approver": "popo473056",
+  "approvedAt": "2026-12-09T09:27:43Z",
+  "checkSha256": "45de0c44ac416e349a3c8481c84c766a9077cf3a54f8cc19726563af94ae042f",
+  "verifyVerdict": "approve",
+  "reviewSeconds": 5.3,
+  "note": "terminal opened by the agent at the operator request; decision typed by the operator"
+}

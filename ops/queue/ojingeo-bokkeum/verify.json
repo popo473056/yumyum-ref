@@ -1,0 +1,29 @@
+{
+  "verdict": "approve",
+  "issues": [
+    {
+      "path": "steps[3].displayText",
+      "problem": "Squid doneness relies on appearance (\"pearly and opaque and curls up\"). The chart has no squid entry, and a probe is not practical for 1/2 inch rings, so appearance is the accepted cue. The step also never says the squid is cooked through.",
+      "fix": "Optional wording: \"...until the squid is opaque and white all the way through, the rings curl up and the sauce bubbles. Do not overcook.\" Update speechText to match.",
+      "source": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    {
+      "path": "steps[3].ingredientIds",
+      "problem": "Step 4 adds the mixed sauce but lists only \"squid\". The sauce ingredients appear only in step 2.",
+      "fix": "Leave as is, or add the sauce ingredient ids if the app links ingredients by step.",
+      "source": "domain knowledge"
+    }
+  ],
+  "checked": [
+    "Doneness chart: the CDC page https://www.cdc.gov/food-safety/prevention/index.html worked. It lists 145°F for fin fish and whole cuts, 160°F ground meat, 165°F poultry. It has no squid entry, so opaque and cooked through is the right cue for rings and tentacles.",
+    "Food safety: step 4 is the finishing step. Raw-handling and hand-washing note is in step 1 and safetyNotes. Hot-oil and splatter warnings are in steps 3 and 4.",
+    "Allergens: Soy, Wheat (soy sauce, gochujang), Sesame (oil and seeds) and Shellfish (squid, labeled conservatively) are present. No other hidden allergens found. Brand label warning is present.",
+    "Romanization: 오징어볶음 is o-jing-eo-bok-keum, so ojingeo-bokkeum matches Revised Romanization. The title is the common name of the dish.",
+    "Ingredient Korean names (오징어, 양파, 당근, 파, 식용유, 고춧가루, 고추장, 진간장, 설탕, 다진 마늘, 맛술, 참기름, 통깨) are correct.",
+    "Quantities for 3 servings (2 tbsp gochugaru, 1 tbsp gochujang, 1 tbsp soy, 1 tbsp sugar, 1 lb squid) are plausible. Metric given for lb and inch units.",
+    "Timing: 15 + 10 = 25 total. Step durations (120 s, 180 s) fit the text. Every ingredient is used. Step order is sensible.",
+    "Substitutes: gochugaru and gochujang are not swapped for each other, jin-ganjang and guk-ganjang are distinguished, and no substitute adds an unlabeled allergen. Profile has no forbidden ingredients.",
+    "Speech: speechText matches displayText. Timers are only on waiting steps.",
+    "Contract fields: audio ids, status draft, rightsStatus pending, source type original, cookTestedAt null. Checker re-confirmed ok with no warnings."
+  ]
+}

@@ -52,7 +52,7 @@ The Claude Code skill `ops/skill/SKILL.md` tells an agent how to run the whole l
 |---|---|
 | New recipe, agents end to end | 154 to 175 s, 0.49 to 0.62 USD at API list price (5 runs; Claude subscription in practice) |
 | Repair of a shipped recipe | 30 to 150 s, 0.13 to 0.53 USD (12 recorded runs) |
-| Cost cap per run | `--max-budget-usd 2` per agent call, at most 4 calls (2 draft, 2 verify): 8 USD |
+| Cost cap per run | `--max-budget-usd 2` per agent call, at most 6 calls (2 verify rounds, each with a draft, one redraft when the checker fails, and a verify): 12 USD |
 | Daily job | one draft per day, none while 3 drafts wait for a human (`MAX_WAITING`) |
 | Publish | 8.3 s first release (400 audio uploads), about 25 s with new lines voiced (57 recipes, 426 audio) |
 | Throughput bound | the human: one approval and one test cook per recipe |

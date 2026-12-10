@@ -551,46 +551,44 @@ code.wrap{white-space:normal}
   </div>
 </section>
 
-<section class="slide" data-chapter="라이브 시연">
-  <p class="k rise">실제 동작: 시연 중 보여 줄 오류와 복구</p>
-  <h2 class="t rise">틀린 입력, 반려, 되돌리기도 그 자리에서</h2>
+<section class="slide" data-chapter="틀리면 멈추는 곳">
+  <p class="k rise">실제 동작: 그 한 건이 틀리면 어디서 멈추나</p>
+  <h2 class="t rise">반려, 거부, 되돌리기가 시연 흐름 안에 있다</h2>
   <div class="two">
     <dl class="tiles rise" style="--i:1">
-      <div><dt>반려와 재작성</dt><dd class="num">11<small>/19회 반려</small></dd></div>
-      <div><dt>틀린 입력</dt><dd class="num">exit 1<small>반려</small></dd></div>
-      <div><dt>되돌리기</dt><dd class="num">2.53<small>초</small></dd></div>
-      <div><dt>승인 없이 게시</dt><dd>건너뜀<small>거부</small></dd></div>
+      <div><dt>1 초안: 검증이 반려</dt><dd class="num">11<small>/19회</small></dd></div>
+      <div><dt>1 검사: 틀린 입력</dt><dd class="num">exit 1<small>반려</small></dd></div>
+      <div><dt>2 승인 없이 게시</dt><dd>건너뜀<small>거부</small></dd></div>
+      <div><dt>3 게시 뒤 되돌리기</dt><dd class="num">2.53<small>초</small></dd></div>
     </dl>
     <div class="rise" style="--i:2">
-      <h3>리허설: 평가 위원회 에이전트가 고른 요리</h3>
+      <h3>리허설: 같은 흐름으로 한 건씩</h3>
       <dl class="mini">
-        <div><dt class="num">170<small>초</small></dt><dd>고등어조림, 지적 4건 고쳐 통과</dd></div>
-        <div><dt class="num">97<small>초</small></dt><dd>오징어볶음, 폰까지</dd></div>
-        <div><dt class="num">104<small>초</small></dt><dd>비건 순두부찌개, 대체 경로</dd></div>
+        <div><dt class="num">170<small>초</small></dt><dd>고등어조림, 1회차 반려(지적 4건), 2회차 통과, 폰까지</dd></div>
+        <div><dt class="num">97<small>초</small></dt><dd>오징어볶음, 반려 없이 폰까지</dd></div>
+        <div><dt class="num">104<small>초</small></dt><dd>비건 순두부찌개, 이미 있는 요리의 대체 경로</dd></div>
       </dl>
     </div>
   </div>
   <div class="proof rise" style="--i:3">
     <h4>근거 <span>실제 동작<br>에이전트 활용</span></h4>
     <ul>
-      <li><b>반려와 재작성</b> 기록 19회 중 11회에서 검증 에이전트가 1회차를 반려했고 10회는 2회차가 고쳤다. 제육덮밥 1차는 실패로 멈춰 다시 돌렸다</li>
-      <li><b>틀린 입력</b> <code>python3.13 ops/check.py samples/broken-dakgalbi.json</code>은 닭 온도 문장을 뺀 사본이다. <code>doneness.visual-only</code>로 종료 코드 1</li>
-      <li><b>되돌리기</b> <code>python3.13 ops/publish.py --rollback</code>은 직전 릴리스로 2.53초에 되돌리고 감시가 확인한다</li>
-      <li><b>승인 없이</b> 승인 파일이 없으면 게시기가 건너뛰고(<code>no approval file</code>), 파이프로 넣은 승인은 <code>approve.py</code>가 거부한다</li>
-      <li><b>고등어조림</b> 170초, 0.56달러. 검증 1회 반려(지적 4건) 뒤 2회차 통과, 운영자 승인(검토 92.8초), 릴리스 <code>be390d</code>, 18:32 폰</li>
-      <li><b>오징어볶음</b> 97초, 0.31달러. 운영자 승인(검토 7.2초), 릴리스 <code>6a683c</code>, 19:12 폰 활성화</li>
-      <li><b>비건 순두부찌개</b> 104초, 0.34달러. 이미 있는 요리를 고른 경우의 대체 경로(검토 3.7초)</li>
-      <li><b>기록</b> 발표에서는 내가 고른 요리를 청중 앞에서 돌린다. 기록은 <code>ops/queue/</code> 17건과 <code>ops/runs/archive/</code> 2건</li>
+      <li><b>시연에서</b> 1회차가 반려되면 그 화면이 곧 오류와 복구다. 반려가 없으면 아래 틀린 입력과 되돌리기를 그 자리에서 실행한다</li>
+      <li><b>1 반려와 재작성</b> 기록 19회 중 11회에서 검증 에이전트가 1회차를 반려했고 10회는 2회차가 고쳤다. 제육덮밥 1차는 실패로 멈춰 다시 돌렸다</li>
+      <li><b>1 틀린 입력</b> <code>python3.13 ops/check.py samples/broken-dakgalbi.json</code>은 닭 온도 문장을 뺀 사본이다. <code>doneness.visual-only</code>로 종료 코드 1</li>
+      <li><b>2 승인 없이</b> 승인 파일이 없으면 게시기가 건너뛰고(<code>no approval file</code>), 파이프로 넣은 승인은 <code>approve.py</code>가 거부한다</li>
+      <li><b>3 되돌리기</b> <code>python3.13 ops/publish.py --rollback</code>은 직전 릴리스로 2.53초에 되돌리고 감시가 확인한다</li>
+      <li><b>리허설</b> 고등어조림 0.56달러, 승인 검토 92.8초, 릴리스 <code>be390d</code>, 18:32 폰. 오징어볶음 0.31달러, 검토 7.2초, 릴리스 <code>6a683c</code>, 19:12 폰. 비건 순두부찌개 0.34달러, 검토 3.7초. 기록은 <code>ops/queue/</code> 17건과 <code>ops/runs/archive/</code> 2건</li>
     </ul>
   </div>
 </section>
 
 
 <section class="slide" data-chapter="맞다는 근거">
-  <p class="k rise">결과가 맞다는 근거</p>
-  <h2 class="t rise">결과가 맞다는 근거 4건</h2>
+  <p class="k rise">실제 동작: 결과가 맞다는 근거</p>
+  <h2 class="t rise">폰에 켜진 그 한 건이 맞다는 근거 4건</h2>
   <dl class="nums herb rise" style="--i:1">
-    <div><dt class="num">61<small>개</small></dt><dd>휴대폰이 실제로 받아 켠 레시피</dd></div>
+    <div><dt class="num">61<small>개</small></dt><dd>휴대폰이 받아 켠 레시피(리허설 뒤)</dd></div>
     <div><dt class="num">0<small>/17</small></dt><dd>같은 검사기로 승인본을 다시 잰 오류</dd></div>
     <div><dt class="num">1<small>건</small></dt><dd>앱이 켜지 않고 거부한 잘못된 릴리스</dd></div>
     <div><dt class="num">468<small>개</small></dt><dd>다른 컴퓨터의 감시가 확인한 음성</dd></div>
@@ -598,10 +596,10 @@ code.wrap{white-space:normal}
   <div class="proof rise" style="--i:2">
     <h4>근거 <span>실제 동작</span></h4>
     <ul>
-      <li><b>61개 활성화</b> 운영자 iPhone 15(개발자 빌드)의 앱 데이터 <code>active.json</code>이 <code>2026-12-09T100912Z-6a683c</code>(레시피 61개, 새 요리 6, 교체 11)를 가리킨다. <code>xcrun devicectl device copy from ... active.json</code>, 2026-12-09</li>
-      <li><b>0/17 오류</b> 출시본 11개에서 오류 17건을 낸 검사기를 승인본 17개에 다시 돌리면 오류 0건이다. 비건 두 요리는 비건 프로필로 검사한다. <code>python3.13 ops/check.py ops/content/approved/&lt;id&gt;.json</code></li>
+      <li><b>61개 활성화</b> 운영자 iPhone 15(개발자 빌드)의 앱 데이터 <code>active.json</code>이 <code>2026-12-09T100912Z-6a683c</code>(레시피 61개, 새 요리 6, 교체 11)를 가리킨다. <code>xcrun devicectl device copy from ... active.json</code>, 2026-12-09. 시연 뒤에는 같은 명령으로 새 릴리스 id를 본다</li>
+      <li><b>0/17 오류</b> 출시본 11개에서 오류 17건을 낸 검사기를 승인본 17개에 다시 돌리면 오류 0건이다. 비건 두 요리는 비건 프로필로 검사한다. <code>python3.13 ops/check.py ops/content/approved/&lt;id&gt;.json</code>. 시연한 요리도 승인 직후 같은 명령으로 잰다</li>
       <li><b>1건 거부</b> 게시기는 앱의 Dart 계약 코드(<code>packages/content-contract/tool/validate_bundle.dart</code>)로 번들을 검증한 뒤 올린다. 앱도 해시와 계약을 다시 본다. 게시기 검증을 통과한 잘못된 릴리스(최소 앱 버전 오기) 하나를 앱이 거부해 화면에 닿지 않았다(11번 장 장애 2)</li>
-      <li><b>468개 확인</b> GitHub Actions가 staging 채널(공개 URL) 번들의 SHA-256과 음성 파일의 크기, 형식을 대조한다. 수동 실행 4회가 모두 통과했고 마지막 실행(<a href="https://github.com/popo473056/yumyum-ref/actions/runs/48466474294" target="_blank" rel="noopener">run 48466474294</a>)이 지금 릴리스(레시피 61개, 음성 468개)와 매일 작업의 heartbeat를 봤다</li>
+      <li><b>468개 확인</b> GitHub Actions가 staging 채널(공개 URL) 번들의 SHA-256과 음성 파일의 크기, 형식을 대조한다. 수동 실행 4회가 모두 통과했고 마지막 실행(<a href="https://github.com/popo473056/yumyum-ref/actions/runs/48466474294" target="_blank" rel="noopener">run 48466474294</a>)이 지금 릴리스(레시피 61개, 음성 468개)와 매일 작업의 heartbeat를 봤다. 시연 5번 감시가 같은 대조를 그 자리에서 한다</li>
       <li><b>온도 기준</b> FSIS와 FoodSafety.gov 표를 보관본에서 읽어 검증 지침에 8행으로 고정했다(<a href="https://web.archive.org/web/20250102085348/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" target="_blank" rel="noopener">FSIS 온도표 보관본</a>). 원 페이지는 자동 요청에 403이라 그 전 검증 라운드 5회는 기억한 값을 썼다</li>
     </ul>
   </div>

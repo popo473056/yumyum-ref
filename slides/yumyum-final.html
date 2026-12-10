@@ -428,7 +428,7 @@ code.wrap{white-space:normal}
       <li><b>사용자</b> 2026-11-03 미국 App Store에 나온 영어 한식 요리 앱의 운영자. 레시피 55개, 조리 단계 290개</li>
       <li><b>바꾸기 전</b> 레시피는 에이전트가 쓰고 사람의 안전 검수 없이 나갔다. 오늘 검사기로 보니 11개 레시피에 오류 17건(익힘 온도 없음, 색으로만 익힘 판단, 알레르기 누락). 제출부터 출시까지 1.0은 12시간 16분, 1.0.1은 26시간 22분</li>
       <li><b>바꾼 뒤</b> 3회 측정(게시 뒤 약 4분과 약 3분, 재게시 뒤 앱을 다시 열고 107초), 앱 심사 없음(staging 개발자 빌드). 초안, 검사, 검증 30~175초, 실행당 0.13~0.62달러(기록 19회, API 정가 환산). 게시 24~49초</li>
-      <li><b>승인</b> 운영자가 터미널에서 <code>approve</code>를 쳐야만 승인된다. 첫 12건은 대화창 승인을 에이전트가 기록해 고쳤고, 그 뒤 5건은 운영자가 직접 입력했다(11번 장). 하루에 출시본 11개를 고치고 새 요리 6개를 더했다(승인 17건)</li>
+      <li><b>승인</b> 운영자가 터미널에서 <code>approve</code>를 쳐야만 승인된다. 첫 12건은 대화창 승인을 에이전트가 기록해 고쳤고, 그 뒤 5건은 운영자가 직접 입력했다(10번 장). 하루에 출시본 11개를 고치고 새 요리 6개를 더했다(승인 17건)</li>
       <li><b>빈도</b> 레시피를 고칠 때마다 필요하다. 레시피 번들 변경 3회(10-27, 10-29, 11-02)와 앱 업데이트 1회(1.0.1, 11-14 제출). 예전 경로에서 잰 시간은 심사 대기뿐이다. 손 검수는 한 번도 하지 않아 그 시간은 잰 적이 없다</li>
       <li><b>파일</b> <code>pipeline.py audit</code>, <code>ops/queue/*/run.json</code>, <code>ops/releases.jsonl</code>, <code>ops/runs/incidents.md</code></li>
     </ul>
@@ -457,7 +457,7 @@ code.wrap{white-space:normal}
       <li><b>5 게시기</b> Python과 앱의 Dart 계약 코드로 검증, 음성 합성, S3 불변 키, 포인터 교체, smoke test</li>
       <li><b>6 앱과 감시</b> 앱은 켤 때와 다시 열 때(최소 1분 간격) 해시와 계약이 맞을 때만 켠다. GitHub Actions(예약 1회, 수동 4회)와 3시간마다 도는 <code>launchd</code> 감시가 번들 해시와 음성 파일을 확인한다</li>
       <li><b>공개 채널</b> production은 한 번 더 막는다. 사람이 직접 조리한 기록 <code>cookTestedAt</code>과 공개 배포가 허용된 음성이 없으면 게시기가 거부한다</li>
-      <li><b>새 레시피 자동 생성</b> 운영 흐름과 나눈 별도 기능(13번 장). 요청 한 줄을 매일 09:05 초안부터 승인 직전까지</li>
+      <li><b>새 레시피 자동 생성</b> 운영 흐름과 나눈 별도 기능(12번 장). 요청 한 줄을 매일 09:05 초안부터 승인 직전까지</li>
     </ul>
   </div>
 </section>
@@ -543,9 +543,9 @@ code.wrap{white-space:normal}
       </table>
       <ul>
         <li><b>5분 배분</b> 시작할 때 내가 고른 요리로 1번을 건다(10초). 도는 동안 발표 1분 30초(2~5번 장), 시연 2분(1번 결과, 승인, 게시, 폰, 감시), 질의 1분. 1번은 97~175초</li>
-        <li><b>이미 있는 요리라면</b> <code>add</code>가 중복을 막는다. 그 요리의 비건판을 새 레시피로 쓴다: <code>add "Vegan 요리" --profile ops/profiles/vegan.json</code></li>
+        <li><b>맞다는 근거</b> 폰 <code>active.json</code>의 새 릴리스 id, 승인본 재검사 오류 0/17, 앱의 잘못된 릴리스 거부 1건, 해시와 음성 468개 대조</li>
         <li><b>시연 전 점검</b> <code>python3.13 ops/preflight.py</code>: Claude 로그인, AWS 읽기, 채널 감시, 시연용 손상 사본 반려, 폰 릴리스 일치를 OK/FAIL로</li>
-        <li><b>폰이 늦으면</b> 활성화 측정 107초. 5번 감시 결과(8번 장 근거)를 먼저, 폰 화면은 질의 때. 앱은 커버 녹화 영상</li>
+        <li><b>폰이 늦으면</b> 활성화 측정 107초. 5번 감시 결과를 먼저, 폰 화면은 질의 때</li>
       </ul>
     </div>
   </div>
@@ -583,27 +583,6 @@ code.wrap{white-space:normal}
   </div>
 </section>
 
-
-<section class="slide" data-chapter="맞다는 근거">
-  <p class="k rise">실제 동작: 결과가 맞다는 근거</p>
-  <h2 class="t rise">폰에 켜진 그 한 건이 맞다는 근거 4건</h2>
-  <dl class="nums herb rise" style="--i:1">
-    <div><dt class="num">61<small>개</small></dt><dd>휴대폰이 받아 켠 레시피(리허설 뒤)</dd></div>
-    <div><dt class="num">0<small>/17</small></dt><dd>같은 검사기로 승인본을 다시 잰 오류</dd></div>
-    <div><dt class="num">1<small>건</small></dt><dd>앱이 켜지 않고 거부한 잘못된 릴리스</dd></div>
-    <div><dt class="num">468<small>개</small></dt><dd>다른 컴퓨터의 감시가 확인한 음성</dd></div>
-  </dl>
-  <div class="proof rise" style="--i:2">
-    <h4>근거 <span>실제 동작</span></h4>
-    <ul>
-      <li><b>61개 활성화</b> 운영자 iPhone 15(개발자 빌드)의 앱 데이터 <code>active.json</code>이 <code>2026-12-09T100912Z-6a683c</code>(레시피 61개, 새 요리 6, 교체 11)를 가리킨다. <code>xcrun devicectl device copy from ... active.json</code>, 2026-12-09. 시연 뒤에는 같은 명령으로 새 릴리스 id를 본다</li>
-      <li><b>0/17 오류</b> 출시본 11개에서 오류 17건을 낸 검사기를 승인본 17개에 다시 돌리면 오류 0건이다. 비건 두 요리는 비건 프로필로 검사한다. <code>python3.13 ops/check.py ops/content/approved/&lt;id&gt;.json</code>. 시연한 요리도 승인 직후 같은 명령으로 잰다</li>
-      <li><b>1건 거부</b> 게시기는 앱의 Dart 계약 코드(<code>packages/content-contract/tool/validate_bundle.dart</code>)로 번들을 검증한 뒤 올린다. 앱도 해시와 계약을 다시 본다. 게시기 검증을 통과한 잘못된 릴리스(최소 앱 버전 오기) 하나를 앱이 거부해 화면에 닿지 않았다(11번 장 장애 2)</li>
-      <li><b>468개 확인</b> GitHub Actions가 staging 채널(공개 URL) 번들의 SHA-256과 음성 파일의 크기, 형식을 대조한다. 수동 실행 4회가 모두 통과했고 마지막 실행(<a href="https://github.com/popo473056/yumyum-ref/actions/runs/48466474294" target="_blank" rel="noopener">run 48466474294</a>)이 지금 릴리스(레시피 61개, 음성 468개)와 매일 작업의 heartbeat를 봤다. 시연 5번 감시가 같은 대조를 그 자리에서 한다</li>
-      <li><b>온도 기준</b> FSIS와 FoodSafety.gov 표를 보관본에서 읽어 검증 지침에 8행으로 고정했다(<a href="https://web.archive.org/web/20250102085348/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" target="_blank" rel="noopener">FSIS 온도표 보관본</a>). 원 페이지는 자동 요청에 403이라 그 전 검증 라운드 5회는 기억한 값을 썼다</li>
-    </ul>
-  </div>
-</section>
 
 <section class="slide" data-chapter="도메인 지식">
   <p class="k rise">내 분야 지식이 들어간 곳: 규칙, 기준, 용어</p>

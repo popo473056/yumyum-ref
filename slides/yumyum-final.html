@@ -450,7 +450,7 @@ code.wrap{white-space:normal}
   <div class="proof rise" style="--i:3">
     <h4>근거 <span>에이전트 활용</span></h4>
     <ul>
-      <li><b>1 초안</b> <code>claude -p</code>, 도구는 Read, Write, <code>check.py</code> 실행만. 앱 계약 JSON으로 쓴다</li>
+      <li><b>1 초안</b> <code>claude -p</code>, 도구는 Read, Write, <code>check.py</code> 실행만. 앱 계약 JSON으로 쓴다. 앱 사용자의 단계 피드백도 여기로 들어온다(5번 장)</li>
       <li><b>2 검사기</b> JSON Schema와 조리 규칙 30개. 실패하면 오류를 들고 초안으로 되돌린다</li>
       <li><b>3 검증</b> 초안을 쓰지 않은 에이전트가 FSIS와 FoodSafety.gov 표에서 옮겨 고정한 온도표와 대조한다. 반려하면 2회차, 또 반려면 실패로 멈춘다</li>
       <li><b>4 승인</b> <code>approve.py</code>가 원본과 후보 차이, 검사, 지적을 보여 준다. 터미널 입력만 받고, 검사 뒤 파일이 바뀌면 SHA-256이 달라 거부</li>
@@ -511,7 +511,7 @@ code.wrap{white-space:normal}
       <li><b>아내</b> 한 번 써 보니 외워져서 같은 요리로 두 번은 쓸까 싶다. 대신 다른 요리를 찾기 쉬워서 새 요리를 찾을 때 쓰면 좋겠다</li>
       <li><b>읽은 것</b> 같은 요리의 반복 사용은 확인되지 않았다. 쓰일 곳은 새 요리를 찾을 때라 새 레시피를 빨리 더하는 이 에이전트팀의 일과 맞닿는다. 한국어 화면과 단계별 그림은 앱에 아직 없다</li>
       <li><b>기록</b> 작성자가 직접 듣고 받아 적은 반응이다. 설문, 사용 로그, 쓴 빌드(App Store판인지 개발자 빌드인지)의 기록은 없다</li>
-      <li><b>지금 추가(12-10)</b> 앱 피드백을 수집 Lambda가 저장하고 운영자 메일로 알린다. 배포 뒤 실제 주소 시험 202, 허용 밖 필드 400. 단계 문장 피드백을 에이전트 수정안, 승인, OTA로 잇는 연결과 앱 화면은 진행 중</li>
+      <li><b>지금 추가(12-10)</b> 앱의 피드백(설정, 레시피, 조리 단계)을 수집 Lambda가 저장하고 운영자 메일로 알린다. 단계 문장 피드백은 <code>pipeline.py feedback</code>이 에이전트 수정안으로 돌려 승인을 기다린다. 운영자 시험 1건(떡볶이 2단계): 52초, 0.23달러, 검증 통과, 승인 대기</li>
       <li><b>운영 도구</b> 에이전트팀을 쓴 사람은 작성자 한 명. 고친 레시피는 운영자 폰의 staging 채널까지만 갔다</li>
       <li><b>6건, 0건</b> 앱 첫 다운로드 6건(11-02~11-14, 모두 한국, 작성자 기기 포함 여부 모름), 노출 297회, 평점과 리뷰 0건. App Store Connect</li>
     </ul>
@@ -652,7 +652,7 @@ code.wrap{white-space:normal}
       <li><b>앱 배포</b> Apple Developer Program 연 99달러</li>
       <li><b>S3</b> <code>yum-content-apne2</code> 33.2MB, 객체 638개(12-09 19:15). 저장 월 0.001달러 미만, 감시 요청 월 약 10만 건</li>
       <li><b>감시</b> GitHub Actions, 공개 저장소라 무료. <code>launchd</code> 감시는 운영자 Mac에서 돈다</li>
-      <li><b>데이터 갱신</b> <code>ops/requests.txt</code>에 요리 한 줄, 매일 09:05 작업이 하나씩 승인 직전까지. 기준 변경은 <code>rules.py</code>와 프로필, 출시본 재검사는 <code>pipeline.py audit</code></li>
+      <li><b>데이터 갱신</b> 앱 피드백은 매일 09:05 작업이 수정안으로, 새 요리는 <code>ops/requests.txt</code> 한 줄을 하나씩 승인 직전까지. 기준 변경은 <code>rules.py</code>와 프로필, 출시본 재검사는 <code>pipeline.py audit</code></li>
       <li><b>사람 손</b> 운영자: 승인(대기 3건이면 작업이 멈춤), 공개 전 조리 테스트, 공개용 음성 재합성</li>
       <li><b>권한</b> AWS IAM(<code>yum-</code> 자원만), Claude Code 로그인, GitHub, Apple 개발자 계정. 앱에는 자격증명 없음</li>
       <li><b>공개 사용자까지</b> production 주소를 넣은 앱 업데이트 1회(심사 12~26시간), 조리 테스트, 공개용 음성. 그 뒤로는 심사 없이 갱신</li>

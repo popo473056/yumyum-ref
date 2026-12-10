@@ -5,3 +5,8 @@
 !.env.example
 *.log
 __pycache__/
+*.p8
+*.pem
+*.key
+.venv/
+venv/

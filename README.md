@@ -30,18 +30,31 @@ The app teaches Korean cooking in English, and its recipes ship inside the app b
 
 Details and measured limits are in [`ops/README.md`](ops/README.md). Run records of the agents are in `ops/queue/`, the approved recipes in `ops/content/approved/`, incidents in `ops/runs/incidents.md`.
 
-### Quick start
+### How to run
 
-Tested with Python 3.13.12 on macOS. Check and monitor use only the standard library and need no keys.
+The app is live on the App Store, so this section gives install steps instead of build steps. The app source is private (see [What stays private and why](#what-stays-private-and-why)); the agent team's tools in `ops/` are public and run from a fresh clone without any key.
 
-1. Run the checker on a clean agent-made recipe, then on the broken sample (dakgalbi with the chicken temperature removed):
+#### 1. Install the app (iPhone)
+
+1. Use an iPhone with iOS 17.0 or later.
+2. On the iPhone, open https://apps.apple.com/app/id6829632671 or search the App Store for "YumYum: Korean Recipes". The app is free and listed in 174 countries, Korea and the US included (not the EU).
+3. Tap Get. No account, login, or key is needed, and the app works offline after install.
+4. Open the app, pick a dish, and tap Start cooking. For hands-free cooking, allow the microphone and speech recognition when asked, then say "Next".
+
+The App Store build ships the bundled recipes. Recipes that the agent team publishes go to the staging channel, which only the operator's developer build reads (step 2 below checks that channel).
+
+#### 2. Run the agent team's tools (no keys)
+
+Tested with Python 3.13.12 and the macOS system Python 3.9.6. Check and monitor use only the standard library.
 
 ```sh
+git clone https://github.com/popo473056/yumyum-ref
+cd yumyum-ref
 python3 ops/check.py ops/content/approved/dakgalbi.json
 python3 ops/check.py samples/broken-dakgalbi.json
 ```
 
-Output for the clean recipe (exit code 0):
+The first command checks a recipe the agents made and exits with code 0:
 
 ```json
 {
@@ -51,7 +64,7 @@ Output for the clean recipe (exit code 0):
 }
 ```
 
-Output for the broken sample (exit code 1):
+The second checks the same recipe with the chicken temperature removed and exits with code 1:
 
 ```json
 {
@@ -67,21 +80,34 @@ Output for the broken sample (exit code 1):
 }
 ```
 
-2. Run the monitor against the live staging channel (exit code 0 when the manifest, the bundle hash and every audio file check out):
+Check the live staging channel (exit code 0 when the manifest, the bundle hash and every audio file check out):
 
 ```sh
 python3 ops/monitor.py --manifest https://yum-content-apne2.s3.ap-northeast-2.amazonaws.com/staging/manifest.json
 ```
 
-3. Unit tests that need no private files:
+Run the unit tests that need no private files:
 
 ```sh
 python3 -m unittest ops/test_rules.py ops/test_pipeline.py ops/test_daily.py
 ```
 
-4. The full pipeline (`ops/pipeline.py`) calls the `claude` CLI, so it needs Claude Code logged in. Publishing (`ops/publish.py`) needs `boto3`, AWS keys for the `yum-` resources, and the private app's Dart contract validator. Variable names are in [`.env.example`](.env.example).
+#### 3. Operator-only steps (need accounts)
+
+The full pipeline (`ops/pipeline.py`) calls the `claude` CLI, so it needs Claude Code logged in. Publishing (`ops/publish.py`) needs `boto3`, AWS keys for the `yum-` resources, and the private app's Dart contract validator. Copy [`.env.example`](.env.example) to `.env` and fill it in; `.env` is ignored by git. The launchd files in `ops/launchd/` hold the operator's local paths; edit them before loading.
 
 `apps/mobile/assets/seed/en-US.json` here is a small sample seed built only from the agent-made recipes, so the checker's cross-recipe rules run. The real seed has 55 recipes and stays private.
+
+### Public release files
+
+| File | What it is |
+|---|---|
+| [`README.md`](README.md) | Problem, how to run (install and tools), what is private |
+| [`LICENSE`](LICENSE) | Terms for this repository |
+| [`.gitignore`](.gitignore) | Keeps `.env`, keys and logs out of git |
+| [`.env.example`](.env.example) | Variable names for the operator-only steps; nothing is needed to install the app or run step 2 |
+
+No keys, tokens or passwords are in this repository or its history. On 2026-12-10 the full history was scanned for AWS keys, private keys, API tokens and the values of the operator's `.env`, with zero hits.
 
 ### What stays private and why
 
@@ -156,7 +182,7 @@ The video is an edited simulator recording. The timer wait is cut, and the Korea
 
 ### How to run
 
-1. Use the app: on an iPhone with a US App Store account, install YumYum from https://apps.apple.com/us/app/yumyume/id6829632671 . It needs no login and no network after install. The app is listed only in the US storefront; without a US account, steps 2 and 3 show the same flows.
+1. Use the app: install it as described in [How to run](#how-to-run) above. It needs no login and no network after install.
 2. Watch the demo: open the Google Drive link above. Anyone with the link can view it.
 3. Open the slides: download [`slides/yumyum-mvp-result.html`](slides/yumyum-mvp-result.html) and open it in a desktop browser. Use the right and left arrow keys or the on-screen buttons. The file is self-contained (6.4 MB) and loads nothing from the network.
 

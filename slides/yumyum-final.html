@@ -383,10 +383,10 @@ code.wrap{white-space:normal}
     <div>
       <p class="kicker rise">KMU AI에이전트실무 2026 | 기말 프로젝트 결과</p>
       <h1 class="rise" style="--i:1">냠냠이 레시피<br>운영 에이전트팀</h1>
-      <p class="sub rise" style="--i:2">에이전트가 쓰고 반려하고, 사람이 승인한 레시피만 앱 심사 없이 휴대폰으로 간다. 지금은 운영자의 개발자 빌드까지.</p>
+      <p class="sub rise" style="--i:3">에이전트가 쓰고 반려하고, 사람이 승인한 레시피만 앱심사 없이 라이브로 반영한다. 지금은 운영자의 개발자 빌드까지</p>
       <dl class="who rise" style="--i:3">
         <div><dt>이름</dt><dd>박준혁</dd></div>
-        <div><dt>분반</dt><dd>3학기</dd></div>
+        <div><dt>분반</dt><dd>01분반</dd></div>
         <div><dt>서비스</dt><dd>냠냠이 레시피 운영 에이전트팀</dd></div>
       </dl>
       <ul class="links rise" style="--i:4">
@@ -394,7 +394,7 @@ code.wrap{white-space:normal}
         <li><b>앱</b> <span><a href="https://apps.apple.com/us/app/yumyume/id6829632671" target="_blank" rel="noopener">App Store: YumYum</a>(무료, 계정 없음). 안내 페이지 <a href="https://popo473056.github.io/yumyum-app/" target="_blank" rel="noopener">popo473056.github.io/yumyum-app</a></span></li>
         <li><b>저장소</b> <span><a href="https://github.com/popo473056/yumyum-ref" target="_blank" rel="noopener">github.com/popo473056/yumyum-ref</a>: 운영 도구, 실행 기록, 장애 기록 공개. 앱 소스는 비공개</span></li>
         <li><b>운영 감시</b> <span><a href="https://github.com/popo473056/yumyum-ref/actions/workflows/content-monitor.yml" target="_blank" rel="noopener">Actions content-monitor</a> 예약 1회(장애 4를 잡아 메일), 수동 4회 통과. <code>launchd</code> 3시간 감시 예약 5회 통과</span></li>
-        <li><b>시연</b> <span>교수님이 고른 요리를 폰까지 라이브(6번 장). <a href="https://drive.google.com/drive/folders/1WLED7c_73mxA8Os9ZMVySucOOEMaX9S4?usp=sharing" target="_blank" rel="noopener">앱 녹화 영상</a>(영어 내레이션 2분 40초, 끊지 않은 녹화)</span></li>
+        <li><b>시연</b> <span>내가 고른 요리를 청중 앞에서 폰까지 라이브(6번 장). <a href="https://drive.google.com/drive/folders/1WLED7c_73mxA8Os9ZMVySucOOEMaX9S4?usp=sharing" target="_blank" rel="noopener">앱 녹화 영상</a>(영어 내레이션 2분 40초, 끊지 않은 녹화)</span></li>
       </ul>
     </div>
     <div class="stage rise" style="--i:2">
@@ -457,7 +457,7 @@ code.wrap{white-space:normal}
       <li><b>5 게시기</b> Python과 앱의 Dart 계약 코드로 검증, 음성 합성, S3 불변 키, 포인터 교체, smoke test</li>
       <li><b>6 앱과 감시</b> 앱은 켤 때와 다시 열 때(최소 1분 간격) 해시와 계약이 맞을 때만 켠다. GitHub Actions(예약 1회, 수동 4회)와 3시간마다 도는 <code>launchd</code> 감시가 번들 해시와 음성 파일을 확인한다</li>
       <li><b>공개 채널</b> production은 한 번 더 막는다. 사람이 직접 조리한 기록 <code>cookTestedAt</code>과 공개 배포가 허용된 음성이 없으면 게시기가 거부한다</li>
-      <li><b>매일 작업</b> 09:05 <code>launchd</code> 작업이 다음 요청을 승인 직전까지 돌리고, 승인 대기가 3건이거나 남은 요청이 없으면 초안을 건너뛴다(12-09 마지막 추가 뒤로는 감시만)</li>
+      <li><b>새 레시피 자동 생성</b> 운영 흐름과 나눈 별도 기능(13번 장). 요청 한 줄을 매일 09:05 초안부터 승인 직전까지</li>
     </ul>
   </div>
 </section>
@@ -495,7 +495,7 @@ code.wrap{white-space:normal}
   <div class="tldr">
     <div>
       <p class="k rise">나 말고 써 본 사람과 그 반응</p>
-      <h2 class="t rise">앱은 가족 2명이 써 봤다<br><em>운영 도구는 아직 없음</em></h2>
+      <h2 class="t rise">앱은 가족 2명이 써 봤다<br><em>운영 도구는 피드백 경로를 지금 추가</em></h2>
     </div>
     <dl class="nums col rise" style="--i:1">
       <div><dt class="num">2<small>명</small></dt><dd>나 말고 앱을 써 본 사람(12-07~12-10)</dd></div>
@@ -507,10 +507,11 @@ code.wrap{white-space:normal}
   <div class="proof rise" style="--i:2">
     <h4>근거 <span>유용성</span></h4>
     <ul>
-      <li><b>어머니</b> 한국어 사용자. 앱이 영어라 쓰기 힘들었다. 조리 상황마다 그림이 있으면 좋겠다</li>
+      <li><b>누나</b> 한국어 사용자. 앱이 영어라 쓰기 힘들었다. 조리 상황마다 그림이 있으면 좋겠다</li>
       <li><b>아내</b> 한 번 써 보니 외워져서 같은 요리로 두 번은 쓸까 싶다. 대신 다른 요리를 찾기 쉬워서 새 요리를 찾을 때 쓰면 좋겠다</li>
       <li><b>읽은 것</b> 같은 요리의 반복 사용은 확인되지 않았다. 쓰일 곳은 새 요리를 찾을 때라 새 레시피를 빨리 더하는 이 에이전트팀의 일과 맞닿는다. 한국어 화면과 단계별 그림은 앱에 아직 없다</li>
       <li><b>기록</b> 작성자가 직접 듣고 받아 적은 반응이다. 설문, 사용 로그, 쓴 빌드(App Store판인지 개발자 빌드인지)의 기록은 없다</li>
+      <li><b>지금 추가(12-10)</b> 앱 피드백을 수집 Lambda가 저장하고 운영자 메일로 알린다. 배포 뒤 실제 주소 시험 202, 허용 밖 필드 400. 단계 문장 피드백을 에이전트 수정안, 승인, OTA로 잇는 연결과 앱 화면은 진행 중</li>
       <li><b>운영 도구</b> 에이전트팀을 쓴 사람은 작성자 한 명. 고친 레시피는 운영자 폰의 staging 채널까지만 갔다</li>
       <li><b>6건, 0건</b> 앱 첫 다운로드 6건(11-02~11-14, 모두 한국, 작성자 기기 포함 여부 모름), 노출 297회, 평점과 리뷰 0건. App Store Connect</li>
     </ul>
@@ -519,7 +520,7 @@ code.wrap{white-space:normal}
 
 <section class="slide" data-chapter="라이브 시연">
   <p class="k rise">실제 동작: 발표 중 라이브 시연</p>
-  <h2 class="t rise">교수님이 고른 요리 하나를 휴대폰까지</h2>
+  <h2 class="t rise">내가 고른 요리 하나를 휴대폰까지</h2>
   <ol class="steps rise" style="--i:1">
     <li><b>초안, 검사, 검증</b> <span>지금까지 30~175초</span></li>
     <li class="human"><b>사람 승인</b> <span><code>approve &lt;id&gt;</code> 입력</span></li>
@@ -541,7 +542,7 @@ code.wrap{white-space:normal}
         </tbody>
       </table>
       <ul>
-        <li><b>5분 배분</b> 시작할 때 교수님이 고른 요리로 1번을 건다(10초). 도는 동안 발표 1분 30초(2~5번 장), 시연 2분(1번 결과, 승인, 게시, 폰, 감시), 질의 1분. 1번은 97~175초</li>
+        <li><b>5분 배분</b> 시작할 때 내가 고른 요리로 1번을 건다(10초). 도는 동안 발표 1분 30초(2~5번 장), 시연 2분(1번 결과, 승인, 게시, 폰, 감시), 질의 1분. 1번은 97~175초</li>
         <li><b>이미 있는 요리라면</b> <code>add</code>가 중복을 막는다. 그 요리의 비건판을 새 레시피로 쓴다: <code>add "Vegan 요리" --profile ops/profiles/vegan.json</code></li>
         <li><b>시연 전 점검</b> <code>python3.13 ops/preflight.py</code>: Claude 로그인, AWS 읽기, 채널 감시, 시연용 손상 사본 반려, 폰 릴리스 일치를 OK/FAIL로</li>
         <li><b>폰이 늦으면</b> 활성화 측정 107초. 5번 감시 결과(8번 장 근거)를 먼저, 폰 화면은 질의 때. 앱은 커버 녹화 영상</li>
@@ -579,7 +580,7 @@ code.wrap{white-space:normal}
       <li><b>고등어조림</b> 170초, 0.56달러. 검증 1회 반려(지적 4건) 뒤 2회차 통과, 운영자 승인(검토 92.8초), 릴리스 <code>be390d</code>, 18:32 폰</li>
       <li><b>오징어볶음</b> 97초, 0.31달러. 운영자 승인(검토 7.2초), 릴리스 <code>6a683c</code>, 19:12 폰 활성화</li>
       <li><b>비건 순두부찌개</b> 104초, 0.34달러. 이미 있는 요리를 고른 경우의 대체 경로(검토 3.7초)</li>
-      <li><b>기록</b> 발표에서는 교수님이 요리를 고른다. 기록은 <code>ops/queue/</code> 17건과 <code>ops/runs/archive/</code> 2건</li>
+      <li><b>기록</b> 발표에서는 내가 고른 요리를 청중 앞에서 돌린다. 기록은 <code>ops/queue/</code> 17건과 <code>ops/runs/archive/</code> 2건</li>
     </ul>
   </div>
 </section>
@@ -711,6 +712,27 @@ code.wrap{white-space:normal}
   </div>
 </section>
 
+<section class="slide" data-chapter="자동 레시피 생성">
+  <p class="k rise">별도 기능: 에이전트 자동 레시피 생성</p>
+  <h2 class="t rise">요청 한 줄이면 새 레시피가 승인 직전까지 온다</h2>
+  <p class="cmd rise" style="--i:1">python3.13 ops/pipeline.py add "요리 이름"   |   python3.13 ops/pipeline.py next</p>
+  <p class="key rise" style="--i:2"><b>운영 흐름(감시, 피드백 수정, 승인, 게시)과 나눴다</b>: 새 요리를 만드는 일만 맡고, 게시는 사람 승인 뒤 같은 게시기가 한다.</p>
+  <dl class="nums rise" style="--i:3;margin-top:22px">
+    <div><dt class="num">6<small>개</small></dt><dd>12-09에 더한 새 요리</dd></div>
+    <div><dt class="num">97~175<small>초</small></dt><dd>새 요리 초안부터 검증까지</dd></div>
+    <div><dt class="num">09:05</dt><dd>매일 예약 실행</dd></div>
+    <div><dt class="num">3<small>건</small></dt><dd>승인 대기가 차면 멈춤</dd></div>
+  </dl>
+  <div class="proof rise" style="--i:4">
+    <h4>근거 <span>에이전트 활용</span></h4>
+    <ul>
+      <li><b>흐름</b> <code>ops/requests.txt</code>의 다음 줄을 초안 에이전트, 검사기, 검증 에이전트가 승인 직전까지 돌린다. 승인 없이는 게시기가 넣지 않는다</li>
+      <li><b>예약</b> <code>launchd</code> <code>com.yumyum.ops-daily</code>가 매일 09:05. 승인 대기가 3건이거나 남은 요청이 없으면 초안을 건너뛴다(12-09 마지막 추가 뒤로는 감시만)</li>
+      <li><b>시연과의 관계</b> 6번 장의 1번이 이 기능을 손으로 부르는 것이다. 기록은 <code>ops/queue/</code></li>
+    </ul>
+  </div>
+</section>
+
 <section class="slide paper" data-chapter="부록: 운영 기록">
   <p class="k rise">부록: 실제 계정과 실제 비용으로 돌린 기록</p>
   <h2 class="t rise">App Store 배포 기록과 운영 기간</h2>
@@ -734,23 +756,6 @@ code.wrap{white-space:normal}
       </ul>
     </div>
   </div>
-</section>
-
-<section class="slide paper" data-chapter="부록: 평가 요소별 근거">
-  <p class="k rise">부록: 평가 요소별로 근거를 찾는 곳</p>
-  <h2 class="t rise">평가 요소별 근거와 아직 없는 것</h2>
-  <table class="at rubric rise" style="--i:1">
-    <thead><tr><th>요소</th><th>이 자료의 근거</th><th>아직 없는 것</th></tr></thead>
-    <tbody>
-      <tr><td>실현가능성</td><td>데이터 조건, 한 달 비용, 권한(10번 장). 실제 AWS, Apple, Claude 계정으로 운영. App Store 출시, 업데이트, 이벤트 기록 5주(13번 장)</td><td>운영 에이전트팀만의 1주 이상 기록, 공개 사용자에게 가는 앱 업데이트</td></tr>
-      <tr><td>실제 동작</td><td>요청부터 폰 화면까지 끝까지 실행, 리허설 3회. 근거 4건(6, 7, 8번 장). 발표 중 교수님 입력으로 라이브, 시연 전 점검 <code>ops/preflight.py</code>. 앱 녹화 영상(커버)</td><td>요청부터 폰까지를 한 번에 찍은 영상</td></tr>
-      <tr><td>지속가능성</td><td>매일 <code>launchd</code> 작업, 3시간 <code>launchd</code> 감시 예약 실행 5회, Actions 예약 1회(장애 4를 잡음)와 수동 4회, 한 달 비용, 실패 알림, 실제 장애 4건과 복구(10, 11번 장)</td><td>여러 주 운영</td></tr>
-      <tr><td>확장성</td><td>프로필만 바꾼 비건 사례 실행, 스킬과 Quick Start, 처리 시간과 비용 상한 수치(12번 장)</td><td>다른 사람이 스킬을 쓴 기록</td></tr>
-      <tr><td>도메인 지식</td><td>규칙 30개와 프로필의 위치, FSIS와 FoodSafety.gov 보관본에서 고정한 온도표, 지식 없이 틀린 대조 실험과 출시본 17건(9번 장)</td><td>현업 조리사 검토</td></tr>
-      <tr><td>에이전트 활용</td><td>초안과 검증 두 역할이 도구로 실행, 사람 승인 지점, 검사기 통과 뒤 잡아서 고친 25건과 실패 뒤 재실행(3, 4, 7번 장)</td><td></td></tr>
-      <tr><td>유용성</td><td>staging 기준 앱 심사 12~26시간이 2~4분으로, 하루 17건 승인, 출시본 오류 17건이 난 11개 레시피 모두 수정, 앱 첫 다운로드 6건(에이전트팀 이전인 11월), 나 말고 앱을 써 본 가족 2명과 반응(2, 5, 13번 장)</td><td>운영 도구를 나 말고 쓴 사람, 반복 사용(같은 요리는 외워져 다시 안 쓸 것 같다는 반응)</td></tr>
-    </tbody>
-  </table>
 </section>
 
 </main>

@@ -24,7 +24,13 @@ def fetch_once(url, method="GET"):
 
 def http_fetch(url, method="GET", attempts=4, sleep=time.sleep):
     for attempt in range(attempts):
-        status, headers, body = fetch_once(url, method)
+        try:
+            status, headers, body = fetch_once(url, method)
+        except OSError:
+            if attempt == attempts - 1:
+                raise
+            sleep(0.5 * 2**attempt)
+            continue
         if status < 500 or attempt == attempts - 1:
             return status, headers, body
         sleep(0.5 * 2**attempt)

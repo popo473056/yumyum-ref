@@ -390,11 +390,11 @@ code.wrap{white-space:normal}
         <div><dt>서비스</dt><dd>냠냠이 레시피 운영 에이전트팀</dd></div>
       </dl>
       <ul class="links rise" style="--i:4">
-        <li><b>써 보는 곳</b> <span>키 없이: <code class="wrap">git clone https://github.com/popo473056/yumyum-ref &amp;&amp; cd yumyum-ref &amp;&amp; python3 ops/check.py samples/broken-dakgalbi.json</code> 닭 온도 누락을 잡고 종료 1. 초안과 게시는 Claude 로그인과 AWS 키가 필요해 라이브로(<a href="https://github.com/popo473056/yumyum-ref#quick-start" target="_blank" rel="noopener">Quick Start</a>, <a href="https://github.com/popo473056/yumyum-ref/blob/main/ops/skill/SKILL.md" target="_blank" rel="noopener">스킬</a>)</span></li>
+        <li><b>써 보는 곳</b> <span>키 없이: <code class="wrap">git clone https://github.com/popo473056/yumyum-ref &amp;&amp; cd yumyum-ref &amp;&amp; python3 ops/check.py samples/broken-dakgalbi.json</code> 닭 온도 누락을 잡고 종료 1. 초안과 게시는 Claude 로그인과 AWS 키가 필요해 라이브로(<a href="https://github.com/popo473056/yumyum-ref#how-to-run" target="_blank" rel="noopener">Quick Start</a>, <a href="https://github.com/popo473056/yumyum-ref/blob/main/ops/skill/SKILL.md" target="_blank" rel="noopener">스킬</a>)</span></li>
         <li><b>앱</b> <span><a href="https://apps.apple.com/us/app/yumyume/id6829632671" target="_blank" rel="noopener">App Store: YumYum</a>(무료, 계정 없음). 안내 페이지 <a href="https://popo473056.github.io/yumyum-app/" target="_blank" rel="noopener">popo473056.github.io/yumyum-app</a></span></li>
         <li><b>저장소</b> <span><a href="https://github.com/popo473056/yumyum-ref" target="_blank" rel="noopener">github.com/popo473056/yumyum-ref</a>: 운영 도구, 실행 기록, 장애 기록 공개. 앱 소스는 비공개</span></li>
         <li><b>운영 감시</b> <span><a href="https://github.com/popo473056/yumyum-ref/actions/workflows/content-monitor.yml" target="_blank" rel="noopener">Actions content-monitor</a> 예약 1회(장애 4를 잡아 메일), 수동 4회 통과. <code>launchd</code> 3시간 감시 예약 5회 통과</span></li>
-        <li><b>시연</b> <span>교수님이 고른 요리를 폰까지 라이브(5번 장). <a href="https://drive.google.com/drive/folders/1WLED7c_73mxA8Os9ZMVySucOOEMaX9S4?usp=sharing" target="_blank" rel="noopener">앱 녹화 영상</a>(영어 내레이션 2분 40초, 끊지 않은 녹화)</span></li>
+        <li><b>시연</b> <span>교수님이 고른 요리를 폰까지 라이브(6번 장). <a href="https://drive.google.com/drive/folders/1WLED7c_73mxA8Os9ZMVySucOOEMaX9S4?usp=sharing" target="_blank" rel="noopener">앱 녹화 영상</a>(영어 내레이션 2분 40초, 끊지 않은 녹화)</span></li>
       </ul>
     </div>
     <div class="stage rise" style="--i:2">
@@ -491,6 +491,32 @@ code.wrap{white-space:normal}
   </div>
 </section>
 
+<section class="slide" data-chapter="써 본 사람">
+  <div class="tldr">
+    <div>
+      <p class="k rise">나 말고 써 본 사람과 그 반응</p>
+      <h2 class="t rise">앱은 가족 2명이 써 봤다<br><em>운영 도구는 아직 없음</em></h2>
+    </div>
+    <dl class="nums col rise" style="--i:1">
+      <div><dt class="num">2<small>명</small></dt><dd>나 말고 앱을 써 본 사람(12-07~12-10)</dd></div>
+      <div><dt class="num">6<small>건</small></dt><dd>앱 첫 다운로드</dd></div>
+      <div><dt class="num">0<small>건</small></dt><dd>앱 평점과 리뷰</dd></div>
+      <div><dt class="num">0<small>명</small></dt><dd>운영 도구를 써 본 다른 사람</dd></div>
+    </dl>
+  </div>
+  <div class="proof rise" style="--i:2">
+    <h4>근거 <span>유용성</span></h4>
+    <ul>
+      <li><b>어머니</b> 한국어 사용자. 앱이 영어라 쓰기 힘들었다. 조리 상황마다 그림이 있으면 좋겠다</li>
+      <li><b>아내</b> 한 번 써 보니 외워져서 같은 요리로 두 번은 쓸까 싶다. 대신 다른 요리를 찾기 쉬워서 새 요리를 찾을 때 쓰면 좋겠다</li>
+      <li><b>읽은 것</b> 같은 요리의 반복 사용은 확인되지 않았다. 쓰일 곳은 새 요리를 찾을 때라 새 레시피를 빨리 더하는 이 에이전트팀의 일과 맞닿는다. 한국어 화면과 단계별 그림은 앱에 아직 없다</li>
+      <li><b>기록</b> 작성자가 직접 듣고 받아 적은 반응이다. 설문, 사용 로그, 쓴 빌드(App Store판인지 개발자 빌드인지)의 기록은 없다</li>
+      <li><b>운영 도구</b> 에이전트팀을 쓴 사람은 작성자 한 명. 고친 레시피는 운영자 폰의 staging 채널까지만 갔다</li>
+      <li><b>6건, 0건</b> 앱 첫 다운로드 6건(11-02~11-14, 모두 한국, 작성자 기기 포함 여부 모름), 노출 297회, 평점과 리뷰 0건. App Store Connect</li>
+    </ul>
+  </div>
+</section>
+
 <section class="slide" data-chapter="라이브 시연">
   <p class="k rise">실제 동작: 발표 중 라이브 시연</p>
   <h2 class="t rise">교수님이 고른 요리 하나를 휴대폰까지</h2>
@@ -515,10 +541,10 @@ code.wrap{white-space:normal}
         </tbody>
       </table>
       <ul>
-        <li><b>6분 안팎</b> 1번을 먼저 걸고, 도는 약 3분 동안 2~4번 장을 말한다. 2~3번 1분, 폰은 4번으로 앱을 연 뒤 약 2분(측정 107초)</li>
+        <li><b>5분 배분</b> 시작할 때 교수님이 고른 요리로 1번을 건다(10초). 도는 동안 발표 1분 30초(2~5번 장), 시연 2분(1번 결과, 승인, 게시, 폰, 감시), 질의 1분. 1번은 97~175초</li>
         <li><b>이미 있는 요리라면</b> <code>add</code>가 중복을 막는다. 그 요리의 비건판을 새 레시피로 쓴다: <code>add "Vegan 요리" --profile ops/profiles/vegan.json</code></li>
         <li><b>시연 전 점검</b> <code>python3.13 ops/preflight.py</code>: Claude 로그인, AWS 읽기, 채널 감시, 시연용 손상 사본 반려, 폰 릴리스 일치를 OK/FAIL로</li>
-        <li><b>폰이 안 붙으면</b> 기록된 <code>active.json</code>과 시뮬레이터. 앱 쪽은 커버의 녹화 영상(끊지 않은 녹화에 자막과 내레이션만)</li>
+        <li><b>폰이 늦으면</b> 활성화 측정 107초. 5번 감시 결과(8번 장 근거)를 먼저, 폰 화면은 질의 때. 앱은 커버 녹화 영상</li>
       </ul>
     </div>
   </div>
@@ -554,31 +580,6 @@ code.wrap{white-space:normal}
       <li><b>오징어볶음</b> 97초, 0.31달러. 운영자 승인(검토 7.2초), 릴리스 <code>6a683c</code>, 19:12 폰 활성화</li>
       <li><b>비건 순두부찌개</b> 104초, 0.34달러. 이미 있는 요리를 고른 경우의 대체 경로(검토 3.7초)</li>
       <li><b>기록</b> 발표에서는 교수님이 요리를 고른다. 기록은 <code>ops/queue/</code> 17건과 <code>ops/runs/archive/</code> 2건</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" data-chapter="써 본 사람">
-  <div class="tldr">
-    <div>
-      <p class="k rise">나 말고 써 본 사람과 그 반응</p>
-      <h2 class="t rise">나 말고 써 본 사람:<br><em>운영 도구는 아직 없음</em></h2>
-    </div>
-    <dl class="nums col rise" style="--i:1">
-      <div><dt class="num">6<small>건</small></dt><dd>앱 첫 다운로드</dd></div>
-      <div><dt class="num">0<small>건</small></dt><dd>앱 평점과 리뷰</dd></div>
-      <div><dt class="num">17<small>건</small></dt><dd>하루에 승인한 레시피(직접 입력 5건)</dd></div>
-      <div><dt class="num">2~4<small>분</small></dt><dd>게시한 레시피가 휴대폰에서 켜지기까지</dd></div>
-    </dl>
-  </div>
-  <div class="proof rise" style="--i:2">
-    <h4>근거 <span>유용성</span></h4>
-    <ul>
-      <li><b>사용자</b> 운영 에이전트팀을 쓴 사람은 작성자 한 명이다. 에이전트가 고친 레시피는 운영자 휴대폰의 staging 채널까지만 갔다. 공개 채널은 조리 테스트 전이라 막혀 있고, App Store 빌드는 원격 주소가 꺼져 있어 앱 사용자는 아직 받지 않았다. 반응도 아직 없다</li>
-      <li><b>6건</b> 앱 첫 다운로드(11-02~11-14 분석 보고서, 모두 한국, 작성자 기기 포함 여부 모름). 노출 297회. App Store Connect</li>
-      <li><b>0건</b> 앱 평점과 리뷰. 사용 세션 보고서는 요청했지만 아직 데이터가 없다</li>
-      <li><b>17건</b> 하루에 승인한 레시피. 운영자가 터미널에서 직접 5건, 대화창 승인을 에이전트가 대신 기록 12건(장애 3). 최종 실행 합계 31분, 정가 6.48달러(다시 돌린 것 제외)</li>
-      <li><b>2~4분</b> 게시 뒤 약 3분과 4분, 앱을 다시 열면 107초. 예전 경로는 앱 심사 12~26시간. staging 개발자 빌드 기준, 공개 사용자 0명, 사람 검토 시간 제외</li>
     </ul>
   </div>
 </section>
@@ -710,63 +711,9 @@ code.wrap{white-space:normal}
   </div>
 </section>
 
-<section class="slide" data-chapter="정리">
-  <div class="end">
-    <div>
-      <img class="mascot rise" src="data:image/webp;base64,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" alt="완성된 요리를 든 냠냠이 마스코트" width="160" height="160">
-      <h2 class="rise" style="--i:1">쓰는 에이전트,<br>반려하는 에이전트,<br>승인하는 사람.</h2>
-      <ul class="todo rise" style="--i:2">
-        <li><b>한 일</b> <span>출시본 오류 17건 발견, 레시피 17개 승인, 휴대폰까지 OTA 배포</span></li>
-        <li><b>잡은 것</b> <span>검사기를 통과한 초안의 문제 27건, 앱이 막은 잘못된 릴리스 1건</span></li>
-        <li><b>남은 것</b> <span>조리 테스트, 공개 음성, 공개 채널 게시, 다른 운영자</span></li>
-      </ul>
-    </div>
-    <div class="qr rise" style="--i:3">
-      <div class="box"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgY2xhc3M9InNlZ25vIj48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMyYzI0MWYiIGQ9Ik0wIDAuNWg3bTIgMGgxbTIgMGgxbTMgMGg0bTIgMGg3bS0yOSAxaDFtNSAwaDFtMSAwaDJtNCAwaDRtMiAwaDFtMSAwaDFtNSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0xIDBoM20zIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTMgMGgxbTMgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtNCAwaDNtMiAwaDFtMiAwaDJtMSAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW01IDBoMW0xIDBoMW0xIDBoMW0yIDBoNG0zIDBoMW0xIDBoMW01IDBoMW0tMjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0xOCAxaDFtMiAwaDNtMiAwaDJtLTIxIDFoNW0xIDBoNW0yIDBoNW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0tMjggMWgzbTIgMGgxbTMgMGgxbTEgMGgzbTIgMGgxbTIgMGg0bTEgMGgxbTMgMGgxbS0yNiAxaDFtMSAwaDVtMiAwaDFtMiAwaDRtMSAwaDFtMSAwaDJtLTI0IDFoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20yIDBoMm0zIDBoMW0xIDBoMm0xIDBoMm0xIDBoMW0tMjggMWgybTQgMGgxbTEgMGgybTMgMGgybTEgMGgzbTQgMGgxbTEgMGgybS0yNyAxaDFtMiAwaDFtMSAwaDFtMiAwaDFtMSAwaDNtMyAwaDltMyAwaDFtLTI4IDFoMW00IDBoMm0yIDBoMW0xIDBoMW0xIDBoNG0zIDBoMW0yIDBoM20tMjYgMWg0bTUgMGgzbTIgMGgybTIgMGgybTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDJtMyAwaDFtMiAwaDFtMyAwaDFtMSAwaDFtMyAwaDFtMSAwaDJtLTI3IDFoMm0yIDBoMm0zIDBoNG0xIDBoMW0xIDBoMW0xIDBoMm0yIDBoM20xIDBoMW0xIDBoMW0tMjkgMWgxbTIgMGgxbTIgMGgybTUgMGg0bTEgMGgxbTEgMGgybTIgMGgxbTEgMGgxbS0yNyAxaDFtMSAwaDFtMSAwaDFtNCAwaDFtMSAwaDJtMiAwaDJtMyAwaDJtMiAwaDFtMiAwaDFtLTI4IDFoMW0xIDBoNm0yIDBoMW0yIDBoMW0xIDBoM20yIDBoNW0xIDBoM20tMjEgMWgybTEgMGg0bTEgMGgxbTMgMGgxbTMgMGg1bS0yOSAxaDdtMSAwaDNtMSAwaDFtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDNtLTI3IDFoMW01IDBoMW0yIDBoMW0xIDBoMW0zIDBoMW0yIDBoM20zIDBoMW0yIDBoMm0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTQgMGgxbTIgMGgybTIgMGg1bTEgMGgybS0yOCAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMiAwaDJtMSAwaDFtMSAwaDFtNiAwaDFtMSAwaDJtMSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMm0xIDBoM20xIDBoNm0tMjggMWgxbTUgMGgxbTEgMGgxbTMgMGgxbTMgMGgxbTEgMGgxbTEgMGgybTEgMGgzbTEgMGgxbS0yOCAxaDdtMSAwaDFtMiAwaDFtMSAwaDFtMyAwaDNtMSAwaDFtMiAwaDFtMSAwaDEiLz48L3N2Zz4K" alt="App Store 다운로드 QR 코드"></div>
-      <p>YumYum: Korean Recipes<span><a href="https://apps.apple.com/us/app/yumyume/id6829632671" target="_blank" rel="noopener">apps.apple.com/us/app/yumyume/id6829632671</a></span></p>
-    </div>
-  </div>
-</section>
-
-
 <section class="slide paper" data-chapter="부록: 운영 기록">
   <p class="k rise">부록: 실제 계정과 실제 비용으로 돌린 기록</p>
-  <h2 class="t rise">운영 시각표 1: 출시, 첫 릴리스, 장애 1과 2</h2>
-  <table class="at time rise" style="--i:1">
-    <thead><tr><th>시각 (KST)</th><th>일</th><th>결과</th></tr></thead>
-    <tbody>
-      <tr><td>2026-10-27 ~ 12-07</td><td>앞 세대 운영: 작성 에이전트 5개와 검수 에이전트 1개가 레시피 50개를 써서 번들에 넣었다(<code>44ac59c</code>)</td><td>사람 안전 검수 없이 출시. 12-07 출시본 안전 탐지기 첫 실행(<code>ai-agent-study</code> <code>fb10605</code>)</td></tr>
-      <tr><td>2026-11-02 ~ 11-14</td><td>앱 1.0 제출과 미국 출시(11-03), 1.0.1 제출과 출시. 실제 Apple 개발자 계정, 연 99달러</td><td>App Store 운영 5주째. 심사 1.0 12시간 16분, 1.0.1 26시간 22분</td></tr>
-      <tr><td>12-09 16:18</td><td>첫 staging 릴리스(55개, 음성 400개, 8.29초), 롤백 시험</td><td>롤백 2.53초, 감시 통과, 익명 쓰기 403</td></tr>
-      <tr><td>12-09 16:22 장애 1</td><td>감시기가 S3 HEAD 400건 중 13건에서 503을 받아 실패로 보고</td><td>재시도와 대기 추가(<code>edca234</code>), 같은 채널 재감시 통과</td></tr>
-      <tr><td>12-09 16:18 ~ 16:53</td><td>파이프라인 16회: 출시본 수정 13회, 새 요리 3회. 실패 2회(삼계탕 1차는 지시문 모순, 제육덮밥 1차는 반려 2회), 다시 돌림 3회</td><td>기록이 남은 15회 정가 합계 5.85달러. 삼계탕 1차는 같은 폴더에 다시 돌려 기록이 없다</td></tr>
-      <tr><td>12-09 17:16 장애 2</td><td>앱이 릴리스를 켜지 않았다. 게시기가 최소 앱 버전을 1.0.1로 적었는데 개발자 빌드는 버전 옵션이 빠져 기본값 1.0.0을 보고했다</td><td>게시기 수정(앱 저장소), 재게시, 폰이 107초 뒤 활성화</td></tr>
-    </tbody>
-  </table>
-  <p class="anote rise" style="--i:2">이어지는 기록은 다음 장. 장애 기록 원문은 <code>ops/runs/incidents.md</code>.</p>
-</section>
-
-<section class="slide paper" data-chapter="부록: 운영 기록">
-  <p class="k rise">부록: 실제 계정과 실제 비용으로 돌린 기록(이어서)</p>
-  <h2 class="t rise">운영 시각표 2: 장애 3과 4, 리허설, 예약 감시</h2>
-  <table class="at time rise" style="--i:1">
-    <thead><tr><th>시각 (KST)</th><th>일</th><th>결과</th></tr></thead>
-    <tbody>
-      <tr><td>12-09 17:30</td><td>매일 작업(<code>launchd</code>, 09:05 예약)을 한 번 앞당겨 실행: 감시 2.8초, 다음 요청 김치전 초안 153초</td><td>상태 ok, heartbeat 업로드, 김치전 승인 대기. 실패하면 macOS 알림</td></tr>
-      <tr><td>12-09 17:47 장애 3</td><td>17:14 승인 12건이 같은 초, 검토 0초로 기록됐다. 운영자가 대화창에서 승인한 것을 에이전트가 <code>approve.py</code>에 넘겨 적었다</td><td><code>approve.py</code>가 터미널이 아닌 입력을 거부(<code>84f0a35</code>). 이후 승인은 운영자가 직접</td></tr>
-      <tr><td>12-09 17:40 ~ 18:32</td><td>평가 위원회 에이전트가 고른 새 요리 고등어조림 170초, 0.56달러, 검증 지적 4건 고쳐 2회차 통과. 18:27 운영자가 터미널에서 직접 승인 3건(검토 92.8초, 5.3초, 3.3초), 릴리스 <code>be390d</code>(59개, 40초)</td><td>18:32 폰 활성화, 고등어조림 화면</td></tr>
-      <tr><td>12-09 18:26 ~ 19:12</td><td>평가 위원회 에이전트가 고른 오징어볶음 97초 0.31달러, 이미 있는 요리의 대체 경로로 비건 순두부찌개 104초 0.34달러. 운영자 승인 18:50(비건, 검토 3.7초)과 19:08(오징어볶음, 7.2초)</td><td>릴리스 <code>6a683c</code>(61개, 49초), 19:12 폰 활성화(<code>active.json</code>)</td></tr>
-      <tr><td>12-09 16:21, 19:07, 19:12</td><td>GitHub Actions <code>content-monitor</code> 수동 실행 3회(55개, 59개, 61개와 음성 468개)</td><td>모두 통과</td></tr>
-      <tr><td>12-09 21:47 ~ 12-10 09:47</td><td>3시간 감시(<code>launchd</code> <code>com.yumyum.ops-monitor</code>) 예약 실행 5회, 사람 손 없이</td><td>모두 통과(3.0~3.3초), 레시피 61개와 음성 468개</td></tr>
-      <tr><td>12-10 09:05 장애 4</td><td>예약된 매일 작업의 감시가 음성 1개에서 시간 초과(<code>Errno 60</code>)로 실패. 09:11 Actions 예약 실행이 heartbeat로 잡아 실패, GitHub 메일</td><td>시간 초과도 재시도(<code>26a8334</code>). 12:42 재실행 통과, 12:43 Actions 수동 실행 통과</td></tr>
-    </tbody>
-  </table>
-  <p class="anote rise" style="--i:2">운영 에이전트팀의 예약 실행은 2026-12-09에 시작했다. 1주 이상 이어진 기록은 앱 운영(11-03부터)이다. 복구 절차는 <code>ops/runs/incidents.md</code>, 되돌리기는 <code>publish.py --rollback</code>.</p>
-</section>
-
-<section class="slide paper" data-chapter="부록: 배포 기록과 회고">
-  <p class="k rise">부록: Apple에 남은 운영 기록</p>
-  <h2 class="t rise">App Store 배포 기록과 회고</h2>
+  <h2 class="t rise">App Store 배포 기록과 운영 기간</h2>
   <div class="split">
     <div class="rise" style="--i:1">
       <h3>Apple에 남은 기록</h3>
@@ -779,12 +726,11 @@ code.wrap{white-space:normal}
       <p class="anote">App Store Connect API(<code>appStoreVersions</code>, <code>builds</code>, <code>reviewSubmissions</code>, <code>appEvents</code>, 분석 보고서 <code>3c854edf</code>), 2026-12-09 조회. 11-15 이후 분석 보고서는 아직 생성되지 않았다.</p>
     </div>
     <div class="rise" style="--i:2">
-      <h3>회고</h3>
+      <h3>운영 기간</h3>
       <ul class="alist">
-        <li><b>된 것</b> <span>혼자서 영어 전환(10-27)부터 출시(11-03)까지 1주, 그 뒤 업데이트 1회와 이벤트 1회를 실제 계정으로 돌렸다</span></li>
-        <li><b>안 된 것</b> <span>노출 297회 중 다운로드 6건(약 2%), 리뷰 0건. 레시피는 사람 안전 검수 없이 나가 11개에 오류 17건이 남았다</span></li>
-        <li><b>비싼 것</b> <span>레시피 문장 하나를 고쳐도 심사 26시간. 그래서 고치는 일을 미뤘다</span></li>
-        <li><b>그래서 만든 것</b> <span>검수와 갱신을 에이전트팀과 OTA 채널로 옮긴 이번 결과물. 다음은 production 주소를 넣은 업데이트 1회와 사용자 반응 수집이다</span></li>
+        <li><b>앞 세대</b> <span>10-27 ~ 12-07 작성 에이전트 5개와 검수 에이전트 1개가 레시피 50개를 써서 번들에 넣었다(<code>44ac59c</code>). 사람 안전 검수 없이 출시해 11개에 오류 17건이 남았다</span></li>
+        <li><b>이번 팀</b> <span>12-09 첫 staging 릴리스(55개, 음성 400개)와 롤백 시험(2.53초). 예약 실행은 12-09부터라 1주 이상 이어진 기록은 앱 운영(11-03부터)이다</span></li>
+        <li><b>원문</b> <span>장애와 복구 <code>ops/runs/incidents.md</code>, 실행 <code>ops/queue/*/run.json</code>, 예약 <code>ops/runs/daily.jsonl</code></span></li>
       </ul>
     </div>
   </div>
@@ -796,13 +742,13 @@ code.wrap{white-space:normal}
   <table class="at rubric rise" style="--i:1">
     <thead><tr><th>요소</th><th>이 자료의 근거</th><th>아직 없는 것</th></tr></thead>
     <tbody>
-      <tr><td>실현가능성</td><td>데이터 조건, 한 달 비용, 권한(10번 장). 실제 AWS, Apple, Claude 계정으로 운영. App Store 출시, 업데이트, 이벤트 기록 5주(14, 16번 장)</td><td>운영 에이전트팀만의 1주 이상 기록, 공개 사용자에게 가는 앱 업데이트</td></tr>
-      <tr><td>실제 동작</td><td>요청부터 폰 화면까지 끝까지 실행, 리허설 3회. 근거 4건(5, 6, 8번 장). 발표 중 교수님 입력으로 라이브, 시연 전 점검 <code>ops/preflight.py</code>. 앱 녹화 영상(커버)</td><td>요청부터 폰까지를 한 번에 찍은 영상</td></tr>
-      <tr><td>지속가능성</td><td>매일 <code>launchd</code> 작업, 3시간 <code>launchd</code> 감시 예약 실행 5회, Actions 예약 1회(장애 4를 잡음)와 수동 4회, 한 달 비용, 실패 알림, 실제 장애 4건과 복구(10, 11, 14, 15번 장)</td><td>여러 주 운영</td></tr>
+      <tr><td>실현가능성</td><td>데이터 조건, 한 달 비용, 권한(10번 장). 실제 AWS, Apple, Claude 계정으로 운영. App Store 출시, 업데이트, 이벤트 기록 5주(13번 장)</td><td>운영 에이전트팀만의 1주 이상 기록, 공개 사용자에게 가는 앱 업데이트</td></tr>
+      <tr><td>실제 동작</td><td>요청부터 폰 화면까지 끝까지 실행, 리허설 3회. 근거 4건(6, 7, 8번 장). 발표 중 교수님 입력으로 라이브, 시연 전 점검 <code>ops/preflight.py</code>. 앱 녹화 영상(커버)</td><td>요청부터 폰까지를 한 번에 찍은 영상</td></tr>
+      <tr><td>지속가능성</td><td>매일 <code>launchd</code> 작업, 3시간 <code>launchd</code> 감시 예약 실행 5회, Actions 예약 1회(장애 4를 잡음)와 수동 4회, 한 달 비용, 실패 알림, 실제 장애 4건과 복구(10, 11번 장)</td><td>여러 주 운영</td></tr>
       <tr><td>확장성</td><td>프로필만 바꾼 비건 사례 실행, 스킬과 Quick Start, 처리 시간과 비용 상한 수치(12번 장)</td><td>다른 사람이 스킬을 쓴 기록</td></tr>
       <tr><td>도메인 지식</td><td>규칙 30개와 프로필의 위치, FSIS와 FoodSafety.gov 보관본에서 고정한 온도표, 지식 없이 틀린 대조 실험과 출시본 17건(9번 장)</td><td>현업 조리사 검토</td></tr>
-      <tr><td>에이전트 활용</td><td>초안과 검증 두 역할이 도구로 실행, 사람 승인 지점, 검사기 통과 뒤 잡아서 고친 25건과 실패 뒤 재실행(3, 4, 6번 장)</td><td></td></tr>
-      <tr><td>유용성</td><td>staging 기준 앱 심사 12~26시간이 2~4분으로, 하루 17건 승인, 출시본 오류 17건이 난 11개 레시피 모두 수정, 앱 첫 다운로드 6건(에이전트팀 이전인 11월, 2, 7, 16번 장)</td><td>운영 도구를 나 말고 쓴 사람, 반복 사용</td></tr>
+      <tr><td>에이전트 활용</td><td>초안과 검증 두 역할이 도구로 실행, 사람 승인 지점, 검사기 통과 뒤 잡아서 고친 25건과 실패 뒤 재실행(3, 4, 7번 장)</td><td></td></tr>
+      <tr><td>유용성</td><td>staging 기준 앱 심사 12~26시간이 2~4분으로, 하루 17건 승인, 출시본 오류 17건이 난 11개 레시피 모두 수정, 앱 첫 다운로드 6건(에이전트팀 이전인 11월), 나 말고 앱을 써 본 가족 2명과 반응(2, 5, 13번 장)</td><td>운영 도구를 나 말고 쓴 사람, 반복 사용(같은 요리는 외워져 다시 안 쓸 것 같다는 반응)</td></tr>
     </tbody>
   </table>
 </section>

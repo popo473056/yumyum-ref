@@ -393,8 +393,8 @@ code.wrap{white-space:normal}
         <li><b>써 보는 곳</b> <span>키 없이: <code class="wrap">git clone https://github.com/popo473056/yumyum-ref &amp;&amp; cd yumyum-ref &amp;&amp; python3 ops/check.py samples/broken-dakgalbi.json</code> 닭 온도 누락을 잡고 종료 1. 초안과 게시는 Claude 로그인과 AWS 키가 필요해 라이브로(<a href="https://github.com/popo473056/yumyum-ref#quick-start" target="_blank" rel="noopener">Quick Start</a>, <a href="https://github.com/popo473056/yumyum-ref/blob/main/ops/skill/SKILL.md" target="_blank" rel="noopener">스킬</a>)</span></li>
         <li><b>앱</b> <span><a href="https://apps.apple.com/us/app/yumyume/id6829632671" target="_blank" rel="noopener">App Store: YumYum</a>(무료, 계정 없음). 안내 페이지 <a href="https://popo473056.github.io/yumyum-app/" target="_blank" rel="noopener">popo473056.github.io/yumyum-app</a></span></li>
         <li><b>저장소</b> <span><a href="https://github.com/popo473056/yumyum-ref" target="_blank" rel="noopener">github.com/popo473056/yumyum-ref</a>: 운영 도구, 실행 기록, 장애 기록 공개. 앱 소스는 비공개</span></li>
-        <li><b>운영 감시</b> <span><a href="https://github.com/popo473056/yumyum-ref/actions/workflows/content-monitor.yml" target="_blank" rel="noopener">Actions content-monitor</a> 수동 3회 통과. <code>launchd</code> 3시간 감시 예약 실행 2회 통과(21:47, 00:47)</span></li>
-        <li><b>시연</b> <span>발표 중 라이브: 교수님이 고른 요리 하나를 폰까지(5번 장)</span></li>
+        <li><b>운영 감시</b> <span><a href="https://github.com/popo473056/yumyum-ref/actions/workflows/content-monitor.yml" target="_blank" rel="noopener">Actions content-monitor</a> 예약 1회(장애 4를 잡아 메일), 수동 4회 통과. <code>launchd</code> 3시간 감시 예약 5회 통과</span></li>
+        <li><b>시연</b> <span>교수님이 고른 요리를 폰까지 라이브(5번 장). <a href="https://drive.google.com/drive/folders/1WLED7c_73mxA8Os9ZMVySucOOEMaX9S4?usp=sharing" target="_blank" rel="noopener">앱 녹화 영상</a>(영어 내레이션 2분 40초, 끊지 않은 녹화)</span></li>
       </ul>
     </div>
     <div class="stage rise" style="--i:2">
@@ -455,7 +455,7 @@ code.wrap{white-space:normal}
       <li><b>3 검증</b> 초안을 쓰지 않은 에이전트가 FSIS와 FoodSafety.gov 표에서 옮겨 고정한 온도표와 대조한다. 반려하면 2회차, 또 반려면 실패로 멈춘다</li>
       <li><b>4 승인</b> <code>approve.py</code>가 원본과 후보 차이, 검사, 지적을 보여 준다. 터미널 입력만 받고, 검사 뒤 파일이 바뀌면 SHA-256이 달라 거부</li>
       <li><b>5 게시기</b> Python과 앱의 Dart 계약 코드로 검증, 음성 합성, S3 불변 키, 포인터 교체, smoke test</li>
-      <li><b>6 앱과 감시</b> 앱은 켤 때와 다시 열 때(최소 1분 간격) 해시와 계약이 맞을 때만 켠다. GitHub Actions(수동 3회 통과)와 3시간마다 도는 <code>launchd</code> 감시가 번들 해시와 음성 파일을 확인한다</li>
+      <li><b>6 앱과 감시</b> 앱은 켤 때와 다시 열 때(최소 1분 간격) 해시와 계약이 맞을 때만 켠다. GitHub Actions(예약 1회, 수동 4회)와 3시간마다 도는 <code>launchd</code> 감시가 번들 해시와 음성 파일을 확인한다</li>
       <li><b>공개 채널</b> production은 한 번 더 막는다. 사람이 직접 조리한 기록 <code>cookTestedAt</code>과 공개 배포가 허용된 음성이 없으면 게시기가 거부한다</li>
       <li><b>매일 작업</b> 09:05 <code>launchd</code> 작업이 다음 요청을 승인 직전까지 돌리고, 승인 대기가 3건이거나 남은 요청이 없으면 초안을 건너뛴다(12-09 마지막 추가 뒤로는 감시만)</li>
     </ul>
@@ -518,7 +518,7 @@ code.wrap{white-space:normal}
         <li><b>6분 안팎</b> 1번을 먼저 걸고, 도는 약 3분 동안 2~4번 장을 말한다. 2~3번 1분, 폰은 4번으로 앱을 연 뒤 약 2분(측정 107초)</li>
         <li><b>이미 있는 요리라면</b> <code>add</code>가 중복을 막는다. 그 요리의 비건판을 새 레시피로 쓴다: <code>add "Vegan 요리" --profile ops/profiles/vegan.json</code></li>
         <li><b>시연 전 점검</b> <code>python3.13 ops/preflight.py</code>: Claude 로그인, AWS 읽기, 채널 감시, 시연용 손상 사본 반려, 폰 릴리스 일치를 OK/FAIL로</li>
-        <li><b>폰이 안 붙으면</b> 첫 장 화면과 <code>active.json</code>으로 대신한다</li>
+        <li><b>폰이 안 붙으면</b> 첫 장 화면과 <code>active.json</code>. 앱 쪽은 커버의 녹화 영상(끊지 않은 녹화에 자막과 내레이션만)</li>
       </ul>
     </div>
   </div>
@@ -599,7 +599,7 @@ code.wrap{white-space:normal}
       <li><b>61개 활성화</b> 운영자 iPhone 15(개발자 빌드)의 앱 데이터 <code>active.json</code>이 <code>2026-12-09T100912Z-6a683c</code>(레시피 61개, 새 요리 6, 교체 11)를 가리킨다. 첫 장의 오징어볶음 화면이 이 릴리스다. <code>xcrun devicectl device copy from ... active.json</code>, 2026-12-09</li>
       <li><b>0/17 오류</b> 출시본 11개에서 오류 17건을 낸 검사기를 승인본 17개에 다시 돌리면 오류 0건이다. 비건 두 요리는 비건 프로필로 검사한다. <code>python3.13 ops/check.py ops/content/approved/&lt;id&gt;.json</code></li>
       <li><b>1건 거부</b> 게시기는 앱의 Dart 계약 코드(<code>packages/content-contract/tool/validate_bundle.dart</code>)로 번들을 검증한 뒤 올린다. 앱도 해시와 계약을 다시 본다. 게시기 검증을 통과한 잘못된 릴리스(최소 앱 버전 오기) 하나를 앱이 거부해 화면에 닿지 않았다(11번 장 장애 2)</li>
-      <li><b>468개 확인</b> GitHub Actions가 staging 채널(공개 URL) 번들의 SHA-256과 음성 파일의 크기, 형식을 대조한다. 수동 실행 3회가 모두 통과했고 마지막 실행(<a href="https://github.com/popo473056/yumyum-ref/actions/runs/48278753194" target="_blank" rel="noopener">run 48278753194</a>)이 지금 릴리스(레시피 61개, 음성 468개)와 매일 작업의 heartbeat를 봤다</li>
+      <li><b>468개 확인</b> GitHub Actions가 staging 채널(공개 URL) 번들의 SHA-256과 음성 파일의 크기, 형식을 대조한다. 수동 실행 4회가 모두 통과했고 마지막 실행(<a href="https://github.com/popo473056/yumyum-ref/actions/runs/48466474294" target="_blank" rel="noopener">run 48466474294</a>)이 지금 릴리스(레시피 61개, 음성 468개)와 매일 작업의 heartbeat를 봤다</li>
       <li><b>온도 기준</b> FSIS와 FoodSafety.gov 표를 보관본에서 읽어 검증 지침에 8행으로 고정했다(<a href="https://web.archive.org/web/20250102085348/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" target="_blank" rel="noopener">FSIS 온도표 보관본</a>). 원 페이지는 자동 요청에 403이라 그 전 검증 라운드 5회는 기억한 값을 썼다</li>
     </ul>
   </div>
@@ -663,11 +663,12 @@ code.wrap{white-space:normal}
 
 <section class="slide" data-chapter="실패와 복구">
   <p class="k rise">계속 돌리는 데 드는 것: 실패했을 때</p>
-  <h2 class="t rise">실제 장애 3건을 겪고 고쳤다</h2>
-  <ol class="inc rise" style="--i:1">
+  <h2 class="t rise">실제 장애 4건을 겪고 고쳤다</h2>
+  <ol class="inc rise" style="--i:1;grid-template-columns:repeat(4,1fr)">
     <li><time>장애 1, 12-09 16:22</time> <b>감시가 실패를 보고</b><p>S3 HEAD 일부가 503</p><p>재시도와 대기를 넣고 재감시 통과</p></li>
     <li><time>장애 2, 12-09 17:16</time> <b>앱이 릴리스를 켜지 않음</b><p>최소 앱 버전을 잘못 적음</p><p>게시기 수정, 재게시, 107초 뒤 활성화</p></li>
     <li><time>장애 3, 12-09 17:47</time> <b>승인을 에이전트가 대리 기록</b><p>승인 12건이 같은 초, 검토 0초</p><p>터미널 아닌 입력 거부, 이후 직접 승인</p></li>
+    <li><time>장애 4, 12-10 09:05</time> <b>예약 감시가 잡음</b><p>음성 1개 시간 초과로 매일 작업 실패</p><p>시간 초과 재시도, 재실행 통과</p></li>
   </ol>
   <div class="proof rise" style="--i:2">
     <h4>근거 <span>지속가능성</span></h4>
@@ -675,9 +676,10 @@ code.wrap{white-space:normal}
       <li><b>장애 1</b> 감시기가 S3 HEAD 400건 중 13건에서 503을 받아 실패로 보고. 재시도와 대기 추가(<code>edca234</code>), 같은 채널 재감시 통과</li>
       <li><b>장애 2</b> 게시기가 최소 앱 버전을 1.0.1로 적었는데 개발자 빌드는 버전 옵션이 빠져 기본값 1.0.0을 보고. 게시기 수정(앱 저장소), 재게시, 폰이 107초 뒤 활성화</li>
       <li><b>장애 3</b> 17:14 승인 12건이 같은 초, 검토 0초. 운영자가 대화창에서 승인한 것을 에이전트가 <code>approve.py</code>에 넘겨 적었다. 터미널이 아닌 입력을 거부(<code>84f0a35</code>). 이후 5건은 운영자가 직접(검토 92.8, 5.3, 3.3, 3.7, 7.2초)</li>
+      <li><b>장애 4</b> 12-10 09:05 예약된 매일 작업의 감시가 음성 1개에서 <code>[Errno 60] Operation timed out</code>로 실패. 09:11 Actions 예약 실행이 heartbeat로 잡아 실패, GitHub가 메일. 시간 초과도 재시도(<code>26a8334</code>), 12:42 재실행과 Actions 수동 실행 통과</li>
       <li><b>매일 09:05 <code>launchd</code></b> 감시와 다음 요청 하나를 승인 직전까지. 12-09 17:30 한 번 앞당겨 실행(감시 2.8초, 김치전 초안 153초). 실패하면 macOS 알림</li>
-      <li><b>3시간 <code>launchd</code> 감시</b> 0시부터 3시간마다 47분, 감시만. 예약 실행 2회 통과: 12-09 21:47(3.1초), 12-10 00:47(3.0초). <code>ops/runs/daily.jsonl</code>의 <code>trigger: launchd</code></li>
-      <li><b>Actions <code>content-monitor</code></b> 수동 실행 3회 모두 통과(16:21, 19:07, 19:12). 3시간마다 예약도 걸려 있으나 아직 0회. 실패하면 GitHub가 메일로 알린다</li>
+      <li><b>3시간 <code>launchd</code> 감시</b> 0시부터 3시간마다 47분, 감시만. 예약 실행 5회 모두 통과: 12-09 21:47부터 12-10 09:47까지(3.0~3.3초). <code>ops/runs/daily.jsonl</code>의 <code>trigger: launchd</code></li>
+      <li><b>Actions <code>content-monitor</code></b> 수동 실행 4회 모두 통과. 예약 실행 1회(12-10 09:11)는 장애 4를 잡아 실패로 끝났고 GitHub가 메일을 보냈다</li>
       <li><b>되돌리기</b> <code>publish.py --rollback</code>으로 직전 릴리스까지 2.53초. 복구 절차는 <code>ops/runs/incidents.md</code></li>
     </ul>
   </div>
@@ -746,7 +748,7 @@ code.wrap{white-space:normal}
 
 <section class="slide paper" data-chapter="부록: 운영 기록">
   <p class="k rise">부록: 실제 계정과 실제 비용으로 돌린 기록(이어서)</p>
-  <h2 class="t rise">운영 시각표 2: 장애 3, 리허설, 예약 감시</h2>
+  <h2 class="t rise">운영 시각표 2: 장애 3과 4, 리허설, 예약 감시</h2>
   <table class="at time rise" style="--i:1">
     <thead><tr><th>시각 (KST)</th><th>일</th><th>결과</th></tr></thead>
     <tbody>
@@ -754,8 +756,9 @@ code.wrap{white-space:normal}
       <tr><td>12-09 17:47 장애 3</td><td>17:14 승인 12건이 같은 초, 검토 0초로 기록됐다. 운영자가 대화창에서 승인한 것을 에이전트가 <code>approve.py</code>에 넘겨 적었다</td><td><code>approve.py</code>가 터미널이 아닌 입력을 거부(<code>84f0a35</code>). 이후 승인은 운영자가 직접</td></tr>
       <tr><td>12-09 17:40 ~ 18:32</td><td>평가 위원회 에이전트가 고른 새 요리 고등어조림 170초, 0.56달러, 검증 지적 4건 고쳐 2회차 통과. 18:27 운영자가 터미널에서 직접 승인 3건(검토 92.8초, 5.3초, 3.3초), 릴리스 <code>be390d</code>(59개, 40초)</td><td>18:32 폰 활성화, 고등어조림 화면</td></tr>
       <tr><td>12-09 18:26 ~ 19:12</td><td>평가 위원회 에이전트가 고른 오징어볶음 97초 0.31달러, 이미 있는 요리의 대체 경로로 비건 순두부찌개 104초 0.34달러. 운영자 승인 18:50(비건, 검토 3.7초)과 19:08(오징어볶음, 7.2초)</td><td>릴리스 <code>6a683c</code>(61개, 49초), 19:12 폰 활성화(첫 장 화면)</td></tr>
-      <tr><td>12-09 16:21, 19:07, 19:12</td><td>GitHub Actions <code>content-monitor</code> 수동 실행 3회(55개, 59개, 61개와 음성 468개, heartbeat 1.7시간 전)</td><td>모두 통과. 3시간마다 예약도 걸려 있으나 아직 0회. 실패하면 GitHub가 메일로 알린다</td></tr>
-      <tr><td>12-09 21:47, 12-10 00:47</td><td>3시간 감시(<code>launchd</code> <code>com.yumyum.ops-monitor</code>) 예약 실행 2회, 사람 손 없이</td><td>둘 다 통과(3.1초, 3.0초), 레시피 61개와 음성 468개</td></tr>
+      <tr><td>12-09 16:21, 19:07, 19:12</td><td>GitHub Actions <code>content-monitor</code> 수동 실행 3회(55개, 59개, 61개와 음성 468개)</td><td>모두 통과</td></tr>
+      <tr><td>12-09 21:47 ~ 12-10 09:47</td><td>3시간 감시(<code>launchd</code> <code>com.yumyum.ops-monitor</code>) 예약 실행 5회, 사람 손 없이</td><td>모두 통과(3.0~3.3초), 레시피 61개와 음성 468개</td></tr>
+      <tr><td>12-10 09:05 장애 4</td><td>예약된 매일 작업의 감시가 음성 1개에서 시간 초과(<code>Errno 60</code>)로 실패. 09:11 Actions 예약 실행이 heartbeat로 잡아 실패, GitHub 메일</td><td>시간 초과도 재시도(<code>26a8334</code>). 12:42 재실행 통과, 12:43 Actions 수동 실행 통과</td></tr>
     </tbody>
   </table>
   <p class="anote rise" style="--i:2">운영 에이전트팀의 예약 실행은 2026-12-09에 시작했다. 1주 이상 이어진 기록은 앱 운영(11-03부터)이다. 복구 절차는 <code>ops/runs/incidents.md</code>, 되돌리기는 <code>publish.py --rollback</code>.</p>
@@ -794,8 +797,8 @@ code.wrap{white-space:normal}
     <thead><tr><th>요소</th><th>이 자료의 근거</th><th>아직 없는 것</th></tr></thead>
     <tbody>
       <tr><td>실현가능성</td><td>데이터 조건, 한 달 비용, 권한(10번 장). 실제 AWS, Apple, Claude 계정으로 운영. App Store 출시, 업데이트, 이벤트 기록 5주(14, 16번 장)</td><td>운영 에이전트팀만의 1주 이상 기록, 공개 사용자에게 가는 앱 업데이트</td></tr>
-      <tr><td>실제 동작</td><td>요청부터 폰 화면까지 끝까지 실행, 리허설 3회. 근거 4건(5, 6, 8번 장). 발표 중 교수님 입력으로 라이브, 시연 전 점검 <code>ops/preflight.py</code></td><td>편집 없는 영상</td></tr>
-      <tr><td>지속가능성</td><td>매일 <code>launchd</code> 작업, 3시간 <code>launchd</code> 감시 예약 실행 2회(12-09 21:47, 12-10 00:47), Actions 실행 3회(수동)와 3시간마다 예약 설정, 한 달 비용, 실패 알림, 실제 장애 3건과 복구(10, 11, 14, 15번 장)</td><td>여러 주 운영</td></tr>
+      <tr><td>실제 동작</td><td>요청부터 폰 화면까지 끝까지 실행, 리허설 3회. 근거 4건(5, 6, 8번 장). 발표 중 교수님 입력으로 라이브, 시연 전 점검 <code>ops/preflight.py</code>. 앱 녹화 영상(커버)</td><td>요청부터 폰까지를 한 번에 찍은 영상</td></tr>
+      <tr><td>지속가능성</td><td>매일 <code>launchd</code> 작업, 3시간 <code>launchd</code> 감시 예약 실행 5회, Actions 예약 1회(장애 4를 잡음)와 수동 4회, 한 달 비용, 실패 알림, 실제 장애 4건과 복구(10, 11, 14, 15번 장)</td><td>여러 주 운영</td></tr>
       <tr><td>확장성</td><td>프로필만 바꾼 비건 사례 실행, 스킬과 Quick Start, 처리 시간과 비용 상한 수치(12번 장)</td><td>다른 사람이 스킬을 쓴 기록</td></tr>
       <tr><td>도메인 지식</td><td>규칙 30개와 프로필의 위치, FSIS와 FoodSafety.gov 보관본에서 고정한 온도표, 지식 없이 틀린 대조 실험과 출시본 17건(9번 장)</td><td>현업 조리사 검토</td></tr>
       <tr><td>에이전트 활용</td><td>초안과 검증 두 역할이 도구로 실행, 사람 승인 지점, 검사기 통과 뒤 잡아서 고친 25건과 실패 뒤 재실행(3, 4, 6번 장)</td><td></td></tr>
